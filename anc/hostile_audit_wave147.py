@@ -568,7 +568,7 @@ def audit_pillar4_certificates_and_sha384_budget():
     print(f"    [Q_sym] mult_drest - 1   = {mult_drest - 1:.4e}")
     print(f"    [Q_sym] mult_df_h2 - 1   = {mult_df_h2 - 1:.4e}")
     print(f"    [Q_sym] subtotal add     = {rem_qsym_add:.6e}  (Wave 147 reported 3.483e-14!)")
-    print(f"    [D_w]   rem_taylor       = {rem_taylor:.4e}  (Wave 147 reported 2.53e-34 : missed 1/delta_G^3 & 1/eps_g!)")
+    print(f"    [D_w]   rem_taylor       = {rem_taylor:.4e}  (Wave 147 reported 2.53e-34 ; missed 1/delta_G^3 & 1/eps_g!)")
     print(f"    [D_w]   rem_dw_coll_old  = {rem_dw_coll_old:.6e}  (MISSING in Wave 147 verifier!)")
     print(f"    [D_w]   rem_dw_term      = {rem_dw_term:.4e}  (MISSING in Wave 147 verifier!)")
     print(f"    [D_w]   rem_2slot        = {rem_2slot:.4e}  (MISSING in Wave 147 verifier!)")

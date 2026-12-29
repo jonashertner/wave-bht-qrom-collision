@@ -2,7 +2,7 @@
   "upload_type": "publication",
   "publication_type": "preprint",
   "access_right": "open",
-  "title": "Disproving BHT 4/27 Quantum Collision Optimality via Wave-BHT, Strict Regime Separation Below 8/27, Output-Coupled Q_sym Bounds Below 8/45, and Sharp SHA-384 Bounds (v3.0.0)",
+  "title": "Disproving BHT 4/27 Quantum Collision Optimality via Wave-BHT, Breaking 8/45 via Output-Symmetric Potentials, and Sharp QROM Bounds at SHA-384 Parameters (v4.0.0)",
   "creators": [
     {
       "name": "Hertner, Jonas",
@@ -10,7 +10,7 @@
       "orcid": "0009-0009-4575-8521"
     }
   ],
-  "description": "Hostile-audited 44-page v3.0.0 manuscript, nine standalone zero-import Lean 4.37.1 leaves (82 exported theorems, zero sorry, zero native_decide, 100% strictly empty axiom footprint [], 9/9 external leanchecker verified), seven zero-dependency pure-Fraction Python verifiers, and zero-shared-code C99/Python hostile referee auditors. Disproves the 29-year-old BHT 4/27 quantum collision optimality conjecture across every QROM model via Wave-BHT (exact Q[sqrt(2)] >= 0.154238 > 4/27; strict T-query verified pair output 0.157316 at T = 2000), disproves Regime-I 8/27 optimality via Wave-AH (>= 0.308476, optimal discrete 0.3162), shatters the 8/45 SWAP-QROM barrier via the Output-Symmetric Collision Potential Q_sym(S) down to exact 20/117 = 0.170940 (certified 22547/131072 = 0.172020, squeezing SWAP-QROM to 1.085x) while proving Kadlec's exact universal XOR-DRO Bellman constant 40/117 = 0.341880 > 1/3, and smashes proven Regime-II XOR-QROM soundness to 7847/32768 = 0.239471 (-19.18% below 8/27) and concrete 48-byte NIST SHA-384 soundness to 1875273/8388608 + 1.642e-11 < 0.223549962061 (-32.94% below 1/3) with full d-ary Merkle resolution. Code license: Apache-2.0; manuscript license: CC BY 4.0.",
+  "description": "Hostile-audited 50-page v4.0.0 monograph and complete 46-file verification archive: main.tex, linearized blank-metadata main.pdf, HOSTILE_AUDIT_WAVE160.md, 10 standalone zero-import Lean 4.37.1 leaves (91 exported theorems, zero sorry, zero native_decide, 100% strictly empty axiom footprint [], 10/10 external leanchecker PASS), 8 zero-dependency pure-Fraction Python verifiers covering 16 JSON certificates and 17 global bounds (144,639 Wave 160 leaves), 4 Python finite-Hilbert/hostile auditors, and all 7 standalone C99 auditors (archived here alongside the 39-file HexagonMath source zip, which excludes .c files solely due to HexagonMath's anc/ extension policy). Disproves BHT 4/27 optimality across every QROM via Wave-BHT (>= 0.154238 in Q[sqrt(2)], finite-T 0.157316, continuum ~0.1585) and Regime-I 8/27 via Wave-AH (>= 0.308476, finite-T 0.314162, discrete ~0.3162); proves the Full S_N x S_M-Commutant Wall >= 20/117 > 1/6 and certifies SWAP-QROM <= 89859/524288 = 0.171392; certifies Regime-II XOR-QROM <= 7775/32768 = 0.237274 (1.497x above Wave-BHT) with exact GL(d,2) static single-slot kappa -> 2.0 wall; certifies idealized XOR-QROM at 48-byte SHA-384 parameters and level-tagged d-ary Merkle binding <= 0.222116470370 (objective 116453/524288 + hardened factor-8 DN remainder <= 3.28e-11); and certifies the first strictly sub-1/3 Single-Mask + Q_sym bound with zero D_w: 349103/1048576 = 0.332931 < 1/3. Code license: Apache-2.0; manuscript license: CC BY 4.0.",
   "license": "cc-by-4.0",
   "keywords": [
     "quantum random oracle model",
@@ -21,6 +21,7 @@
     "Wave-AH",
     "Q_sym potential",
     "SWAP-QROM",
+    "S_N x S_M commutant wall",
     "Belovs adversary bound",
     "SHA-384",
     "Merkle trees",

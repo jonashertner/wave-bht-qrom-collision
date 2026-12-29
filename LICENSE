@@ -2,8 +2,10 @@ Dual Licensing Notice
 =====================
 
 1. Source code, Lean 4 formalizations (`anc/lean/*.lean`), Python verifiers
-   (`anc/verify_wave*.py`), and C99 auditor (`anc/hostile_referee_wave139.c`)
-   in this repository are licensed under the Apache License, Version 2.0:
+   (`anc/verify_wave*.py`), Python finite-Hilbert/hostile auditors
+   (`anc/*_hilbert.py`, `anc/hostile_audit_*.py`), JSON certificates
+   (`anc/*.json`), and standalone C99 auditors (`anc/*.c`) in this repository
+   are licensed under the Apache License, Version 2.0:
 
    Copyright 2026 Jonas Hertner
 
@@ -19,7 +21,8 @@ Dual Licensing Notice
    See the License for the specific language governing permissions and
    limitations under the License.
 
-2. The manuscript (`paper/main.tex`, `paper/main.pdf`) is licensed under the
-   Creative Commons Attribution 4.0 International License (CC BY 4.0):
+2. The manuscript (`paper/main.tex`, `paper/main.pdf`) and audit report
+   (`HOSTILE_AUDIT_WAVE160.md`) are licensed under the Creative Commons
+   Attribution 4.0 International License (CC BY 4.0):
 
        https://creativecommons.org/licenses/by/4.0/

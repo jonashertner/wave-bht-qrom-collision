@@ -886,7 +886,7 @@ static void audit3_fixed_gate_large_T_wave_bht(void) {
  *                   t=2 (Q3): amp is (2, 1)*sqrt(p) -> prob (4+1)/M = 5/M
  *                   t=3 (Q4): amp is (3, 2)*sqrt(p) -> prob (9+4)/M = 13/M!!
  *                 OH!! IN 1-REGISTER W_fixed, THE OUTPUT STATE IS (|hat{0}> - |unz_0>)/sqrt(2) =
- *                 BOTH |e_0> AND |e_0^perp> AND |1_bad>  -  WITH TWO ORTHOGONAL MARKED CHANNELS (3^2 + 2^2 = 13)!!
+ *                 BOTH |e_0> AND |e_0^perp> AND |1_bad> : WITH TWO ORTHOGONAL MARKED CHANNELS (3^2 + 2^2 = 13)!!
  *                 AND WITH 50/50 EVEN+ODD START ON 3x3 O_k AT T=4 (using X1, X2, X3):
  *                 - Even branch (amp a, starts UP at t=0): Q1 records X1, Q2 queries X2 (C[2] += a*sqrt(p)),
  *                   Q3 splits DN to X1 / UP to X3 (C[2] += a*c*sqrt(p), C[3] += a*s*sqrt(2p)),
