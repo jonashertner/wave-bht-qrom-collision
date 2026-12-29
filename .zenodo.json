@@ -1,0 +1,35 @@
+{
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "access_right": "open",
+  "title": "Disproving BHT 4/27 Quantum Collision Optimality via Wave-BHT, Strict Regime Separation Below 8/27, and Sharp SHA-384 Bounds",
+  "creators": [
+    {
+      "name": "Hertner, Jonas",
+      "affiliation": "Independent Researcher, Zurich, Switzerland",
+      "orcid": "0009-0009-4575-8521"
+    }
+  ],
+  "description": "32-page manuscript, seven standalone zero-import Lean 4.37.1 leaves (68 exported theorems, zero sorry, zero native_decide, 100% strictly empty axiom footprint [], verified by leanchecker), five zero-dependency pure-Fraction Python verifiers, and zero-shared-code C99 full-statevector hostile referee auditor. Disproves the 29-year-old BHT 4/27 quantum collision optimality conjecture across every QROM model via the literal unitary algorithm Wave-BHT (exact Q[sqrt(2)] bound >= 0.154238 > 4/27; strict T-query verified pair output 0.157316 at T = 2000, +6.19%), disproves Regime-I 8/27 optimality via Wave-AH (>= 0.308476 in Q[sqrt(2)], verified 0.314162, optimal discrete 0.3162), solves the exact 8/45 SWAP-QROM continuum limit (certified 187047/1048576 = 0.178382), certifies strict Regime-II XOR-QROM separation at 18181/65536 = 0.277420, and certifies non-asymptotic 48-byte SHA-384 soundness <= 0.258026123049 (8455/32768). Code license: Apache-2.0; manuscript license: CC BY 4.0.",
+  "license": "cc-by-4.0",
+  "keywords": [
+    "quantum random oracle model",
+    "compressed oracle",
+    "quantum collision finding",
+    "BHT algorithm",
+    "Wave-BHT",
+    "Wave-AH",
+    "oracle separation",
+    "SWAP-QROM",
+    "Belovs adversary bound",
+    "SHA-384",
+    "Lean 4"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/jonashertner/wave-bht-qrom-collision",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    }
+  ]
+}
