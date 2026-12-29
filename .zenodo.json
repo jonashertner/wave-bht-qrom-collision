@@ -2,7 +2,7 @@
   "upload_type": "publication",
   "publication_type": "preprint",
   "access_right": "open",
-  "title": "Disproving BHT 4/27 Quantum Collision Optimality via Wave-BHT, Strict Regime Separation Below 8/27, and Sharp SHA-384 Bounds (v2.0.0)",
+  "title": "Disproving BHT 4/27 Quantum Collision Optimality via Wave-BHT, Strict Regime Separation Below 8/27, Output-Coupled Q_sym Bounds Below 8/45, and Sharp SHA-384 Bounds (v3.0.0)",
   "creators": [
     {
       "name": "Hertner, Jonas",
@@ -10,7 +10,7 @@
       "orcid": "0009-0009-4575-8521"
     }
   ],
-  "description": "Hostile-audited 38-page v2.0.0 manuscript, eight standalone zero-import Lean 4.37.1 leaves (75 exported theorems, zero sorry, zero native_decide, 100% strictly empty axiom footprint [], 8/8 external leanchecker verified), six zero-dependency pure-Fraction Python verifiers, and zero-shared-code C99/Python hostile referee auditors. Disproves the 29-year-old BHT 4/27 quantum collision optimality conjecture across every QROM model via Wave-BHT (exact Q[sqrt(2)] >= 0.154238 > 4/27; strict T-query verified pair output 0.157316 at T = 2000), disproves Regime-I 8/27 optimality via Wave-AH (>= 0.308476 in Q[sqrt(2)], optimal discrete 0.3162), smashes proven Regime-II XOR-QROM soundness to 15805/65536 = 0.241165 (-18.61% below 8/27) and concrete 48-byte NIST SHA-384 soundness to 3711/16384 + 1.638e-11 < 0.226501464860 (-32.05% below 1/3) with full d-ary Merkle resolution, certifies SWAP-QROM <= 187047/1048576 = 0.178382 alongside the exact 3-irrep Johnson-scheme averaging collapse theorem at 8/45, and proves an exact universal single-query XOR-DRO obstruction >= 167281/500000 = 0.334562 > 1/3. Code license: Apache-2.0; manuscript license: CC BY 4.0.",
+  "description": "Hostile-audited 44-page v3.0.0 manuscript, nine standalone zero-import Lean 4.37.1 leaves (82 exported theorems, zero sorry, zero native_decide, 100% strictly empty axiom footprint [], 9/9 external leanchecker verified), seven zero-dependency pure-Fraction Python verifiers, and zero-shared-code C99/Python hostile referee auditors. Disproves the 29-year-old BHT 4/27 quantum collision optimality conjecture across every QROM model via Wave-BHT (exact Q[sqrt(2)] >= 0.154238 > 4/27; strict T-query verified pair output 0.157316 at T = 2000), disproves Regime-I 8/27 optimality via Wave-AH (>= 0.308476, optimal discrete 0.3162), shatters the 8/45 SWAP-QROM barrier via the Output-Symmetric Collision Potential Q_sym(S) down to exact 20/117 = 0.170940 (certified 22547/131072 = 0.172020, squeezing SWAP-QROM to 1.085x) while proving Kadlec's exact universal XOR-DRO Bellman constant 40/117 = 0.341880 > 1/3, and smashes proven Regime-II XOR-QROM soundness to 7847/32768 = 0.239471 (-19.18% below 8/27) and concrete 48-byte NIST SHA-384 soundness to 1875273/8388608 + 1.642e-11 < 0.223549962061 (-32.94% below 1/3) with full d-ary Merkle resolution. Code license: Apache-2.0; manuscript license: CC BY 4.0.",
   "license": "cc-by-4.0",
   "keywords": [
     "quantum random oracle model",
@@ -19,7 +19,7 @@
     "BHT algorithm",
     "Wave-BHT",
     "Wave-AH",
-    "oracle separation",
+    "Q_sym potential",
     "SWAP-QROM",
     "Belovs adversary bound",
     "SHA-384",

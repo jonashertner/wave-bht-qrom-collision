@@ -1,8 +1,8 @@
 cff-version: 1.2.0
 message: "If you use this manuscript, Lean 4 formalization, or verification code, please cite it as below."
 type: software
-title: "Disproving BHT 4/27 Quantum Collision Optimality via Wave-BHT, Strict Regime Separation Below 8/27, and Sharp SHA-384 Bounds"
-version: "2.0.0"
+title: "Disproving BHT 4/27 Quantum Collision Optimality via Wave-BHT, Strict Regime Separation Below 8/27, Output-Coupled Q_sym Bounds Below 8/45, and Sharp SHA-384 Bounds"
+version: "3.0.0"
 date-released: "2026-12-29"
 license: Apache-2.0
 repository-code: "https://github.com/jonashertner/wave-bht-qrom-collision"
@@ -17,6 +17,7 @@ keywords:
   - "quantum collision finding"
   - "Wave-BHT"
   - "Wave-AH"
+  - "Q_sym potential"
   - "SWAP-QROM"
   - "SHA-384"
   - "Lean 4"
