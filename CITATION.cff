@@ -1,8 +1,8 @@
 cff-version: 1.2.0
 message: "If you use this manuscript, Lean 4 formalization, or verification code, please cite it as below."
 type: software
-title: "Closing SWAP-QROM Quantum Collision Finding at 20/117 via Super-Wave-BHT, Walsh-Bias Energy Tightness, and Sharp QROM Collision Bounds at SHA-384 Parameters"
-version: "5.0.0"
+title: "Closing SWAP-QROM Quantum Collision Finding at 20/117, Unrestricted QROM Separations Below BHT (17/120), Sharp QROM Bounds at SHA-384 Parameters, and Memory-Bounded Collision Lower Bounds"
+version: "6.0.0"
 date-released: "2026-12-30"
 license: Apache-2.0
 repository-code: "https://github.com/jonashertner/wave-bht-qrom-collision"
@@ -17,9 +17,9 @@ keywords:
   - "compressed oracle"
   - "quantum collision finding"
   - "Super-Wave-BHT"
-  - "Wave-BHT"
   - "SWAP-QROM"
+  - "CLEAN-QROM"
   - "Walsh-bias energy"
   - "SHA-384 parameters"
-  - "Merkle tree binding"
+  - "quantum time-space tradeoffs"
   - "Lean 4"

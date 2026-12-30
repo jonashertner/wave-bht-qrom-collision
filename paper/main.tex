@@ -17,14 +17,12 @@
 }
 \makeatother
 \renewcommand{\arraystretch}{1.13}
-\usepackage{xcolor}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta,calc}
 \PassOptionsToPackage{hyphens}{url}
-\usepackage{hyperref}
+\usepackage[hidelinks]{hyperref}
 
 \hypersetup{
-  hidelinks,
   pdfauthor={},
   pdftitle={},
   pdfsubject={},
@@ -85,14 +83,7 @@
 \newcommand{\norm}[1]{\lVert #1 \rVert}
 \newcommand{\E}{\mathbb{E}}
 
-\definecolor{cryptoblue}{RGB}{24,78,140}
-\definecolor{cryptoamber}{RGB}{196,102,16}
-\definecolor{cryptored}{RGB}{172,36,42}
-\definecolor{cryptogray}{RGB}{95,102,110}
-\definecolor{cryptoteal}{RGB}{22,124,114}
-\definecolor{cryptopurple}{RGB}{112,56,148}
-
-\title{\bfseries Closing \texttt{SWAP-QROM} Quantum Collision Finding at $20/117$ via \texttt{Super-Wave-BHT}, Walsh-Bias Energy Tightness, and Sharp QROM Collision Bounds at SHA-384 Parameters}
+\title{\bfseries Closing \texttt{SWAP-QROM} Quantum Collision Finding at $20/117$, Unrestricted QROM Separations Below BHT ($17/120$), Sharp QROM Bounds at SHA-384 Parameters, and Memory-Bounded Collision Lower Bounds}
 \author{%
   Jonas Hertner\\[3pt]
   \normalsize Independent Researcher\\
@@ -104,13 +95,13 @@
 \maketitle
 
 \begin{abstract}
-What is the exact constant $C$ in $P_{\mathrm{coll}} \le C T^3 / M$ for quantum collision finding after $T$ queries to a random function of range size $M$? For twenty-nine years, the benchmark has been Brassard-Hoyer-Tapp (BHT, 1997) at $4/27 \approx 0.1481$. We disprove BHT optimality across every quantum random oracle model (SWAP-, Regime-II XOR-, MOD-, and BIN-QROM), close SWAP-QROM to zero asymptotic gap at $C_{\mathrm{coll}}^{\mathrm{SWAP}} = 20/117 \approx 0.170940$, prove that $\kappa = 2$ is physically tight for standalone $\ell_2$ Walsh-bias energy, and certify sharp bounds across all regimes and at 48-byte SHA-384 parameters.
+What is the exact constant $C$ in $P_{\mathrm{coll}} \le C T^3 / M$ for quantum collision finding after $T$ queries to a random function of range $M$, and how do uncomputation and memory limits reshape it? We disprove Brassard-Hoyer-Tapp (BHT, 1997, $4/27 \approx 0.1481$) optimality across all four reversible QROM models, close SWAP-QROM to zero asymptotic gap at $C_{\mathrm{coll}}^{\mathrm{SWAP}} = 20/117 \approx 0.170940$, prove $\kappa = 2$ tight for standalone $\ell_2$ Walsh-bias energy, separate non-uncomputing CLEAN/ERASURE-QROM below BHT at $17/120 \approx 0.1417$, sharpen physical recording to $\sqrt{2}\sqrt{r/M}$, and prove $S$-qubit advice and multi-collision tradeoffs.
 
-Why is BHT suboptimal? Its rigid two-phase split wastes a third of its queries before building collision amplitude and fails to interfere arrival times. Our unitary algorithm Wave-BHT superposes prefix lengths ($C \ge 0.154238 > 4/27$ in $\mathbb{Q}[\sqrt{2}]$; finite-$T$ $0.157316$, continuum $\approx 0.1585$), while its Regime-I cousin Wave-AH ($T = O(\log_2 M)$) disproves $8/27$ ($\ge 0.308476$, finite-$T$ $0.314162$). Our strengthened algorithm Super-Wave-BHT coherently merges collision-preserving table growth via canonical slot sorting and two-channel matched diffusion, beating BHT, Wave-BHT, and $1/6$ to reach exact $20/117 = (15/13)(4/27)$ across all four oracles (verified to $T = 8000$ at $0.170899$, and strictly $T$-query verified at $T = 6, 8$; at $T = 4$, strict in-memory output is capped at $9/M$). Paired with our output-symmetric potential $Q_{\mathrm{sym}}$ (Beltrami limit $20/117$, pure-integer bound $89859/524288 \approx 0.171392$, $0.26\%$ gap), this closes SWAP-QROM completely, while $2^{-\Delta k}$ coset-lifting decay keeps Wave-AH below $1/3$.
+Unitary Wave-BHT superposes prefix lengths ($C \ge 0.154238$ in $\mathbb{Q}[\sqrt{2}]$; finite-$T$ $0.157316$), while Regime-I Wave-AH ($T = O(\log_2 M)$) beats $8/27$ ($\ge 0.308476$, discrete $0.3162$). Merging collision-preserving table growth via canonical sorting and matched diffusion, Super-Wave-BHT attains exact $20/117 = (15/13)(4/27)$ across SWAP-, XOR-, MOD-, and BIN-QROM (verified to $T = 8000$; strict $T = 4$ in-memory output caps at $9/M$), matching our potential $Q_{\mathrm{sym}}$ ($89859/524288 \approx 0.171392$, $0.26\%$ gap). In Regime-II XOR-QROM ($T \gg \log_2 M$), $\ell_2$-sphere + $Q_{\mathrm{sym}}$ certifies $7775/32768 \approx 0.2373$ ($1.39\times$ above $20/117$), idealized 48-byte SHA-384 parameters ($M = 2^{384}, T = 2^{128}$) and level-tagged $d$-ary Merkle binding ($d \ge 2$) below $0.222117$ ($116453/524288 + 3.28 \times 10^{-11}$, $33.37\%$ below $1/3$), and zero-damping Single-Mask below $1/3$ ($349103/1048576$). Conversely, our 3-state coined Walsh-wave attains $E(\rho) = 2(1 - \rho^2)$ ($\kappa = 2$, empty-database end-to-end; BIN-QROM cousin hits $2/\sqrt{D}$), showing beating $0.20$ requires jointly coupling Walsh bias with collision creation.
 
-In Regime-II XOR-QROM ($T \gg \log_2 M$), our $\ell_2$-sphere bound with $Q_{\mathrm{sym}}$ certifies $7775/32768 \approx 0.2373$ ($1.39\times$ above $20/117$), and at 48-byte SHA-384 parameters ($M = 2^{384}, T = 2^{128}$) and level-tagged $d$-ary Merkle binding ($d \ge 2$) certifies $P_{\mathrm{coll}}^{\mathrm{XOR}} \le 0.222117$ ($116453/524288 + 3.28 \times 10^{-11}$, $1.30\times$ above $20/117$, $33.37\%$ below $1/3$), strictly in the idealized QROM. Conversely, our 3-state coined Walsh-wave attains $E(\rho) = 2(1 - \rho^2)$ ($\kappa = 2$, verified end-to-end from the empty database counting all queries; its BIN-QROM cousin hits $2/\sqrt{D}$ versus repeated Grover $4/\pi$), ruling out universal standalone $\ell_2$ bounds with $\kappa < 2$ and showing that beating $0.20$ requires jointly coupling Walsh concentration with collision creation.
+We prove the uncomputation-norm trichotomy ($1$ for $\mathbb{Z}_M$/XOR, $1 - 1/M^2$ for SWAP, $1/M$ for CLEAN/ERASURE, all $M \ge 2$), show $M_u^{(0)} = M_u P_{\mathrm{phys}}$ tightens recording to $\sqrt{2}\sqrt{r/M}$ (vs. $(3/2)\sqrt{r/M}$ at $c_\bot = +1$), and prove via pinching collapse and all-$T$ SOS polynomials that asymptotic $C_{\mathrm{coll}}^{\mathrm{CLEAN}} \le 17/120 < 4/27 < 20/117$ (DRO floor $1/8$, Sturm-Liouville $0.1281$, finite-$M$ PSD to $(24, 10^6)$). With $S$-qubit memory and no free classical storage, we rule out naive Schmidt-rank measures, prove a Matrix-Chernoff advice bound giving $T^2 S \ge \Omega(N \log(N S))$ (plus tight $S = 0$ claw bound $4\min((T_1 + 1)^2, (T_2 + 1)^2)/N$), and prove via an untouched physical-state inhomogeneous Pascal recurrence and exponential-generating readout that $K$ disjoint $k$-collisions obey $T^{2^k - 1} S_{\mathrm{eff}}^{2^{k-1} - 1} \ge \Omega_k(K^{2^k - 1} N^{2^{k-1} - 1})$ for all $k \ge 2$.
 
-We also prove a $16/27$ BIN-QROM polynomial barrier, Regime-I two-step parity cancellation ($40/117$), and a sub-$1/3$ zero-damping bound ($349103/1048576 \approx 0.3329$). Compressed-oracle reductions are proved in the manuscript. This 41-file archive bundles main.tex, 11 zero-import Lean 4.37.1 modules (98 theorems, axioms [], leanchecker PASS), 9 exact-rational Python verifiers, 16 JSON certificates, and 4 Python Hilbert auditors; all 10 C99 auditors are at https://github.com/jonashertner/wave-bht-qrom-collision/releases/tag/v5.0.0.
+We also prove the $16/27$ BIN-QROM polynomial barrier and Regime-I parity cancellation ($40/117$). Compressed-oracle reductions are proved in the paper. This 44-file archive bundles main.tex, 12 zero-import Lean 4.37.1 modules (107 theorems, axioms [], leanchecker PASS), 10 Python verifiers, 17 JSON certs, and 4 Python Hilbert auditors; all 10 C99 auditors are at https://github.com/jonashertner/wave-bht-qrom-collision/releases/tag/v6.0.0.
 \end{abstract}
 
 \section{Introduction: Exact \texorpdfstring{$20/117$}{20/117} Closure, Walsh-Bias Tightness, and Oracle Regimes}
@@ -127,15 +118,16 @@ Zhandry's polynomial method~\cite{Zha15} established the matching $\Theta(T^3 / 
 This paper resolves the entire landscape and proves that \emph{both} of those remaining walls ($20/117$ in \texttt{SWAP-QROM} and $\kappa = 2.0$ in standalone \texttt{XOR-QROM} Walsh-bias energy) are exact physical quantum laws, each attained by an explicit unitary quantum algorithm:
 \begin{enumerate}[label=\textbf{(\arabic*)},itemsep=2pt]
   \item \textbf{Exact zero-gap closure of \texttt{SWAP-QROM} at $C_{\mathrm{coll}}^{\mathrm{SWAP}} = 20/117$:} First, our prefix-superposition algorithm \textbf{\texttt{Wave-BHT}} (Section~\ref{sec:wave-bht}) disproves BHT's $4/27$ optimality across every QROM model ($\ge 0.154238$ in $\Q[\sqrt{2}]$, finite-$T$ strictly $T$-query verified $0.157316$, continuum $\approx 0.1585$), and its Regime-I cousin \textbf{\texttt{Wave-AH}} ($T = O(\log_2 M)$) disproves $8/27$ optimality ($\ge 0.308476$, finite-$T$ $0.314162$, discrete $\approx 0.3162$). Second, by canonicalizing sorted slots and coherently merging collision-preserving table growth (\texttt{OLD-grow}) via two-channel matched diffusion, our strengthened unitary algorithm \textbf{\texttt{Super-Wave-BHT}} (Section~\ref{sec:super-wave-bht}) beats BHT, \texttt{Wave-BHT}, and even $1/6$ to attain the exact closed-form rate $\mathbf{20/117 = (15/13)(4/27) = 0.170940}$ across all four oracles (verified up to $T = 8000$ at $0.170899$, on all $45{,}664$ concrete functions $H: [N] \to [M]$ with $0$ false positives, and strictly $T$-query verified at $T = 6, 8$; at $T = 4$, we prove algebraically that strict in-memory output is capped at $9/M$, while $5 + 2\sqrt{6}$ is an out-of-memory \texttt{CO} state requiring a $5$-th query). On the upper-bound side, our output-symmetric potential $Q_{\mathrm{sym}}(S)$ (Section~\ref{sec:swap-qsym}) breaks $8/45$ to the exact matching Beltrami limit $20/117$ and certifies $\mathbf{89859/524288 = 0.171392}$ in pure integer arithmetic, closing \texttt{SWAP-QROM} to zero asymptotic gap (certified ratio $\mathbf{1.00265\times}$, a $0.26\%$ gap!). Meanwhile, ordered nested cosets and an exact $2^{-\Delta k}$ coset-lifting overlap decay block \texttt{Wave-AH} from doubling $20/117$ past Zhandry's $1/3$.
-  \item \textbf{Tight Regime-II \texttt{XOR-QROM} and SHA-384-parameter windows, plus physical tightness of $\kappa = 2$:} Fusing $Q_{\mathrm{sym}}(S)$ with our $\ell_2$-sphere Walsh-bias bound ($a_0 = 1/128, K_{\max} = 32795, 15$ Pythagorean lines, $58$ tangents, $96$ wedges; Section~\ref{sec:regime2-separation}) certifies Regime-II \texttt{XOR-QROM} $\mathbf{7775/32768 = 0.237274}$ ($\mathbf{1.388\times}$ above \texttt{Super-Wave-BHT} $20/117$), certifies idealized \texttt{XOR-QROM} at $48$-byte SHA-384 parameters ($M = 2^{384}, T = 2^{128}$) and level-tagged $d$-ary Merkle binding ($d \ge 2$) below $\mathbf{0.222116470370}$ (objective $116453/524288$ plus audited remainder $\le 3.28 \times 10^{-11}$, $\mathbf{1.299\times}$ above $20/117$ and $-33.37\%$ below $1/3$), and certifies the first strictly sub-$1/3$ bound with zero Walsh damping ($\mathbf{349103/1048576 = 0.332931 < 1/3}$). Conversely, our \textbf{$3$-state coined Walsh-wave} (Section~\ref{sec:coined-walsh-wave}) physically attains $E(\rho) = 2(1 - \rho^2)$ ($\kappa = 2.0$, verified end-to-end from the empty database counting all preparation queries, beating repeated \texttt{XOR-Belovs} $8/\pi^2$ by $\pi^2/4 = 2.467\times$; its $2$-state \texttt{BIN-QROM} cousin beats repeated Grover $4/\pi$ at $2/\sqrt{D}$). This proves unconditionally that no universal standalone $\ell_2$ Walsh-energy bound can achieve $\kappa < 2$, establishing that pushing SHA-384 parameters below $0.20$ requires \emph{jointly coupling} Walsh concentration with collision creation.
-  \item \textbf{Complete barrier and obstruction map:} We prove the unconditional $16/27$ polynomial-method barrier in \texttt{BIN-QROM} and sharp $16/9$ $\mathrm{SR}_r$ constant (Section~\ref{sec:poly-barrier}), the three-line Affine-Hull $8/27$ Regime-I No-Go theorem (Section~\ref{sec:affine-hull}), all-codimension Regime-II stability $S(d) R_d^* \le 6 - 3\sqrt{3} < 1$ (Section~\ref{sec:regime2-abelian}), and all seven post-Zhandry obstructions including exact universal \texttt{XOR-DRO} $40/117 > 1/3$ and Regime-I two-step $O_H U O_H$ single-slot zero-subadditivity and parity cancellation (Section~\ref{sec:obstructions}; Table~\ref{tab:master-hierarchy}).
+  \item \textbf{Tight Regime-II \texttt{XOR-QROM} and SHA-384-parameter windows, plus physical tightness of $\kappa = 2$:} Fusing $Q_{\mathrm{sym}}(S)$ with our $\ell_2$-sphere Walsh-bias bound ($a_0 = 1/128, K_{\max} = 32795, 15$ Pythagorean lines, $58$ tangents, $96$ wedges; Section~\ref{sec:regime2-separation}) certifies Regime-II \texttt{XOR-QROM} at $\mathbf{7775/32768} = 0.237274$ ($\mathbf{1.388\times}$ above \texttt{Super-Wave-BHT} at $20/117$), certifies idealized \texttt{XOR-QROM} at $48$-byte SHA-384 parameters ($M = 2^{384}, T = 2^{128}$) and level-tagged $d$-ary Merkle binding ($d \ge 2$) below $\mathbf{0.222116470370}$ (objective $116453/524288$ plus audited remainder $\le 3.28 \times 10^{-11}$, $\mathbf{1.299\times}$ above $20/117$ and $-33.37\%$ below $1/3$), and certifies the first strictly sub-$1/3$ bound with zero Walsh damping ($\mathbf{349103/1048576} = 0.332931 < 1/3$). Conversely, our \textbf{$3$-state coined Walsh-wave} (Section~\ref{sec:coined-walsh-wave}) physically attains $E(\rho) = 2(1 - \rho^2)$ ($\kappa = 2.0$, verified end-to-end from the empty database counting all preparation queries, beating repeated \texttt{XOR-Belovs} $8/\pi^2$ by $\pi^2/4 = 2.467\times$; its $2$-state \texttt{BIN-QROM} cousin beats repeated Grover $4/\pi$ at $2/\sqrt{D}$). This proves unconditionally that no universal standalone $\ell_2$ Walsh-energy bound can achieve $\kappa < 2$, establishing that pushing SHA-384 parameters below $0.20$ requires \emph{jointly coupling} Walsh concentration with collision creation.
+  \item \textbf{Complete barrier and obstruction map:} We prove the unconditional $16/27$ polynomial-method barrier in \texttt{BIN-QROM} and sharp $16/9$ $\mathrm{SR}_r$ constant (Section~\ref{sec:poly-barrier}), the three-line Affine-Hull $8/27$ Regime-I No-Go theorem (Section~\ref{sec:affine-hull}), all-codimension Regime-II stability $S(d) R_d^* \le 6 - 3\sqrt{3} < 1$ (Section~\ref{sec:regime2-abelian}), and all seven post-Zhandry obstructions including exact universal \texttt{XOR-DRO} $40/117 > 1/3$ and Regime-I two-step $O_H U O_H$ single-slot parity cancellation (Section~\ref{sec:obstructions}; Table~\ref{tab:master-hierarchy}).
+  \item \textbf{Unrestricted oracle trichotomy, sub-BHT \texttt{CLEAN/ERASURE-QROM} ($17/120$), sharp $\sqrt{2}$ $\CStO$ ceiling, and memory-bounded collision lower bounds:} In Section~\ref{sec:unrestricted-and-memory}, we prove the exact uncomputation-norm trichotomy ($\Z_M$/\texttt{XOR} $= 1$, \texttt{SWAP} $= 1 - 1/M^2$, \texttt{CLEAN/ERASURE} $= 1/M$ for all $M \ge 2$), show that the physical-subspace contraction $M_u^{(0)} = M_u P_{\mathrm{phys}}$ tightens single-slot $\CStO$ recording to $\sqrt{2}\sqrt{r/M}$ (improving $(3/2)\sqrt{r/M}$ for $c_\bot = +1$, with explicit full-fiber norm scope), and prove via computational-basis pinching collapse and all-$T$ discrete SOS polynomials that non-uncomputing \texttt{CLEAN/ERASURE-QROM} obeys asymptotic $C_{\mathrm{coll}}^{\mathrm{CLEAN}} \le 17/120 < 4/27 < 20/117$ (with exact analytic diagonal DRO floor $1/8 = 0.125$ and Sturm-Liouville $\approx 0.1281$, plus finite-$M$ PSD certificates up to $(24, 10^6)$). Under an $S$-qubit quantum memory limit with no free classical memory, we rule out naive Schmidt-rank progress measures on $\Pi_{\mathrm{coll}}^{\calD}$, prove an unconditional Matrix-Chernoff $S$-qubit quantum-advice random-table bound yielding $T^2 S \ge \Omega(N \log(N S))$ (plus tight $S = 0$ two-stage claw bound $4\min((T_1 + 1)^2, (T_2 + 1)^2)/N$), and prove via an untouched physical-state inhomogeneous Pascal recurrence and exponential-generating readout that $K$ disjoint $k$-collisions obey $T^{2^k - 1} S_{\mathrm{eff}}^{2^{k-1} - 1} \ge \Omega_k(K^{2^k - 1} N^{2^{k-1} - 1})$ for all $k \ge 2$.
 \end{enumerate}
 
 \begin{table}[t]
   \centering
   \scriptsize
   \setlength{\tabcolsep}{1.1pt}
-  \caption{The master quantum collision constant hierarchy. \texttt{Super-Wave-BHT} reaches exact $20/117 = 0.170940$ across all four QROM models, closing \texttt{SWAP-QROM} to zero asymptotic gap against our $Q_{\mathrm{sym}}$ certificate $89859/524288 = 0.171392$ ($1.00265\times$, a $0.26\%$ gap), narrowing Regime-II \texttt{XOR-QROM} ($7775/32768 = 0.2373$) to $1.388\times$, and narrowing idealized \texttt{XOR-QROM} at $48$-byte SHA-384 parameters and $d$-ary Merkle binding ($\le 0.222117$) to $1.299\times$ ($-33.37\%$ vs.\ $1/3$), while \texttt{Wave-AH} disproves Regime-I $8/27$ ($0.3162$) and Single-Mask + $Q_{\mathrm{sym}}$ certifies $349103/1048576 = 0.3329 < 1/3$ with zero $D_w$.}
+  \caption{The master quantum collision constant hierarchy. \texttt{Super-Wave-BHT} reaches exact $20/117 = 0.170940$ across all four reversible QROM models, closing \texttt{SWAP-QROM} to zero asymptotic gap against our $Q_{\mathrm{sym}}$ certificate $89859/524288 = 0.171392$ ($1.00265\times$, a $0.26\%$ gap), narrowing Regime-II \texttt{XOR-QROM} ($7775/32768 = 0.2373$) to $1.388\times$, and narrowing idealized \texttt{XOR-QROM} at $48$-byte SHA-384 parameters and $d$-ary Merkle binding ($\le 0.222117$) to $1.299\times$ ($-33.37\%$ vs.\ $1/3$). Dropping reversible uncomputation (\texttt{CLEAN/ERASURE-QROM}) collapses the asymptotic ceiling strictly below BHT to $17/120 = 0.1417$ (diagonal DRO floor $1/8 = 0.125$, Sturm-Liouville $0.1281$), while \texttt{Wave-AH} disproves Regime-I $8/27$ ($0.3162$) and Single-Mask + $Q_{\mathrm{sym}}$ certifies $349103/1048576 = 0.3329 < 1/3$ with zero $D_w$.}
   \label{tab:master-hierarchy}
   \begin{tabular}{@{}lcccc>{\raggedright\arraybackslash}p{3.00cm}@{}}
     \toprule
@@ -147,6 +139,7 @@ This paper resolves the entire landscape and proves that \emph{both} of those re
     \textbf{\texttt{XOR} Reg.~II ($\gg \log M$)} & $\mathbf{\AGL}$ & $\mathbf{20/117}$ ($0.1709$) & $\mathbf{7775/32768}$ ($\mathbf{0.2373}$) & $\mathbf{1.388\times}$ & \textbf{\texttt{Super-Wave-BHT} (Thm.~\ref{thm:super-wave-bht-exact-20-117}); $\ell_2{+}Q_{\mathrm{sym}}$ (Thm.~\ref{thm:regime2-qsym-wave160})} \\
     \textbf{\texttt{XOR} SHA-384 par.} & $\mathbf{\AGL}$ & $\mathbf{20/117}$ ($0.1709$) & $\mathbf{116453/2^{19} {+} \mathrm{rem}}$ ($\mathbf{0.2221}$) & $\mathbf{1.299\times}$ & \textbf{QROM $F{=}1/G$, Merkle (Thms.~\ref{thm:sha384-qsym-wave160}, \ref{thm:merkle-binding-all-d}); $\kappa{=}2$ (Thm.~\ref{thm:coined-walsh-wave})} \\
     \textbf{\texttt{SWAP-QROM} (All)} & $\mathbf{S_M}$ & $\mathbf{20/117}$ ($0.1709$) & $\mathbf{89859/524288}$ ($\mathbf{0.1714}$) & $\mathbf{1.00265\times}$ & \textbf{Zero-gap closure (Cor.~\ref{cor:swap-zero-gap}, Thm.~\ref{thm:swap-full-commutant-wall})} \\
+    \textbf{\texttt{CLEAN/ERASURE} (All)} & $\mathbf{S_M}$ & DRO $\ge \frac{1}{8}$ ($0.1281$ SL) & $\mathbf{17/120}$ ($\mathbf{0.1417}$) & $< \frac{4}{27}$ & \textbf{Pinching collapse (Thms.~\ref{thm:uncomp-trichotomy}, \ref{thm:clean-qrom-17-120})} \\
     \bottomrule
   \end{tabular}
 \end{table}
@@ -178,76 +171,84 @@ On the upper-bound side, removing either pillar of~\eqref{eq:intro-ah-cancel} co
 
 \begin{figure}[t]
   \centering
-  \begin{tikzpicture}[scale=0.92]
-    \fill[cryptoteal!10] (0.15, 0.02) rectangle (6.65, 3.74);
-    \fill[cryptoamber!10] (6.65, 0.02) rectangle (10.95, 3.74);
-    \fill[cryptored!8] (10.95, 0.02) rectangle (14.20, 3.74);
+  \begin{tikzpicture}[scale=0.90]
+    % Clean classical black-ink top region brackets (zero tint/color fills, zero text-crossing dividers)
+    \draw[thin] (0.05, 3.24) -- (0.05, 3.40) -- (7.05, 3.40) -- (7.05, 3.24);
+    \node[font=\scriptsize\bfseries, fill=white, inner sep=1.8pt] at (3.55, 3.40) {Below $8/27$: \texttt{CLEAN}, \texttt{SWAP} \& $\ell_2{+}Q_{\mathrm{sym}}$};
 
-    \node[font=\scriptsize\bfseries, color=cryptoteal!90!black] at (3.40, 3.46) {Below $8/27$: \texttt{SWAP} \& $\ell_2{+}Q_{\mathrm{sym}}$};
-    \node[font=\scriptsize\bfseries, color=cryptoamber!90!black] at (8.80, 3.46) {Reg.~I \& Sub-$1/3$ SM};
-    \node[font=\scriptsize\bfseries, color=cryptored!90!black] at (12.58, 3.46) {Poly barrier};
+    \draw[thin] (7.22, 3.24) -- (7.22, 3.40) -- (11.12, 3.40) -- (11.12, 3.24);
+    \node[font=\scriptsize\bfseries, fill=white, inner sep=1.8pt] at (9.17, 3.40) {Reg.~I \& Sub-$1/3$ SM};
 
-    \draw[thick, black!80, -{Latex[length=2.4mm]}] (0.15, 1.50) -- (14.25, 1.50);
-    \draw[white, line width=3pt] (12.05, 1.45) -- (12.35, 1.55);
-    \draw[black!80, thick] (12.02, 1.37) -- (12.16, 1.63);
-    \draw[black!80, thick] (12.22, 1.37) -- (12.36, 1.63);
+    \draw[thin] (11.30, 3.24) -- (11.30, 3.40) -- (14.45, 3.40) -- (14.45, 3.24);
+    \node[font=\scriptsize\bfseries, fill=white, inner sep=1.8pt] at (12.88, 3.40) {Poly barrier};
 
-    % 4/27 = 0.1481
-    \draw[cryptogray, very thick] (0.50, 1.24) -- (0.50, 1.74);
-    \fill[cryptogray] (0.50, 1.50) circle (2.6pt);
-    \node[below, align=center, font=\scriptsize\bfseries, color=cryptogray] at (0.50, 1.18) {BHT\\$4/27$\\$0.1481$};
+    % Main horizontal axis (pure black)
+    \draw[thick, -{Latex[length=2.4mm]}] (0.00, 1.56) -- (14.55, 1.56);
+    \draw[white, line width=3.2pt] (12.60, 1.50) -- (12.90, 1.62);
+    \draw[thick] (12.56, 1.42) -- (12.70, 1.70);
+    \draw[thick] (12.76, 1.42) -- (12.90, 1.70);
+
+    % CLEAN-QROM: 17/120 = 0.1417 (DRO floor 1/8 = 0.125)
+    \draw[very thick] (0.52, 1.28) -- (0.52, 1.84);
+    \draw[thick, fill=white] (0.52, 1.56) circle (3.0pt);
+    \node[below, align=center, font=\scriptsize\bfseries] at (0.52, 1.22) {\texttt{CLEAN} UB\\$17/120$\\(DRO $\ge 1/8$)};
+
+    % BHT: 4/27 = 0.1481
+    \draw[thick, dashed] (1.68, 1.28) -- (1.68, 1.84);
+    \fill (1.68, 1.56) circle (2.6pt);
+    \node[above, align=center, font=\scriptsize] at (1.68, 1.88) {BHT\\$4/27$\\$0.1481$};
 
     % Wave-BHT: 0.1542 Q[sqrt(2)] / 0.1573 CI
-    \draw[cryptoteal!80!black, very thick] (1.66, 1.22) -- (1.66, 1.84);
-    \fill[cryptoteal!80!black] (1.66, 1.50) circle (3.2pt);
-    \node[above, align=center, font=\scriptsize\bfseries, color=cryptoteal!90!black] at (1.58, 1.86) {\texttt{Wave-BHT}\\$0.1542$\\($0.1573$ CI)};
+    \draw[thick] (2.82, 1.28) -- (2.82, 1.84);
+    \draw[thick, fill=white] (2.82, 1.56) circle (2.6pt);
+    \node[below, align=center, font=\scriptsize] at (2.82, 1.22) {\texttt{Wave-BHT}\\$0.1542$\\($0.1573$ CI)};
 
-    % SWAP Q_sym 89859/524288 = 0.1714 & Super-Wave-BHT EXACT 20/117 = 0.1709
-    \draw[cryptoteal, very thick] (3.00, 1.22) -- (3.00, 1.84);
-    \fill[cryptoteal] (3.00, 1.50) circle (3.2pt);
-    \node[below, align=center, font=\scriptsize\bfseries, color=cryptoteal] at (2.88, 1.18) {\texttt{Super-Wave-BHT}\\$\mathbf{20/117}$ (exact)\\\texttt{SWAP} UB $0.1714$};
+    % Super-Wave-BHT EXACT 20/117 & SWAP UB 89859/524288
+    \draw[very thick] (4.12, 1.26) -- (4.12, 1.88);
+    \fill (4.12, 1.56) circle (3.4pt);
+    \node[above, align=center, font=\scriptsize\bfseries] at (4.06, 1.90) {\texttt{Super-Wave-BHT}\\$20/117$ (exact)\\\texttt{SWAP} UB $0.1714$};
 
-    % SHA-384 Q_sym 116453/524288 = 0.2221
-    \draw[cryptoblue!85!black, very thick] (4.30, 1.22) -- (4.30, 1.84);
-    \fill[cryptoblue!85!black] (4.30, 1.50) circle (3.2pt);
-    \node[above, align=center, font=\scriptsize\bfseries, color=cryptoblue!85!black] at (4.24, 1.86) {SHA-384 $Q_{\mathrm{sym}}$\\$116453/2^{19}$\\$0.2221$};
+    % SHA-384 Q_sym: 116453/524288 = 0.2221
+    \draw[very thick] (5.38, 1.28) -- (5.38, 1.84);
+    \fill (5.38, 1.56) circle (3.0pt);
+    \node[below, align=center, font=\scriptsize\bfseries] at (5.36, 1.22) {SHA-384 $Q_{\mathrm{sym}}$\\$116453/2^{19}$\\$0.2221$};
 
-    % XOR Reg II Q_sym 7775/32768 = 0.2373
-    \draw[cryptoblue, very thick] (5.52, 1.22) -- (5.52, 1.80);
-    \fill[cryptoblue] (5.52, 1.50) circle (3.0pt);
-    \node[below, align=center, font=\scriptsize\bfseries, color=cryptoblue] at (5.36, 1.18) {\texttt{XOR} Reg.~II\\$7775/32768$\\$0.2373$};
+    % XOR Reg II Q_sym: 7775/32768 = 0.2373
+    \draw[thick] (6.48, 1.28) -- (6.48, 1.84);
+    \fill (6.48, 1.56) circle (2.8pt);
+    \node[above, align=center, font=\scriptsize] at (6.42, 1.88) {\texttt{XOR} Reg.~II\\$7775/32768$\\$0.2373$};
 
-    % 8/27 = 0.2963
-    \draw[cryptored, very thick] (6.65, 1.22) -- (6.65, 1.80);
-    \fill[cryptored] (6.65, 1.50) circle (3.0pt);
-    \node[above, align=center, font=\scriptsize\bfseries, color=cryptored] at (6.65, 1.86) {AH Wall\\$8/27$\\$0.2963$};
+    % AH Wall: 8/27 = 0.2963
+    \draw[thick, dashed] (7.68, 1.28) -- (7.68, 1.84);
+    \draw[thick, fill=white] (7.68, 1.56) circle (2.8pt);
+    \node[below, align=center, font=\scriptsize] at (7.68, 1.22) {AH Wall\\$8/27$\\$0.2963$};
 
-    % Wave-AH 0.3085 Q[sqrt(2)] / 0.3162 opt
-    \draw[cryptoamber!90!black, very thick] (8.00, 1.22) -- (8.00, 1.84);
-    \fill[cryptoamber!90!black] (8.00, 1.50) circle (3.2pt);
-    \node[below, align=center, font=\scriptsize\bfseries, color=cryptoamber!90!black] at (7.98, 1.18) {\texttt{Wave-AH}\\$0.3085$\\($0.3162$ opt)};
+    % Wave-AH: 0.3085 / 0.3162 opt
+    \draw[very thick] (8.92, 1.28) -- (8.92, 1.84);
+    \fill (8.92, 1.56) circle (3.0pt);
+    \node[above, align=center, font=\scriptsize\bfseries] at (8.92, 1.88) {\texttt{Wave-AH}\\$0.3085$\\($0.3162$ opt)};
 
-    % SM+Q_sym 0.3329 < 1/3 < Univ DRO 40/117 = 0.3419
-    \draw[cryptopurple, very thick] (9.55, 1.22) -- (9.55, 1.84);
-    \fill[cryptopurple] (9.55, 1.50) circle (2.8pt);
-    \node[above, align=center, font=\scriptsize\bfseries, color=cryptopurple] at (9.48, 1.86) {SM+$Q_{\mathrm{sym}} < 1/3$\\$0.3329$ ($0$ $D_w$)\\(DRO $40/117$)};
+    % SM+Q_sym 0.3329 < 1/3 < DRO 40/117
+    \draw[thick] (10.35, 1.28) -- (10.35, 1.84);
+    \draw[thick, fill=white] (10.35, 1.56) circle (2.8pt);
+    \node[below, align=center, font=\scriptsize] at (10.35, 1.22) {SM+$Q_{\mathrm{sym}}{<}1/3$\\$0.3329$ ($0$ $D_w$)\\(DRO $40/117$)};
 
-    % BIN 16/27 = 0.5926
-    \draw[cryptored, very thick] (11.15, 1.22) -- (11.15, 1.84);
-    \fill[cryptored] (11.15, 1.50) circle (3.2pt);
-    \node[below, align=center, font=\scriptsize\bfseries, color=cryptored] at (11.15, 1.18) {\texttt{BIN} Barrier\\$16/27$ ($4\times$)\\$0.5926$};
+    % BIN Barrier: 16/27 = 0.5926
+    \draw[very thick] (11.88, 1.28) -- (11.88, 1.84);
+    \fill (11.88, 1.56) circle (3.0pt);
+    \node[above, align=center, font=\scriptsize\bfseries] at (11.88, 1.88) {\texttt{BIN} Barrier\\$16/27$ ($4\times$)\\$0.5926$};
 
-    % Zhandry SR_r 16/9 = 1.778
-    \draw[black!75, very thick] (13.28, 1.22) -- (13.28, 1.80);
-    \fill[black!75] (13.28, 1.50) circle (3.0pt);
-    \node[above, align=center, font=\scriptsize\bfseries, color=black!80] at (13.28, 1.86) {Zhandry $\mathrm{SR}_r$\\$\approx 16/9$\\$1.778$};
+    % Zhandry SR_r: ~16/9 = 1.778
+    \draw[thick] (13.68, 1.28) -- (13.68, 1.84);
+    \draw[thick, fill=white] (13.68, 1.56) circle (2.8pt);
+    \node[below, align=center, font=\scriptsize] at (13.68, 1.22) {Zhandry $\mathrm{SR}_r$\\$\approx 16/9$\\$1.778$};
   \end{tikzpicture}
-  \caption{The unified quantum collision constant ladder certified in this paper. \texttt{Super-Wave-BHT} attains exact $20/117 = 0.170940 > 1/6$, closing \texttt{SWAP-QROM} to zero asymptotic gap against our certified bound $89859/524288 = 0.171392$ ($1.00265\times$). All strict rational inequalities ordering the $25$-point defensive ladder plus the $11$-point headline hierarchy and window closure ratios ($< 1.0027\times$ \texttt{SWAP}, $< 1.30\times$ SHA-384, $< 1.39\times$ Regime~II) are kernel-checked in \texttt{Wave160\allowbreak QROM\allowbreak Bounds.lean}, \texttt{Lean11\_\allowbreak Super\allowbreak Wave\allowbreak BHT\allowbreak And\allowbreak Walsh\allowbreak Wave\allowbreak Tightness.lean}, and \texttt{WaveBHT\allowbreak Disproof.lean}, all with empty axiom footprint \texttt{[]}.}
+  \caption{The unified quantum collision constant ladder certified in this paper (pure black ink). Dropping reversible uncomputation (\texttt{CLEAN/ERASURE-QROM}) collapses the asymptotic ceiling below BHT to $17/120 = 0.1417$ (diagonal DRO floor $1/8 = 0.125$), whereas \texttt{Super-Wave-BHT} attains exact $20/117 = 0.170940 > 1/6$, closing \texttt{SWAP-QROM} to zero asymptotic gap against our certified bound $89859/524288 = 0.171392$ ($1.00265\times$). All strict rational inequalities ordering the $12$-point oracle separation chain, the $25$-point defensive ladder, and all window closure ratios are kernel-checked in \texttt{Lean12\_\allowbreak Unrestricted\allowbreak QROM.lean}, \texttt{Lean11\_\allowbreak Super\allowbreak Wave\allowbreak BHT\allowbreak And\allowbreak Walsh\allowbreak Wave\allowbreak Tightness.lean}, \texttt{Wave160\allowbreak QROM\allowbreak Bounds.lean}, and \texttt{WaveBHT\allowbreak Disproof.lean}, all with empty axiom footprint \texttt{[]}.}
   \label{fig:oracle-ladder}
 \end{figure}
 
 \paragraph{Organization of the paper.}
-Section~\ref{sec:oracles} defines all five canonical quantum oracles, the $k = 1$ \texttt{SWAP-QROM} $S = 3$ walk, compressed recording operators, and Belovs's learning-graph master law. Section~\ref{sec:poly-barrier} proves the unconditional $16/27$ polynomial-method barrier in \texttt{BIN-QROM} and pins Zhandry's sharp $\mathcal{D}_r^{\mathrm{inj}} / \mathrm{SR}_r$ constant at $16/9$. Section~\ref{sec:affine-hull} proves the Affine-Hull $W_{\mathrm{fixed}}$ attack, the Regime-I $8/27$ No-Go Theorem, and the SHA-384 crossover. Section~\ref{sec:swap-breakthrough} proves the $S_M$-symmetric \texttt{SWAP-QROM} $3 \times 3$ reduction, solves its exact analytical $8/45$ single-slot DRO continuum limit ($187047/1048576$) and $3$-irrep Johnson-scheme obstruction at $8/45$, breaks $8/45$ via $Q_{\mathrm{sym}}(S)$ to exact Weierstrass Beltrami limit $\mathbf{20/117 = 0.170940 < 8/45}$ (and Kadlec's exact universal \texttt{XOR-DRO} constant $\mathbf{40/117}$), proves the support-local $S_N \times S_M$-commutant lower wall $\ge 20/117 > 1/6$, and certifies $\mathbf{89859/524288 = 0.171392}$. Section~\ref{sec:wave-bht} disproves BHT's $4/27$ optimality (via \texttt{Wave-BHT}) and Regime-I $8/27$ optimality (via \texttt{Wave-AH}), and in Section~\ref{sec:super-wave-bht} introduces \textbf{\texttt{Super-Wave-BHT}} attaining exact $\mathbf{20/117}$ across all four oracles (closing \texttt{SWAP-QROM} to zero asymptotic gap), settles exact finite-$T$ rates at $T = 4, 6, 8, 20$, and proves exponential $2^{-\Delta k}$ coset-lifting obstruction for \texttt{Wave-AH}. Section~\ref{sec:regime2-abelian} proves Regime-II stability for Abelian oracles via Fourier-bias decay and all-codimension Subspace Chernoff ($S(d) R_d^* \le 6 - 3\sqrt{3} < 1$). Section~\ref{sec:obstructions} maps all seven post-Zhandry obstructions in \texttt{XOR-QROM}. Section~\ref{sec:regime2-separation} breaks deep below $8/27$ inside \texttt{XOR-QROM}, proves static single-slot $\kappa \to 2.0$ tightness and (in Section~\ref{sec:coined-walsh-wave}) full dynamic physical tightness of $\kappa = 2.0$ via our \textbf{$3$-state coined Walsh-wave} (verified end-to-end from the empty database counting all queries, alongside the $2$-state \texttt{BIN-QROM} coined Grover wave at $2/\sqrt{D}$), and fuses $\ell_2$-sphere bounds with $Q_{\mathrm{sym}}$ to certify Regime-II $\mathbf{7775/32768}$ ($1.388\times$ above $20/117$), idealized $48$-byte SHA-384 and $d$-ary Merkle binding $\mathbf{\le 0.222116470370}$ ($1.299\times$ above $20/117$), and strictly sub-$1/3$ Single-Mask + $Q_{\mathrm{sym}}$ ($\mathbf{349103/1048576 < 1/3}$). Section~\ref{sec:records} certifies our universal cusp records and consolidates all $17$ global certificates. Section~\ref{sec:verification} documents our $11$ zero-import Lean~4.37.1 leaves ($98$ theorems, \texttt{[]} axioms), $9$ pure-\texttt{Fraction} verifiers, independent Python and C99 auditors, and provenance boundaries.
+Section~\ref{sec:oracles} defines all five canonical quantum oracles, the $k = 1$ \texttt{SWAP-QROM} $S = 3$ walk, compressed recording operators, and Belovs's learning-graph master law. Section~\ref{sec:poly-barrier} proves the unconditional $16/27$ polynomial-method barrier in \texttt{BIN-QROM} and pins Zhandry's sharp $\mathcal{D}_r^{\mathrm{inj}} / \mathrm{SR}_r$ constant at $16/9$. Section~\ref{sec:affine-hull} proves the Affine-Hull $W_{\mathrm{fixed}}$ attack, the Regime-I $8/27$ No-Go Theorem, and the SHA-384 crossover. Section~\ref{sec:swap-breakthrough} proves the $S_M$-symmetric \texttt{SWAP-QROM} $3 \times 3$ reduction, solves its exact analytical $8/45$ single-slot DRO continuum limit ($187047/1048576$) and $3$-irrep Johnson-scheme obstruction at $8/45$, breaks $8/45$ via $Q_{\mathrm{sym}}(S)$ to exact Weierstrass Beltrami limit $\mathbf{20/117 = 0.170940 < 8/45}$ (and Kadlec's exact universal \texttt{XOR-DRO} constant $\mathbf{40/117}$), proves the support-local $S_N \times S_M$-commutant lower wall $\ge 20/117 > 1/6$, and certifies $\mathbf{89859/524288 = 0.171392}$. Section~\ref{sec:wave-bht} disproves BHT's $4/27$ optimality (via \texttt{Wave-BHT}) and Regime-I $8/27$ optimality (via \texttt{Wave-AH}), and in Section~\ref{sec:super-wave-bht} introduces \textbf{\texttt{Super-Wave-BHT}} attaining exact $\mathbf{20/117}$ across all four oracles (closing \texttt{SWAP-QROM} to zero asymptotic gap), settles exact finite-$T$ rates at $T = 4, 6, 8, 20$, and proves exponential $2^{-\Delta k}$ coset-lifting obstruction for \texttt{Wave-AH}. Section~\ref{sec:regime2-abelian} proves Regime-II stability for Abelian oracles via Fourier-bias decay and all-codimension Subspace Chernoff ($S(d) R_d^* \le 6 - 3\sqrt{3} < 1$). Section~\ref{sec:obstructions} maps all seven post-Zhandry obstructions in \texttt{XOR-QROM}. Section~\ref{sec:regime2-separation} breaks deep below $8/27$ inside \texttt{XOR-QROM}, proves static single-slot $\kappa \to 2.0$ tightness and (in Section~\ref{sec:coined-walsh-wave}) full dynamic physical tightness of $\kappa = 2.0$ via our \textbf{$3$-state coined Walsh-wave} (verified end-to-end from the empty database counting all queries, alongside the $2$-state \texttt{BIN-QROM} coined Grover wave at $2/\sqrt{D}$), and fuses $\ell_2$-sphere bounds with $Q_{\mathrm{sym}}$ to certify Regime-II $\mathbf{7775/32768}$ ($1.388\times$ above $20/117$), idealized $48$-byte SHA-384 and $d$-ary Merkle binding $\mathbf{\le 0.222116470370}$ ($1.299\times$ above $20/117$), and strictly sub-$1/3$ Single-Mask + $Q_{\mathrm{sym}}$ ($\mathbf{349103/1048576 < 1/3}$). Section~\ref{sec:records} certifies our universal cusp records and consolidates all $17$ global polynomial/LMI certificates. Section~\ref{sec:unrestricted-and-memory} establishes the exact uncomputation-norm trichotomy, the sharpened $\sqrt{2}\sqrt{r/M}$ physical-subspace $\CStO$ ceiling, the strict sub-BHT $17/120$ \texttt{CLEAN/ERASURE-QROM} separation (with $1/8$ analytic diagonal DRO floor and Zhandry readout bridge), Schmidt-rank obstructions, the Matrix-Chernoff $S$-qubit quantum-advice random-table bound ($T^2 S \ge \Omega(N \log(N S))$) and tight $S = 0$ claw bound, and the repaired $S$-qubit $K$ disjoint $k$-collisions time-space lower bound via an untouched physical-state inhomogeneous Pascal recurrence and exponential-generating readout. Section~\ref{sec:verification} documents our $12$ zero-import Lean~4.37.1 leaves ($107$ theorems, \texttt{[]} axioms), $10$ exact-rational Python verifiers, independent Python and C99 auditors, and provenance boundaries.
 
 \section{The Five Canonical Quantum Oracles and Dual Recording Potentials}
 \label{sec:oracles}
@@ -548,91 +549,89 @@ Our compiled C99 auditor \texttt{audit\_\allowbreak affine\_\allowbreak hull\_\a
 \begin{figure}[t]
   \centering
   \begin{tikzpicture}[scale=0.92]
-    \fill[cryptoblue!6] (0, 0) rectangle (5.20, 5.88);
-    \fill[cryptoteal!5] (5.20, 0) rectangle (10.75, 5.88);
-
-    \draw[thick, color=black!80] (0, 0) -- (10.80, 0);
-    \draw[thick, color=black!80] (0, 0) -- (0, 5.92);
+    % Clean classical black-ink plot (zero tint/color fills)
+    \draw[thick] (0, 0) -- (10.80, 0);
+    \draw[thick] (0, 0) -- (0, 5.92);
 
     \foreach \yv/\ylbl in {0.05/0.05, 0.10/0.10, 0.15/0.15, 0.20/0.20, 0.25/0.25, 0.30/0.30, 0.35/0.35} {
       \pgfmathsetmacro{\yp}{\yv * 15.5}
-      \draw[black!10, thin] (0, \yp) -- (10.80, \yp);
-      \draw[black!70] (-0.08, \yp) -- (0, \yp);
+      \draw[very thin, loosely dotted] (0, \yp) -- (10.80, \yp);
+      \draw[thin] (-0.08, \yp) -- (0, \yp);
       \node[left, font=\footnotesize] at (-0.12, \yp) {$\ylbl$};
     }
     \foreach \lt/\xp in {2/0.56, 4/1.68, 6/2.80, 8/3.92, 10/5.04, 12/6.16, 14/7.28, 16/8.40, 18/9.52} {
-      \draw[black!70] (\xp, -0.08) -- (\xp, 0);
+      \draw[thin] (\xp, -0.08) -- (\xp, 0);
       \node[below, font=\footnotesize] at (\xp, -0.10) {$2^{\lt}$};
     }
     \draw[white, line width=3pt] (9.88, -0.04) -- (10.12, 0.04);
-    \draw[black!80, thick] (9.84, -0.12) -- (9.96, 0.12);
-    \draw[black!80, thick] (10.00, -0.12) -- (10.12, 0.12);
-    \draw[black!70] (10.55, -0.08) -- (10.55, 0);
+    \draw[thick] (9.84, -0.12) -- (9.96, 0.12);
+    \draw[thick] (10.00, -0.12) -- (10.12, 0.12);
+    \draw[thin] (10.55, -0.08) -- (10.55, 0);
     \node[below, font=\footnotesize] at (10.55, -0.10) {$2^{128}$};
 
-    \draw[cryptopurple, thick, dotted] (5.20, 0) -- (5.20, 5.88);
-    \node[anchor=south, font=\scriptsize\bfseries, color=cryptoblue] at (2.55, 5.94) {Regime~I ($T = O(\log_2 M)$)};
-    \node[anchor=south, font=\scriptsize\bfseries, color=cryptoteal] at (8.05, 5.94) {Regime~II ($T \gg \log_2 M$)};
-    \node[anchor=west, font=\scriptsize\bfseries, color=cryptopurple, fill=white, inner sep=1.2pt] at (5.34, 0.45) {$T \approx 3\log_2 M$};
-    \draw[cryptopurple, thin, ->] (5.33, 0.45) -- (5.22, 0.45);
+    \draw[thick, dotted] (5.20, 0) -- (5.20, 5.88);
+    \node[anchor=south, font=\scriptsize\bfseries] at (2.55, 5.94) {Regime~I ($T = O(\log_2 M)$)};
+    \node[anchor=south, font=\scriptsize\bfseries] at (8.05, 5.94) {Regime~II ($T \gg \log_2 M$)};
+    \node[anchor=west, font=\scriptsize\bfseries, fill=white, inner sep=1.2pt] at (5.34, 0.45) {$T \approx 3\log_2 M$};
+    \draw[thin, ->] (5.33, 0.45) -- (5.22, 0.45);
 
     % XOR Linear UB: 11005/32768 = 0.3358 -> y = 5.206
-    \draw[cryptopurple, very thick] (0, 5.206) -- (10.80, 5.206);
-    \node[anchor=south west, font=\scriptsize\bfseries, color=cryptopurple, fill=white, inner sep=1pt] at (0.12, 5.26) {\texttt{XOR} Linear UB: $11005/32768 = 0.3358$};
+    \draw[very thick] (0, 5.206) -- (10.80, 5.206);
+    \node[anchor=south west, font=\scriptsize\bfseries, fill=white, inner sep=1pt] at (0.12, 5.26) {\texttt{XOR} Linear UB: $11005/32768 = 0.3358$};
 
     % Wave-AH Regime I: 0.3162 -> y = 4.901
-    \draw[cryptoamber, very thick, densely dotted] (0, 4.901) -- (5.20, 4.901);
-    \node[anchor=south west, font=\scriptsize\bfseries, color=cryptoamber!90!black, inner sep=0.4pt] at (0.12, 4.92) {\texttt{Wave-AH} Reg.~I LB: $0.3162$};
+    \draw[thick, densely dotted] (0, 4.901) -- (5.20, 4.901);
+    \node[anchor=south west, font=\scriptsize, fill=white, inner sep=0.6pt] at (0.12, 4.92) {\texttt{Wave-AH} Reg.~I LB: $0.3162$};
 
     % 8/27 wall = 0.2963 -> y = 4.593
-    \draw[cryptored, thick, dashed] (0, 4.593) -- (10.80, 4.593);
-    \node[anchor=south east, font=\scriptsize\bfseries, color=cryptored, fill=white, inner sep=0.8pt] at (10.74, 4.63) {Affine-Hull: $8/27 = 0.2963$};
+    \draw[thick, dashed] (0, 4.593) -- (10.80, 4.593);
+    \node[anchor=south east, font=\scriptsize\bfseries, fill=white, inner sep=0.8pt] at (10.74, 4.63) {Affine-Hull: $8/27 = 0.2963$};
 
     % Regime-II Linear XOR + Q_sym UB: 7775/32768 = 0.2373 -> y = 3.678
-    \draw[cryptoblue!85!black, very thick] (6.10, 3.678) -- (10.80, 3.678);
-    \node[anchor=south east, font=\scriptsize\bfseries, color=cryptoblue!90!black, fill=white, inner sep=0.8pt] at (10.74, 3.72) {\texttt{XOR} Reg.~II $Q_{\mathrm{sym}}$: $0.2373$};
+    \draw[very thick, dash dot] (6.10, 3.678) -- (10.80, 3.678);
+    \node[anchor=south east, font=\scriptsize\bfseries, fill=white, inner sep=0.8pt] at (10.74, 3.72) {\texttt{XOR} Reg.~II $Q_{\mathrm{sym}}$: $0.2373$};
 
     % SHA-384 NL + Q_sym UB: 116453/524288 = 0.2221 -> y = 3.443
-    \draw[cryptoblue!60!teal, very thick, densely dashed] (6.10, 3.443) -- (10.80, 3.443);
-    \fill[cryptoblue!60!teal] (10.55, 3.443) circle (2.8pt);
-    \node[anchor=north east, font=\scriptsize\bfseries, color=cryptoblue!60!teal, fill=white, inner sep=0.5pt] at (10.42, 3.41) {SHA-384 $Q_{\mathrm{sym}}$: $0.2221$};
+    \draw[thick, densely dashed] (6.10, 3.443) -- (10.80, 3.443);
+    \fill (10.55, 3.443) circle (2.8pt);
+    \node[anchor=north east, font=\scriptsize\bfseries, fill=white, inner sep=0.6pt] at (10.42, 3.40) {SHA-384 $Q_{\mathrm{sym}}$: $0.2221$};
 
-    % SWAP-QROM Certified Q_sym UB: 89859/524288 = 0.1714 -> y = 2.657 & Super-Wave-BHT EXACT 20/117 = 0.1709 -> y = 2.650
-    \draw[cryptoteal, very thick] (0, 2.657) -- (10.80, 2.657);
-    \node[anchor=south east, font=\scriptsize\bfseries, color=cryptoteal, fill=white, inner sep=0.5pt] at (10.74, 2.685) {\texttt{SWAP} exact $20/117$ (UB $0.1714$)};
+    % SWAP-QROM Certified Q_sym UB: 89859/524288 = 0.1714 & Super-Wave-BHT EXACT 20/117
+    \draw[very thick] (0, 2.657) -- (10.80, 2.657);
+    \node[anchor=south east, font=\scriptsize\bfseries, fill=white, inner sep=0.6pt] at (10.74, 2.685) {\texttt{SWAP} exact $20/117$ (UB $0.1714$)};
 
     % Wave-BHT LB: 0.1573 -> y = 2.438
-    \draw[cryptoteal!70!black, thick, densely dotted] (0, 2.438) -- (10.80, 2.438);
-    \node[anchor=west, font=\scriptsize\bfseries, color=cryptoteal!75!black, fill=white, inner sep=1pt] at (0.45, 1.85) {\texttt{Wave-BHT}: $0.1573$};
-    \draw[cryptoteal!75!black, thin, ->] (1.65, 1.98) -- (2.05, 2.42);
+    \draw[thin, densely dotted] (0, 2.438) -- (10.80, 2.438);
+    \node[anchor=west, font=\scriptsize, fill=white, inner sep=1pt] at (0.45, 1.85) {\texttt{Wave-BHT}: $0.1573$};
+    \draw[thin, ->] (1.65, 1.98) -- (2.05, 2.42);
 
     % BHT 4/27 = 0.1481 -> y = 2.296
-    \draw[cryptogray, very thick, dashed] (0, 2.296) -- (10.80, 2.296);
-    \node[anchor=north east, font=\scriptsize\bfseries, color=cryptogray, fill=white, inner sep=0.8pt] at (10.74, 2.22) {BHT: $4/27 = 0.1481$};
+    \draw[thick, loosely dashed] (0, 2.296) -- (10.80, 2.296);
+    \node[anchor=north east, font=\scriptsize, fill=white, inner sep=0.8pt] at (10.74, 2.22) {BHT: $4/27 = 0.1481$};
 
     % Affine-Hull curve
-    \draw[cryptoblue, very thick]
+    \draw[ultra thick]
       (0.33, 2.871) -- (1.01, 3.751) -- (1.63, 4.202) -- (2.24, 4.581) --
       (2.80, 4.591) -- (3.92, 4.593) -- (4.48, 4.593) -- (5.04, 4.593) --
       (5.60, 3.760) -- (6.16, 2.226) -- (7.28, 0.630) -- (8.40, 0.161) --
       (9.52, 0.040);
-    \draw[cryptoblue, very thick, densely dotted] (10.15, 0.025) -- (10.55, 0.025);
+    \draw[very thick, densely dotted] (10.15, 0.025) -- (10.55, 0.025);
 
-    \fill[cryptoblue] (0.33, 2.871) circle (2.2pt);
-    \fill[cryptoblue] (1.01, 3.751) circle (2.2pt);
-    \fill[cryptoblue] (5.04, 4.593) circle (2.8pt);
-    \fill[cryptoblue] (6.16, 2.226) circle (2.5pt);
-    \fill[cryptoblue] (8.40, 0.161) circle (2.2pt);
+    \draw[thick, fill=white] (0.33, 2.871) circle (2.3pt);
+    \draw[thick, fill=white] (1.01, 3.751) circle (2.3pt);
+    \fill (5.04, 4.593) circle (2.8pt);
+    \draw[thick, fill=white] (6.16, 2.226) circle (2.5pt);
+    \draw[thick, fill=white] (8.40, 0.161) circle (2.3pt);
 
-    \node[anchor=west, font=\scriptsize, color=cryptoblue, fill=white, inner sep=0.8pt] at (0.68, 2.98) {$T = 3$: $5/27$};
-    \draw[cryptoblue, thin, ->] (0.66, 2.96) -- (0.39, 2.88);
-    \node[anchor=north west, font=\scriptsize, color=cryptoblue, fill=white, inner sep=1pt] at (1.16, 3.68) {$T = 7$: $83/343$};
-    \node[anchor=north, font=\scriptsize\bfseries, color=cryptoblue, fill=white, inner sep=1pt] at (3.25, 4.18) {$T = 2^{10}$: $2.0000\times$ BHT};
-    \draw[cryptoblue, thin, ->] (4.38, 4.20) -- (4.98, 4.54);
-    \node[anchor=west, font=\scriptsize, color=cryptoblue, fill=white, inner sep=1pt] at (6.36, 1.56) {$T = 2^{12}$: $0.9696\times$ BHT};
-    \draw[cryptoblue, thin, ->] (6.35, 1.66) -- (6.20, 2.17);
-    \node[anchor=center, font=\scriptsize, color=cryptoblue, fill=white, inner sep=1pt] at (9.18, 0.78) {$T = 2^{16}$: $0.0702\times$};
-    \draw[cryptoblue, thin, ->] (8.82, 0.62) -- (8.46, 0.22);
+    \node[anchor=west, font=\scriptsize, fill=white, inner sep=0.8pt] at (0.68, 2.98) {$T = 3$: $5/27$};
+    \draw[thin, ->] (0.66, 2.96) -- (0.39, 2.88);
+    \node[anchor=north west, font=\scriptsize, fill=white, inner sep=1pt] at (1.16, 3.68) {$T = 7$: $83/343$};
+    \node[anchor=north, font=\scriptsize\bfseries, fill=white, inner sep=1pt] at (3.25, 4.18) {$T = 2^{10}$: $2.0000\times$ BHT};
+    \draw[thin, ->] (4.38, 4.20) -- (4.98, 4.54);
+    \node[anchor=west, font=\scriptsize, fill=white, inner sep=1pt] at (6.36, 1.56) {$T = 2^{12}$: $0.9696\times$ BHT};
+    \draw[thin, ->] (6.35, 1.66) -- (6.20, 2.17);
+    \node[anchor=center, font=\scriptsize, fill=white, inner sep=1pt] at (9.18, 0.78) {$T = 2^{16}$: $0.0702\times$};
+    \draw[thin, ->] (8.82, 0.62) -- (8.46, 0.22);
 
     \node[below, font=\small] at (5.40, -0.56) {Query budget $T$ at $48$-byte SHA-384 ($M = 2^{384}$)};
     \node[rotate=90, above, font=\small] at (-0.78, 2.95) {Effective collision constant $M \cdot P_{\mathrm{coll}}(T, M) / T^3$};
@@ -1123,8 +1122,8 @@ On literal $H: [N] \to [M]$ ($N \to \infty$, leading $1/M$ term) in both \texttt
     9 - (6 - b^2 + 4bd) \;=\; (1 - b)(3 - b) + 4b(1 - d) \;\ge\; 0 \qquad \forall\, b, d \in [0, 1],
   \]
   proving the strict $\mathrm{CI}$-only maximum at $T = 4$ is exactly $\mathbf{9/M}$ (attained at $b = d = 1$ by plain \texttt{BHT-k2}). The $4$-query \texttt{OLD-grow} schedule ($0 \to 1 \to 2 \to 3 \to 2$) attains $(\sqrt{3} + \sqrt{2})^2 = 5 + 2\sqrt{6} = 9.898979/M$ strictly in $\mathrm{CO}(2)$ ($\mathrm{CI} = 0$), requiring a $5$-th readout query.
-  \item \textbf{Strict $\mathrm{CI}$-only \texttt{OLD-grow} breakthroughs at $T = 6$ and $T = 8$ (zero extra query):} At $T = 6$, \texttt{Super-Wave-BHT} achieves exact $\mathrm{CI} + \mathrm{CO} = 27 + 9 = 36/M = 6^3/6$ and strict $\mathrm{CI}$-only $(\sqrt{6} + 2\sqrt{3})^2 = 18 + 12\sqrt{2} = 34.9706/M$ ($C = 0.161901$, vs.\ plain BHT $30/M$). At $T = 8$, strict $\mathrm{CI}$-only hits $(\sqrt{6} + 4\sqrt{3})^2 = 54 + 24\sqrt{2} = 87.9411/M$ ($C = 0.171760 > 89859/524288 > 20/117 > 1/6$, vs.\ plain BHT $78/M$).
-  \item \textbf{Two-phase \texttt{Super-BHT-$k$} formula and unavoidable $+\Omega(T^{-1/2})$ shift:} Building a table of size $k$ with \texttt{OLD-grow} ($\mathrm{CI}(k) = \sqrt{k(k - 1)/(2M)}$) followed by $(T - k)/2$ ping-pong cycles $k \leftrightarrow k - 1$ ($T - k$ even) gives the exact strict $\mathrm{CI}$-only probability
+  \item \textbf{Strict $\mathrm{CI}$-only \textup{\texttt{OLD-grow}} breakthroughs at $T = 6$ and $T = 8$ (zero extra query):} At $T = 6$, \texttt{Super-Wave-BHT} achieves exact $\mathrm{CI} + \mathrm{CO} = 27 + 9 = 36/M = 6^3/6$ and strict $\mathrm{CI}$-only $(\sqrt{6} + 2\sqrt{3})^2 = 18 + 12\sqrt{2} = 34.9706/M$ ($C = 0.161901$, vs.\ plain BHT $30/M$). At $T = 8$, strict $\mathrm{CI}$-only hits $(\sqrt{6} + 4\sqrt{3})^2 = 54 + 24\sqrt{2} = 87.9411/M$ ($C = 0.171760 > 89859/524288 > 20/117 > 1/6$, vs.\ plain BHT $78/M$).
+  \item \textbf{Two-phase \textup{\texttt{Super-BHT-$k$}} formula and unavoidable $+\Omega(T^{-1/2})$ shift:} Building a table of size $k$ with \texttt{OLD-grow} ($\mathrm{CI}(k) = \sqrt{k(k - 1)/(2M)}$) followed by $(T - k)/2$ ping-pong cycles $k \leftrightarrow k - 1$ ($T - k$ even) gives the exact strict $\mathrm{CI}$-only probability
   \[
     M \cdot P_{\mathrm{Super\text{-}BHT\text{-}}k}(T, k) \;=\; (k - 1)\!\left(T - k + \sqrt{\frac{k}{2}}\right)^2,
   \]
@@ -1149,7 +1148,7 @@ Why can \texttt{Wave-AH} (Regime~I of \texttt{XOR-QROM}) not double \texttt{Supe
   \centering
   \scriptsize
   \setlength{\tabcolsep}{1.0pt}
-  \caption{Independent zero-shared-code C99 hostile audits of \texttt{Super-Wave-BHT} (\texttt{hostile\_super\_wave\_bht.c} in public GitHub release \texttt{v5.0.0}, \texttt{clang -O3 -Wall -Wextra -Werror -std=c99}, $0$ warnings, $0$ false positives): full-space gate unitarity, exhaustive average over all $45{,}664$ concrete functions $H: [N] \to [M]$, literal $1/N^2$ scaling, sparse random-$H$ with $H(x) = 0$, and deterministic $SO(2)$ $C_2$-tracked evolution through $T = 8000$.}
+  \caption{Independent zero-shared-code C99 hostile audits of \texttt{Super-Wave-BHT} (\texttt{hostile\_\allowbreak super\_\allowbreak wave\_\allowbreak bht.c} in public GitHub release \texttt{v6.0.0}, \texttt{clang -O3} \texttt{-Wall -Wextra -Werror -std=c99}, $0$ warnings, $0$ false positives): full-space gate unitarity, exhaustive average over all $45{,}664$ concrete functions $H: [N] \to [M]$, literal $1/N^2$ scaling, sparse random-$H$ with $H(x) = 0$, and deterministic $SO(2)$ $C_2$-tracked evolution through $T = 8000$.}
   \label{tab:super-wave-bht-audits}
   \begin{tabular}{@{}lcccc@{}}
     \toprule
@@ -1383,39 +1382,39 @@ At $T = 3$, the $(M - 1)M$ $r = 1 \to 2$ LMI block-diagonalizes into five blocks
   \centering
   \begin{tikzpicture}[scale=0.87]
     \begin{scope}[shift={(0, 0)}]
-      \draw[thick, color=black!80] (0, 0) -- (5.90, 0);
-      \draw[thick, color=black!80] (0, 0) -- (0, 4.30);
+      \draw[thick] (0, 0) -- (5.90, 0);
+      \draw[thick] (0, 0) -- (0, 4.30);
 
       \foreach \yv/\ylbl in {0.2/0.2, 0.4/0.4, 0.6/0.6, 0.8/0.8, 1.0/1.0} {
         \pgfmathsetmacro{\yp}{\yv * 3.80}
-        \draw[black!10, thin] (0, \yp) -- (5.90, \yp);
-        \draw[black!70] (-0.07, \yp) -- (0, \yp);
+        \draw[very thin, loosely dotted] (0, \yp) -- (5.90, \yp);
+        \draw[thin] (-0.07, \yp) -- (0, \yp);
         \node[left, font=\scriptsize] at (-0.10, \yp) {$\ylbl$};
       }
       \foreach \dv in {1, 2, 3, 4, 5, 6, 7, 8} {
         \pgfmathsetmacro{\xp}{(\dv - 0.5) * 0.72}
-        \draw[black!70] (\xp, -0.07) -- (\xp, 0);
+        \draw[thin] (\xp, -0.07) -- (\xp, 0);
         \node[below, font=\scriptsize] at (\xp, -0.09) {$\dv$};
       }
 
-      \draw[cryptored, thick, dashed] (0, 3.80) -- (5.90, 3.80);
-      \node[anchor=south east, font=\scriptsize\bfseries, color=cryptored] at (5.88, 3.83) {BHT threshold $S(d) R_d^* = 1$};
+      \draw[thick, dashed] (0, 3.80) -- (5.90, 3.80);
+      \node[anchor=south east, font=\scriptsize\bfseries] at (5.88, 3.83) {BHT threshold $S(d) R_d^* = 1$};
 
-      \draw[cryptoamber, thick, densely dashed]
+      \draw[thick, densely dotted]
         (2.52, 2.687) -- (3.24, 1.900) -- (3.96, 1.344) -- (4.68, 0.950) -- (5.40, 0.672);
-      \node[anchor=west, font=\scriptsize, color=cryptoamber!90!black] at (3.12, 2.52) {$\sqrt{8 / 2^d}$ ($d \ge 4$)};
-      \draw[cryptoamber, thin, ->] (3.12, 2.50) -- (2.90, 2.30);
+      \node[anchor=west, font=\scriptsize, fill=white, inner sep=0.8pt] at (3.12, 2.52) {$\sqrt{8 / 2^d}$ ($d \ge 4$)};
+      \draw[thin, ->] (3.12, 2.50) -- (2.90, 2.30);
 
-      \draw[cryptoblue, very thick]
+      \draw[very thick]
         (0.36, 3.055) -- (1.08, 2.487) -- (1.80, 2.128) -- (2.52, 1.769) --
         (3.24, 1.411) -- (3.96, 1.085) -- (4.68, 0.811) -- (5.40, 0.594);
       \foreach \xp/\yp in {0.36/3.055, 1.08/2.487, 1.80/2.128, 2.52/1.769, 3.24/1.411, 3.96/1.085, 4.68/0.811, 5.40/0.594} {
-        \fill[cryptoblue] (\xp, \yp) circle (2.2pt);
+        \fill (\xp, \yp) circle (2.2pt);
       }
 
-      \node[anchor=south west, font=\scriptsize\bfseries, color=cryptoblue] at (0.48, 3.08) {$d = 1$: $6 - 3\sqrt{3} = 0.804$};
-      \node[anchor=north, font=\scriptsize, color=cryptoblue] at (1.58, 1.42) {$d = 3$: $14/25$};
-      \draw[cryptoblue, thin, ->] (1.60, 1.45) -- (1.78, 2.06);
+      \node[anchor=south west, font=\scriptsize\bfseries, fill=white, inner sep=0.6pt] at (0.48, 3.08) {$d = 1$: $6 - 3\sqrt{3} = 0.804$};
+      \node[anchor=north, font=\scriptsize, fill=white, inner sep=0.6pt] at (1.58, 1.42) {$d = 3$: $14/25$};
+      \draw[thin, ->] (1.60, 1.45) -- (1.78, 2.06);
 
       \node[below, font=\footnotesize] at (2.95, -0.48) {Subspace codimension $d$ ($D = 2^d$)};
       \node[rotate=90, above, font=\footnotesize] at (-0.62, 2.10) {Product $S(d) \cdot R_d^*$};
@@ -1423,40 +1422,40 @@ At $T = 3$, the $(M - 1)M$ $r = 1 \to 2$ LMI block-diagonalizes into five blocks
     \end{scope}
 
     \begin{scope}[shift={(7.45, 0)}]
-      \draw[thick, color=black!80] (0, 0) -- (5.90, 0);
-      \draw[thick, color=black!80] (0, 0) -- (0, 4.30);
+      \draw[thick] (0, 0) -- (5.90, 0);
+      \draw[thick] (0, 0) -- (0, 4.30);
 
       \foreach \yv/\ylbl in {0.01/0.01, 0.02/0.02, 0.03/0.03, 0.04/0.04, 0.05/0.05} {
         \pgfmathsetmacro{\yp}{\yv * 72.0}
-        \draw[black!10, thin] (0, \yp) -- (5.90, \yp);
-        \draw[black!70] (-0.07, \yp) -- (0, \yp);
+        \draw[very thin, loosely dotted] (0, \yp) -- (5.90, \yp);
+        \draw[thin] (-0.07, \yp) -- (0, \yp);
         \node[left, font=\scriptsize] at (-0.10, \yp) {$\ylbl$};
       }
       \foreach \lm/\lbl in {3/8, 4/16, 5/32, 6/64, 8/256, 10/1024} {
         \pgfmathsetmacro{\xp}{(\lm - 2.5) * 0.56}
-        \draw[black!70] (\xp, -0.07) -- (\xp, 0);
+        \draw[thin] (\xp, -0.07) -- (\xp, 0);
         \node[below, font=\scriptsize] at (\xp, -0.09) {$\lbl$};
       }
       \draw[white, line width=3pt] (4.82, -0.04) -- (5.06, 0.04);
-      \draw[black!80, thick] (4.78, -0.10) -- (4.90, 0.10);
-      \draw[black!80, thick] (4.94, -0.10) -- (5.06, 0.10);
-      \draw[black!70] (5.55, -0.07) -- (5.55, 0);
+      \draw[thick] (4.78, -0.10) -- (4.90, 0.10);
+      \draw[thick] (4.94, -0.10) -- (5.06, 0.10);
+      \draw[thin] (5.55, -0.07) -- (5.55, 0);
       \node[below, font=\scriptsize] at (5.55, -0.09) {$10^6$};
 
-      \draw[cryptored, thick, dashed]
+      \draw[thick, dashed]
         (1.96, 3.442) -- (2.52, 1.721) -- (3.08, 0.861) -- (3.64, 0.430) -- (4.20, 0.215);
-      \node[anchor=west, font=\scriptsize\bfseries, color=cryptored] at (2.78, 1.98) {$3.06 / M$ law};
-      \draw[cryptored, thin, ->] (2.78, 1.98) -- (2.55, 1.75);
+      \node[anchor=west, font=\scriptsize\bfseries, fill=white, inner sep=0.6pt] at (2.78, 1.98) {$3.06 / M$ law};
+      \draw[thin, ->] (2.78, 1.98) -- (2.55, 1.75);
 
-      \draw[cryptoteal, very thick]
+      \draw[very thick]
         (0.28, 1.953) -- (0.84, 1.241) -- (1.40, 3.687) -- (1.96, 2.653) -- (3.08, 0.822) -- (4.20, 0.215);
-      \draw[cryptoteal, very thick, densely dotted] (5.10, 0.02) -- (5.55, 0.01);
+      \draw[very thick, densely dotted] (5.10, 0.02) -- (5.55, 0.01);
       \foreach \xp/\yp in {0.28/1.953, 0.84/1.241, 1.40/3.687, 1.96/2.653, 3.08/0.822, 4.20/0.215, 5.55/0.015} {
-        \fill[cryptoteal] (\xp, \yp) circle (2.2pt);
+        \fill (\xp, \yp) circle (2.2pt);
       }
 
-      \node[anchor=south west, font=\scriptsize\bfseries, color=cryptoteal] at (1.50, 3.72) {Peak $M = 32$: $0.0512$};
-      \node[anchor=south, font=\scriptsize, color=cryptoteal] at (5.38, 0.22) {$\to 0$};
+      \node[anchor=south west, font=\scriptsize\bfseries, fill=white, inner sep=0.6pt] at (1.50, 3.72) {Peak $M = 32$: $0.0512$};
+      \node[anchor=south, font=\scriptsize] at (5.38, 0.22) {$\to 0$};
 
       \node[below, font=\footnotesize] at (2.95, -0.48) {Range size $M = 2^n$};
       \node[rotate=90, above, font=\footnotesize] at (-0.68, 2.10) {Scaled gap $M \cdot (\mathrm{DRO} - \mathrm{AGL})$};
@@ -2031,7 +2030,7 @@ All six cleared-denominator symmetric inner products of $K^2 U_3(K)^2 = K^2 I_3$
   \centering
   \scriptsize
   \setlength{\tabcolsep}{1.5pt}
-  \caption{Independent zero-shared-code C99 hostile audits of the $3$-state coined Walsh-wave and $2$-state \texttt{BIN-QROM} coined Grover wave (\texttt{hostile\_wallB\_audit.c} and \texttt{hostile\_wallB\_e2e.c} in GitHub release \texttt{v5.0.0}, \texttt{clang -O3 -Wall -Wextra -Werror -std=c99}, $0$ warnings), including literal multi-slot Hilbert spaces and end-to-end physical quadrant walks starting strictly from empty database $\ket{(0, 0, 0)}$ counting all $T_{\mathrm{tot}} = T_{\mathrm{init}} + T_{\mathrm{run}}$ queries.}
+  \caption{Independent zero-shared-code C99 hostile audits of the $3$-state coined Walsh-wave and $2$-state \texttt{BIN-QROM} coined Grover wave (\texttt{hostile\_wallB\_audit.c} and \texttt{hostile\_wallB\_e2e.c} in GitHub release \texttt{v6.0.0}, \texttt{clang -O3 -Wall -Wextra -Werror -std=c99}, $0$ warnings), including literal multi-slot Hilbert spaces and end-to-end physical quadrant walks starting strictly from empty database $\ket{(0, 0, 0)}$ counting all $T_{\mathrm{tot}} = T_{\mathrm{init}} + T_{\mathrm{run}}$ queries.}
   \label{tab:coined-walsh-wave-audits}
   \begin{tabular}{@{}lcccc@{}}
     \toprule
@@ -2274,13 +2273,339 @@ Table~\ref{tab:all-certs} consolidates all seventeen pure-\texttt{Fraction} glob
   \end{tabular}
 \end{table}
 
+
+\section{Unrestricted Oracle Separations and Memory-Bounded Collision Lower Bounds}
+\label{sec:unrestricted-and-memory}
+
+Sections~\ref{sec:swap-breakthrough} through~\ref{sec:regime2-separation} closed \texttt{SWAP-QROM} to zero asymptotic gap at $C_{\mathrm{coll}}^{\mathrm{SWAP}} = 20/117$, proved $\kappa = 2$ physically tight for standalone $\ell_2$ Walsh-bias energy, and narrowed Regime-II \texttt{XOR-QROM} to $[20/117, 7775/32768]$ ($[20/117, 0.222117]$ at $48$-byte SHA-384 parameters). Two fundamental structural questions follow directly:
+\begin{enumerate}[label=\textbf{(\arabic*)},itemsep=2pt]
+  \item \textbf{Role of reversible uncomputation and exact physical $\CStO$ recording norms:} Does \texttt{SWAP-QROM}'s $20/117$ constant arise from overwriting registers without uncomputation, or does dropping reversible uncomputation push the collision rate \emph{below} even BHT's $4/27$? And what is the sharpest single-slot compressed-oracle recording norm on the physical subspace $V_{\mathrm{phys}}$?
+  \item \textbf{Quantum memory bounds with no free classical memory:} What unconditional collision and multi-collision tradeoffs hold when the adversary is restricted to $S$ qubits of memory ($\dim \calH_A = 2^S$) with zero free classical storage?
+\end{enumerate}
+This section answers both questions completely. Throughout Subsections~\ref{sec:uncomp-trichotomy}-\ref{sec:clean-qrom-17-120}, for a random function $H: [N_{\mathrm{in}}] \to [M]$ purified in $\bigotimes_x \C^M$ with uniform prior $\ket{s} = M^{-1/2}\sum_{h = 0}^{M - 1} \ket{h}$, let $P_\bot := \ket{s}\bra{s}$, $P_{\mathrm{rec}} := I_M - \ket{s}\bra{s}$, and for an $r$-element recorded image $S \subset [M]$ ($G = [M] \setminus S$, $g = M - r$, $p = r/M$, $q = 1 - p$), let $P_S^{\mathrm{RW}} := P_{\mathrm{rec}} \Pi_S P_{\mathrm{rec}} = \Pi_{S_0} + \frac{M - r}{M}\ket{s_\perp}\bra{s_\perp}$ where $\ket{s_\perp} = \sqrt{q}\ket{u_S} - \sqrt{p}\ket{u_G}$.
+
+\subsection{Exact Uncomputation-Norm Trichotomy and Sharp Physical-Subspace \texorpdfstring{$\CStO$}{CStO} Ceilings}
+\label{sec:uncomp-trichotomy}
+
+Introduce the third natural boundary oracle, the non-uncomputing \textbf{\texttt{CLEAN/ERASURE-QROM}} defined by the Stinespring isometry
+\begin{equation}
+  V_H^{\mathrm{clean}}\ket{x, w} \;=\; \ket{x, w} \otimes \ket{H(x)}_{Y_t},
+  \qquad V_x^{\mathrm{clean}}: \C^M \to \C^M_Y \otimes \C^M,\quad V_x^{\mathrm{clean}}\ket{h} = \ket{h}_Y\ket{h}_{D_x},
+  \label{eq:clean-qrom-def}
+\end{equation}
+which writes $H(x)$ into a fresh target register $Y_t$ (or equivalently applies the overwrite-to-environment isometry $W_x\ket{y}_Y\ket{h}_{D_x} = \ket{h}_Y\ket{y}_{E_t}\ket{h}_{D_x}$ discarding the prior $y$ into an inaccessible environment $E_t$, with no inverse oracle). Notice $V_H^{\mathrm{clean}}$ embeds cleanly into \texttt{SWAP-QROM} by passing a fresh $\ket{\bot}$ register at every query ($O_H^{\mathrm{swap}}\ket{x, \bot} = \ket{x, H(x)}$).
+
+\begin{theorem}[Exact Uncomputation-Norm Trichotomy]
+\label{thm:uncomp-trichotomy}
+Let $M \ge 2$ be any integer range size. Measure single-slot uncomputation strength from the recorded subspace $P_{\mathrm{rec}}$ back to the empty slot $P_\bot$ by:
+\begin{itemize}[itemsep=1.5pt]
+  \item $U(O_x, M) := \norm{(I_Y \otimes P_\bot)\, O_x\, (I_Y \otimes P_{\mathrm{rec}})}_{\mathrm{op}}^2$ for unitary oracles $O_x^{\mathrm{add}}$ (modular addition over $\Z_M$, specializing to bitwise \texttt{XOR} on $\F_2^n$ when $M = 2^n$) and $O_x^{\mathrm{swap}}$ on $\calH_Y \otimes \C^M$;
+  \item $U(V_x^{\mathrm{clean}}, M) := \norm{(I_Y \otimes P_\bot)\, V_x^{\mathrm{clean}}\, P_{\mathrm{rec}}}_{\mathrm{op}}^2$ for the non-uncomputing isometry $V_x^{\mathrm{clean}}: \C^M \to \C^M_Y \otimes \C^M$ (which has no input $Y$ register), and identically $\norm{(I_Y \otimes I_{E_t} \otimes P_\bot)\, W_x\, (I_Y \otimes P_{\mathrm{rec}})}_{\mathrm{op}}^2$ for the overwrite-to-environment isometry $W_x$.
+\end{itemize}
+Then for every integer $M \ge 2$,
+\begin{equation}
+  U(\Z_M/\mathrm{XOR}, M) \;=\; 1,
+  \qquad
+  U(\mathrm{SWAP}, M) \;=\; 1 - \frac{1}{M^2},
+  \qquad
+  U(\mathrm{CLEAN}, M) \;=\; \frac{1}{M},
+  \label{eq:uncomp-trichotomy}
+\end{equation}
+with strict separation $\frac{1}{M} < 1 - \frac{1}{M^2} < 1$ for every $M \ge 2$.
+\end{theorem}
+
+\begin{proof}
+For any unitary $O_x$ on $\calH_Y \otimes \C^M$, let $A := (I_Y \otimes \bra{s}) O_x (I_Y \otimes P_{\mathrm{rec}})$. Because $P_{\mathrm{rec}} = I_M - \ket{s}\bra{s}$ and $O_x$ is unitary, $A A^\dagger = I_Y - B B^\dagger$ where $B_{y, y'} := \bra{y, s} O_x \ket{y', s}$.
+\begin{enumerate}[label=\textbf{(\arabic*)},itemsep=1.5pt]
+  \item \textbf{$\Z_M$-addition / \texttt{XOR-QROM}:} For $y \mapsto (y + h) \bmod M$ (or $y \oplus h$ when $M = 2^n$), $B_{y, y'} = M^{-1}\sum_{h \in [M]} \mathbf{1}_{y' + h = y} = 1/M$, so $B = \ket{s}\bra{s}_Y$ is a rank-$1$ projector. Hence $I_M - B^2 = I_M - \ket{s}\bra{s}_Y$ has eigenvalues $0$ (multiplicity~$1$) and $1$ (multiplicity $M - 1$), giving $U(\Z_M/\mathrm{XOR}, M) = 1$.
+  \item \textbf{\texttt{SWAP-QROM}:} On $\calH_Y = \C^{M + 1} = \spn\{\ket{0}, \dots, \ket{M - 1}, \ket{\bot}\}$, direct action gives $B\ket{\bot} = M^{-1/2}\ket{s}_Y$ and $B\ket{y} = M^{-1}\ket{\bot} + \frac{M - 1}{M}\ket{y}$. On $\ket{s}_Y^\perp$ ($\dim M - 1$), $B$ acts as $\frac{M - 1}{M} I$, yielding eigenvalue $1 - ((M - 1)/M)^2 = (2M - 1)/M^2$ of $I_{M + 1} - B^2$. On $\spn\{\ket{\bot}, \ket{s}_Y\}$, $B$ has trace $(M - 1)/M$ and determinant $-1/M$, factoring as $(M\lambda - M)(M\lambda + 1) = M^2\lambda^2 - M(M - 1)\lambda - M = 0$ with eigenvalues $+1$ and $-1/M$. Thus $I_{M + 1} - B^2$ has exact spectrum $\{0^{(\times 1)},\, (2M - 1)/M^2{}^{(\times (M - 1))},\, 1 - 1/M^2{}^{(\times 1)}\}$. Since $(M^2 - 1) - (2M - 1) = (M - 2)^2 + 2(M - 2) \ge 0$ for all $M \ge 2$ (equality $3/4 = 3/4$ at $M = 2$; strict inequality for all $M \ge 3$), the exact top eigenvalue is $1 - 1/M^2$.
+  \item \textbf{\texttt{CLEAN/ERASURE-QROM}:} Direct calculation gives $V_x^{\mathrm{clean}\dagger}(I_Y \otimes \ket{s}\bra{s}) V_x^{\mathrm{clean}} = M^{-1} I_M$ (and $W_x^\dagger(I_Y \otimes I_{E_t} \otimes \ket{s}\bra{s}) W_x = M^{-1}(I_Y \otimes I_M)$), so restricting to $P_{\mathrm{rec}}$ gives exact operator norm squared $1/M$.
+\end{enumerate}
+The strict ordering $M < M^2 - 1 < M^2$, non-strict dominance $2M - 1 \le M^2 - 1$ (with equality $3 = 3$ at $M = 2$), and characteristic factorization are kernel-checked universally for all $M \ge 2$ in \texttt{anc/lean/\allowbreak Lean12\_\allowbreak Unrestricted\allowbreak QROM.lean} (\texttt{uncomputation\_\allowbreak norm\_\allowbreak trichotomy\_\allowbreak int}, axioms \texttt{[]}) and verified by exact full-matrix eigendecomposition across $M \in \{2, 3, 4, 8, 16, 32\}$ in \texttt{anc/\allowbreak verify\_\allowbreak wave221\_\allowbreak qrom.py} (\texttt{[A1]}).
+\end{proof}
+
+Next, we determine the exact single-slot Walsh-bias invariants and sharpen the textbook $2\sqrt{r/M}$ compressed-oracle recording ceiling~\cite{Zha19,LZ19,CFHL21} on the physical subspace $V_{\mathrm{phys}} := \operatorname{Im}(P_{\mathrm{phys}})$, where $P_{\mathrm{phys}} := I_{M + 1} - \ket{s}\bra{s} = S_{\mathrm{swap}}(I_{M + 1} - \ket{\bot}\bra{\bot}) S_{\mathrm{swap}}$ is the exact invariant subspace containing every reachable compressed-oracle state $\ket{\psi_t}$. For any nontrivial character $\chi_u: [M] \to \C$ ($\sum_{y \in [M]} \chi_u(y) = 0$, $\lvert \chi_u(y) \rvert = 1$, covering both binary Walsh characters $(-1)^{u \cdot y}$ on $\F_2^n$ and complex cyclic characters $e^{2\pi i u y / M}$ on $\Z_M$), let $Z_u := \operatorname{diag}(\chi_u(y))_{y \in [M]}$, $Z_u(S) := \sum_{y \in S} \chi_u(y)$, and $\delta_u(S) := Z_u(S)/r$ ($\lvert \delta_u(S) \rvert \le 1$). On $V_{\mathrm{phys}}$, Zhandry's compressed-oracle block $M_u^{(c_\bot)} := S_{\mathrm{swap}}(Z_u \oplus c_\bot \ket{\bot}\bra{\bot}) S_{\mathrm{swap}}$ is independent of the unphysical diagonal entry $c_\bot \in \C$, yet its off-diagonal recording block $T_{\mathrm{phys}}^{(c_\bot)} := \Pi_S M_u^{(c_\bot)} (I - \Pi_S) P_{\mathrm{phys}}$ depends directly on $c_\bot$ because $(I - \Pi_S) P_{\mathrm{phys}}$ has nonzero overlap with $\ket{s} = S_{\mathrm{swap}}\ket{\bot}$. Choosing $c_\bot = 0$ yields the physical contraction $M_u^{(0)} := M_u^{(+1)} P_{\mathrm{phys}}$ ($\norm{M_u^{(0)}}_{\mathrm{op}} = 1$), strictly improving the $c_\bot = +1$ unitary constant $3/2$ to $\sqrt{2}$.
+
+\begin{theorem}[Walsh-Bias Invariants and Sharp $\sqrt{2}\sqrt{r/M}$ Physical-Subspace $\CStO$ Ceiling]
+\label{thm:physical-csto-sqrt2}
+Let $M \ge 2$, $S \subset [M]$ of size $r = p M$ ($1 \le r \le M - 1$, $g = M - r$), and $\chi_u$ ($u \neq 0$) be any nontrivial Walsh (for $M = 2^n$) or $\Z_M$ cyclic character.
+\begin{enumerate}[label=\textbf{(\arabic*)},itemsep=1.5pt]
+  \item \textbf{Exact rank-$1$ $G_0 \to \mathrm{coll}$ spectrum (real Walsh $\chi_u$):} The operator $P_{G_0}(Z_u P_S^{\mathrm{RW}} Z_u) P_{G_0} = \frac{r}{M}(P_{G_0}\ket{\hat{u}})(\bra{\hat{u}} P_{G_0})$ has exact rank $1$ and unique nonzero eigenvalue
+  \[
+    \lambda(u; S) \;=\; \frac{r(M - r)}{M^2} - \frac{r\,Z_u(S)^2}{M^2 (M - r)},
+  \]
+  maximized at balanced masks $Z_u(S) = 0$.
+  \item \textbf{Exact fresh-to-symmetric focusing:} We have $\bra{s_\perp} Z_u \ket{s} = Z_u(S) / \sqrt{r(M - r)}$; at an annihilator mask $Z_u(S) = \pm r$, all fresh collision weight focuses coherently into $\ket{s_\perp}$ (zero leakage into $S_0$), whereas \texttt{SWAP-QROM} dilutes symmetric target coupling as $S_{\mathrm{SWAP}}(r) = 1 + 2/r \to 1$.
+  \item \textbf{Sharp physical contraction ceiling ($c_\bot = 0$, $\sqrt{2}\sqrt{r/M}$):} The contraction $M_u^{(0)} := S_{\mathrm{swap}}(Z_u \oplus 0\ket{\bot}\bra{\bot})S_{\mathrm{swap}} = M_u^{(+1)} P_{\mathrm{phys}}$ obeys $\norm{M_u^{(0)}}_{\mathrm{op}} = 1$, acts identically to $\CStO_{x, u}$ on every $\ket{\psi} \in V_{\mathrm{phys}}$, and its off-diagonal transition block $T_{\mathrm{phys}}^{(0)} := \Pi_S M_u^{(0)} (I - \Pi_S) P_{\mathrm{phys}}$ has rank at most~$2$ with exact trace identity (for BOTH real Walsh and complex $\Z_M$ cyclic characters)
+  \begin{equation}
+    \frac{\operatorname{Tr}\!\left(T_{\mathrm{phys}}^{(0)} T_{\mathrm{phys}}^{(0)\dagger}\right)}{p}
+    \;=\; 2 - p^2\!\left(1 + 3\lvert \delta_u(S) \rvert^2\right)
+    \;\le\; 2
+    \quad \Longrightarrow \quad
+    \norm{T_{\mathrm{phys}}^{(0)}}_{\mathrm{op}} \;\le\; \sqrt{2}\,\sqrt{\frac{r}{M}}.
+    \label{eq:csto-sqrt2}
+  \end{equation}
+  In particular, for every physical state $\ket{\psi} \in V_{\mathrm{phys}}$,
+  \begin{equation}
+    \norm{\Pi_S \CStO_{x, u} \ket{\psi}}
+    \;=\; \norm{\Pi_S M_u^{(0)} \ket{\psi}}
+    \;\le\; \norm{\Pi_S \ket{\psi}} + \sqrt{\frac{2 r}{M}}\,\norm{\ket{\psi}}.
+    \label{eq:csto-sqrt2-step}
+  \end{equation}
+  \item \textbf{Standard unitary extension ceiling ($c_\bot = +1$, $(3/2)\sqrt{r/M}$):} For the standard unitary $M_u^{(+1)} = S_{\mathrm{swap}}(Z_u \oplus \ket{\bot}\bra{\bot})S_{\mathrm{swap}}$ with real characters ($\delta_u \in [-1, 1]$), $T_{\mathrm{phys}}^{(+1)} := \Pi_S M_u^{(+1)} (I - \Pi_S) P_{\mathrm{phys}}$ obeys the exact sum-of-squares trace identity
+  \begin{equation}
+    \frac{9}{4} - \frac{\operatorname{Tr}\!\left(T_{\mathrm{phys}}^{(+1)} T_{\mathrm{phys}}^{(+1)\dagger}\right)}{p}
+    \;=\; \frac{1}{4}\bigl(1 - 2 p(1 - 2\delta_u)\bigr)^2 + p^2(1 - \delta_u^2)
+    \;\ge\; 0
+    \quad \Longrightarrow \quad
+    \norm{T_{\mathrm{phys}}^{(+1)}}_{\mathrm{op}} \;\le\; \frac{3}{2}\sqrt{\frac{r}{M}},
+    \label{eq:csto-3-2}
+  \end{equation}
+  attained with exact equality whenever $6 \mid M$ (e.g.\ $M = 6, r = 1, S = \{1\}, u = 3$ in $\Z_6$, where $p = 1/6, \delta_u = -1$) and approached asymptotically on $M = 2^n$ as $n \to \infty$ (via $r = \lfloor 2^n / 6 \rfloor$ inside the hyperplane $u \cdot y = 1$, since $3 \nmid 2^n$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Parts~(1) and~(2) follow directly by writing $P_S^{\mathrm{RW}} = \Pi_S - \ket{s}\bra{s}\Pi_S - \Pi_S\ket{s}\bra{s} + p\ket{s}\bra{s}$ and expanding in $P_{G_0}$ and $\ket{s_\perp}$, noting $P_{G_0}\ket{s} = 0$ and $\bra{s}Z_u\ket{s} = 0$. For~(3), expanding $S_{\mathrm{swap}} = (I_M - \ket{s}\bra{s}) + \ket{s}\bra{\bot} + \ket{\bot}\bra{s}$ around $Z_u \oplus 0\ket{\bot}\bra{\bot}$ with $\ket{\hat{u}} := Z_u\ket{s}$ and $\ket{\hat{u}^*} := Z_u^\dagger\ket{s}$ gives
+\[
+  M_u^{(0)} \;=\; (Z_u \oplus 0) - \ket{s}\bra{\hat{u}^*} - \ket{\hat{u}}\bra{s} + \ket{\hat{u}}\bra{\bot} + \ket{\bot}\bra{\hat{u}^*}.
+\]
+Because $\Pi_S(Z_u \oplus 0)(I - \Pi_S) = 0$, $\Pi_S\ket{\bot} = 0$, and $\bra{\bot} P_{\mathrm{phys}} = \bra{\bot}$, sandwiching yields the rank-$2$ factorization $T_{\mathrm{phys}}^{(0)} = \ket{v_1}\bra{\tilde{a}_0} + \ket{v_2}\bra{\tilde{b}_0}$ with $\ket{v_1} = \Pi_S\ket{s}$, $\ket{v_2} = \Pi_S\ket{\hat{u}}$ ($\norm{v_1}^2 = \norm{v_2}^2 = p$, $\braket{v_1}{v_2} = p\delta_u$), $\ket{\tilde{a}_0} = -P_{\mathrm{phys}}(I - \Pi_S)\ket{\hat{u}^*}$, and $\ket{\tilde{b}_0} = \ket{\bot} - P_{\mathrm{phys}}(I - \Pi_S)\ket{s}$. Computing the exact inner products gives $\norm{\tilde{a}_0}^2 = 1 - p - p^2\lvert \delta_u \rvert^2$, $\norm{\tilde{b}_0}^2 = 1 + p(1 - p)$, and $\braket{\tilde{b}_0}{\tilde{a}_0} = -p^2\overline{\delta_u}$. Taking $\operatorname{Tr}(T_{\mathrm{phys}}^{(0)} T_{\mathrm{phys}}^{(0)\dagger}) = p\norm{\tilde{a}_0}^2 + p\norm{\tilde{b}_0}^2 + 2\operatorname{Re}(\braket{v_1}{v_2}\braket{\tilde{b}_0}{\tilde{a}_0})$ yields~\eqref{eq:csto-sqrt2}, and since $\norm{\Pi_S M_u^{(0)} \Pi_S}_{\mathrm{op}} \le \norm{M_u^{(0)}}_{\mathrm{op}} = 1$, splitting $\ket{\psi} = \Pi_S\ket{\psi} + (I - \Pi_S)\ket{\psi}$ gives~\eqref{eq:csto-sqrt2-step}. Part~(4) adds the rank-$1$ $c_\bot = +1$ term $\ket{s}\bra{s}$ to $M_u^{(0)}$, replacing $\ket{\tilde{a}_0}$ by $\ket{\tilde{a}_1} = P_{\mathrm{phys}}(I - \Pi_S)(\ket{s} - \ket{\hat{u}})$ with $\norm{\tilde{a}_1}^2 = 1 - p^2(1 - \delta_u)^2$ and $\braket{\tilde{a}_1}{\tilde{b}_0} = -p(1 - p + p\delta_u)$, whose trace obeys~\eqref{eq:csto-3-2}. Both cleared-denominator SOS identities are kernel-checked universally over $\Z$ in \texttt{Lean12\_\allowbreak Unrestricted\allowbreak QROM.lean} (\texttt{csto\_\allowbreak physical\_\allowbreak contraction\_\allowbreak 2\_\allowbreak and\_\allowbreak unitary\_\allowbreak 9\_\allowbreak 4\_\allowbreak sos\_\allowbreak int}, axioms \texttt{[]}), and direct $(M + 1) \times (M + 1)$ matrix construction across $9{,}724$ $(M, S, u)$ pairs covering $M \in \{2, 3, 4, 6, 8, 12, 16\}$ for BOTH Walsh and complex $\Z_M$ cyclic characters confirms both $\le 2$ and $\le 9/4$ (with exact $2.250000$ attainment at $M = 6, 12$) to error $\le 4.0 \times 10^{-15}$ in \texttt{anc/\allowbreak verify\_\allowbreak wave221\_\allowbreak qrom.py} (\texttt{[A2]}).
+\end{proof}
+
+\begin{remark}[Exact usage scope of Theorem~\ref{thm:physical-csto-sqrt2}]
+\label{rem:csto-scope-warning}
+Inequalities~\eqref{eq:csto-sqrt2}-\eqref{eq:csto-3-2} normalize against the \emph{full physical fiber norm} $\norm{\ket{\psi}}$, \emph{not} against $\norm{(I - \Pi_S)\ket{\psi}}$. Indeed, for any $r \ge 1$ and any $\ket{w} \in \operatorname{Im}(I - \Pi_S)$, the lifted vector $\ket{\psi} := \ket{w} - (\braket{s}{w}/p)\Pi_S\ket{s}$ satisfies $P_{\mathrm{phys}}\ket{\psi} = \ket{\psi}$ and $(I - \Pi_S)\ket{\psi} = \ket{w}$. Consequently, $\sup_{\ket{\psi} \in V_{\mathrm{phys}}} \norm{\Pi_S M_u^{(+1)}(I - \Pi_S)\ket{\psi}}^2 / \bigl(p\norm{(I - \Pi_S)\ket{\psi}}^2\bigr) = 6 - 9p \to 6$ (verified directly on $M \in \{4, 8, 16\}$ at $3.75, 4.875, 5.4375$ in \texttt{verify\_\allowbreak wave221\_\allowbreak qrom.py}). Downstream multi-collision proofs (Theorem~\ref{thm:k-collision-timespace}) must therefore keep the state physically untouched and bound the entire fiber norm $\norm{\ket{\psi}}$ on the right-hand side.
+\end{remark}
+
+\subsection{Pinching-Channel Collapse and Strict Sub-BHT \texorpdfstring{$17/120$}{17/120} Separation of \texttt{CLEAN/ERASURE-QROM}}
+\label{sec:clean-qrom-17-120}
+
+\begin{theorem}[Pinching Collapse, Sub-BHT $17/120$ Bound, and $1/8$ Diagonal Floor for \textup{\texttt{CLEAN/\allowbreak ERASURE-\allowbreak QROM}}]
+\label{thm:clean-qrom-17-120}
+Consider any adaptive $T$-query quantum collision algorithm in \texttt{CLEAN/\allowbreak ERASURE-\allowbreak QROM}~\eqref{eq:clean-qrom-def} with arbitrary workspace ancillas and coherent entanglement across all output registers $Y_1, \dots, Y_t$.
+\begin{enumerate}[label=\textbf{(\arabic*)},itemsep=1.5pt]
+  \item \textbf{Exact computational-basis pinching pullback:} For any Hermitian database observable $\Phi$ on $\calH_{\calD}$ and any input slot $x$, the Heisenberg pullback through $V_x^{\mathrm{clean}}$ traces out $Y_t$ on each $x$-branch and equals the exact dephasing (pinching) channel:
+  \begin{align}
+    V_x^{\mathrm{clean}\dagger}(I_Y \otimes \Phi) V_x^{\mathrm{clean}}
+    &\;=\; \mathcal{P}_x(\Phi)
+    \;:=\; \sum_{h \in [M]} \ket{h}\bra{h}_{D_x} \Phi \ket{h}\bra{h}_{D_x}, \nonumber\\
+    \mathcal{P}_x(P_S^{\mathrm{RW}})
+    &\;=\; \left(1 - \frac{2}{M}\right)\Pi_S + \frac{r}{M^2} I_M.
+    \label{eq:clean-pinching}
+  \end{align}
+  In particular, arbitrary workspace ancillas and unitaries $U_t$ on $X \otimes W_{t-1} \otimes Y_t$ cannot evade~\eqref{eq:clean-pinching} for any database-only DRO potential $I_{A_t} \otimes \Phi_t$.
+  \item \textbf{Exact finite-$M$ diagonal DRO and leading-$1/M$ 2D dynamic program:} For any diagonal DRO $\Phi_t = \sum_r V_t(r)\Pi_{\neg\mathrm{coll}, r} + \sum_r G_t(r)\Pi_{\mathrm{coll}, r}$ with $u_t(r) := 1/G_t(r) \in (0, 1]$ satisfying $u_t(r) \le u_{t+1}(r)$, $u_t(r) \le u_{t+1}(r + 1)$, and $u_t(r + 1) \le u_t(r)$ ($u_T(r) = 1$), the exact finite-$M$ step inequality $\Pi_{\le t}(\Phi_t - \mathcal{P}_x(\Phi_{t+1}))\Pi_{\le t} \succeq 0$ reduces on each $(t, r)$ to explicit $1 \times 1$ ($S_0, G_0$, already-colliding) and $2 \times 2$ ($\spn\{\ket{s}, \ket{s_\perp}\}$) PSD inequalities. In the leading $1/M$ scaling ($V_t(r) = v_t(r)/M$), this simplifies to the pure 2D dynamic program
+  \begin{equation}
+    v_T(r) = 0,
+    \qquad
+    v_t(r) = \max\!\left(v_{t+1}(r),\; v_{t+1}(r + 1) + \frac{r}{\Delta u(t, r + 1)}\right),
+    \label{eq:clean-2d-dp}
+  \end{equation}
+  where $\Delta u(t, r + 1) := u_{t+1}(r + 1) - u_t(r + 1)$.
+  \item \textbf{All-$T$ leading-$1/M$ $17/120$ SOS theorem and sharper $1/8$ analytic DRO floor:}
+  \begin{itemize}[itemsep=1.5pt]
+    \item \emph{All-$T$ upper bound ($17/120$):} Setting $u_t(r) = f\bigl(\frac{t - r + 1}{T - r + 1}\bigr)$ with the $2$-piece concave potential $f(x) = \min\bigl(\frac{6}{5}x,\, \frac{1 + 4x}{5}\bigr)$ ensures $\Delta u(t, r + 1) \ge \Delta u(r + s, r + 1)$ along every growth step $(t, r) \to (t + 1, r + 1)$ with $t - r \le s$, so $v_0(0) = \max_{0 \le s < T} \mathrm{Sum}(T, s)$, and exact pure-integer SOS decompositions prove strictly $v_0(0) < \frac{17}{120} T^3$ for \textbf{every integer $T \ge 1$}.
+    \item \emph{Analytic diagonal DRO floor ($1/8 = 0.125 > 1/9$) and Sturm-Liouville optimum ($0.1281$):} For every monotone continuum potential $u(\tau, \rho)$ on $0 \le \rho \le \tau \le 1$ ($u(\rho, \rho) \ge 0$, $u(1, \rho) = 1$), applying Fubini's theorem and Cauchy-Schwarz with probability density $w(s) = 3(1 - s)^2$ ($g(s) = \sqrt{3}(1 - s)$, $G(x) = \int_0^x g(s)\,ds = \sqrt{3}(x - x^2/2)$) forces
+    \begin{equation}
+      C_{\mathrm{CLEAN}}^{\mathrm{diag}}
+      \;\ge\; \int_0^1 (1 - x)\,G(x)^2\,dx
+      \;=\; 3\int_0^1 (1 - x)\!\left(x - \frac{x^2}{2}\right)^2 dx
+      \;=\; \frac{1}{8} = 0.125 \;>\; \frac{1}{9},
+      \label{eq:clean-1-8-floor}
+    \end{equation}
+    while the Euler-Lagrange Sturm-Liouville eigenproblem $-G'' = \lambda (1 - x) G$ ($G(0) = 0, G'(1) = 0$) sharpens this diagonal DRO floor to $1/\lambda_1 \approx 0.128074$, narrowing the entire diagonal \texttt{CLEAN-QROM} DRO window to $[0.1281,\, 17/120]$.
+  \end{itemize}
+  \item \textbf{Zhandry readout bridge and finite-$M$ PSD certification scope:} At small $T$, raw output collision probability $P_{\mathrm{coll}}^{\mathrm{clean}}(T, M)$ can exceed $(17/120) T^3 / M$ by guessing unqueried inputs (e.g.\ $1/M$ at $T = 1$, classical $2/M - 1/M^2$ at $T = 2$, and at $T = 2, M = 2, N_{\mathrm{in}} = 3$ a coherent superposition query on $x = 0$ then $(\ket{1} + \ket{2})/\sqrt{2}$ with a $4$-element projective measurement attains exact $P_{\mathrm{coll}}^{\mathrm{clean}} = 13/16 = 0.8125 > 3/4$). Because Zhandry's readout inequality~\cite{Zha19,CFHL21} compares $\Pi_{\mathrm{real}}$ and $\Pi_{\mathrm{coll}}^{\calD}$ on the final purified state $\ket{\psi_T}$ unconditionally for any oracle model,
+  \begin{align}
+    \sqrt{P_{\mathrm{coll}}^{\mathrm{clean}}(T, M)} &\;\le\; \sqrt{P_{\mathrm{CStO}}^{\mathrm{clean}}(T, M)} + \frac{2}{\sqrt{M}}, \nonumber\\
+    \frac{M\,P_{\mathrm{coll}}^{\mathrm{clean}}(T, M)}{T^3} &\;\le\; \frac{M\,P_{\mathrm{CStO}}^{\mathrm{clean}}(T, M)}{T^3} + O(T^{-3/2}),
+    \label{eq:clean-readout-bridge}
+  \end{align}
+  yielding the asymptotic strict sub-BHT oracle separation chain (kernel-checked in \texttt{Lean12\_\allowbreak Unrestricted\allowbreak QROM.lean}):
+  \begin{align}
+    \frac{1}{9} < \frac{1}{8}
+    &< \underbrace{\frac{17}{120}}_{\text{CLEAN UB}} < \frac{1}{7}
+    < \underbrace{\frac{4}{27}}_{\text{BHT}} < \frac{1}{6}
+    < \underbrace{\frac{20}{117}}_{\text{SWAP exact}} \nonumber\\
+    &< \underbrace{\frac{89859}{524288}}_{\text{SWAP cert}}
+    < \underbrace{\frac{116453}{524288}}_{\text{SHA-384}}
+    < \underbrace{\frac{7775}{32768}}_{\text{XOR Reg.~II}}
+    < \frac{8}{27} < \frac{1}{3}.
+    \label{eq:12pt-ladder}
+  \end{align}
+  At finite $M$, exact-\texttt{Fraction} sound-ceiling backward DP (Table~\ref{tab:clean-finite-m}) verifies $M P_{\mathrm{CStO}}^{\mathrm{clean}} / T^3 < 17/120$ on $13$ pairs through $(T, M) = (24, 10^6)$. An analytical proof uniform over all finite $(T, M)$ remains separate from our all-$T$ leading-$1/M$ SOS proof and these exact finite-$M$ PSD certificates.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~(1), $\bra{h'} V_x^{\mathrm{clean}\dagger}(I_Y \otimes \Phi) V_x^{\mathrm{clean}}\ket{h} = \braket{h'}{h}_Y \bra{h'}\Phi\ket{h}_{D_x} = \delta_{h, h'}\bra{h}\Phi\ket{h}$, yielding~\eqref{eq:clean-pinching}, and evaluating the diagonal entries of $P_S^{\mathrm{RW}}$ gives $(1 - 2/M + r/M^2)$ on $S$ and $r/M^2$ on $G$. For~(2), restricting $\Phi_t - \mathcal{P}_x(\Phi_{t+1})$ to the $S_0$, $G_0$, already-colliding, and $\spn\{\ket{s}, \ket{s_\perp}\}$ blocks yields the finite-$M$ PSD conditions, whose $O(1/M)$ Schur complement collapses to~\eqref{eq:clean-2d-dp}. For~(3), concavity of $f$ yields $\Delta u(t, r + 1) \ge \Delta u(r + s, r + 1)$ for $t - r \le s$, reducing $v_0(0)$ to $\max_{0 \le s < T} \mathrm{Sum}(T, s)$ with kink at $r_* = T - 2s - 1$ when $2s \le T - 1$. Evaluating the Faulhaber sums gives exact closed-form cubic polynomials whose strict positivity against $\frac{17}{120} T^3$ (writing $b = 2s - T \ge 0$ and $y = T - s \ge 1$ in the high branch):
+\begin{align*}
+  23040\!\left(\tfrac{17}{120} T^3 - \mathrm{Sum}_{\mathrm{lo}}(T, s)\right)
+  &= 16(2T - 10s - 3)^2(T + 10s + 2) + (8T - 40s - 25)^2 \\
+  &\quad + 5760 s^2 + 8400 s + 2927 > 0, \\
+  360\!\left(\tfrac{17}{120} T^3 - \mathrm{Sum}_{\mathrm{hi}}(T, s)\right)
+  &= 51 b^3 + 306 b^2 y + 387 b y^2 + 108 y^3 + 225 b y + 225 y^2 + 75 y > 0,
+\end{align*}
+together with the continuum $17/120$ SOS, the $1/8$ analytic floor integral $3\bigl(\frac{1}{3} - \frac{1}{2} + \frac{1}{4} - \frac{1}{24}\bigr) = \frac{1}{8}$, and the $12$-point chain~\eqref{eq:12pt-ladder} are kernel-checked in \texttt{Lean12\_\allowbreak Unrestricted\allowbreak QROM.lean} (Theorems~3-6, axioms \texttt{[]}). The $2$D DP, Faulhaber identities ($T = 1..50$), $13$ finite-$M$ sound-ceiling PSD certificates (plus full $M \times M$ matrix PSD checks for $M \le 8$), Sturm-Liouville $0.128074$, and the $T = 2, M = 2$ raw output witness $13/16$ are verified in \texttt{anc/\allowbreak verify\_\allowbreak wave221\_\allowbreak qrom.py} (\texttt{[A3]}). This proves that \texttt{SWAP-QROM}'s $20/117$ constant is \emph{not} an artifact of non-uncomputing registers: removing reversible uncomputation drives the ceiling strictly \emph{below} BHT ($17/120 < 4/27 < 20/117$).
+\end{proof}
+
+\begin{table}[t]
+  \centering
+  \scriptsize
+  \setlength{\tabcolsep}{3.4pt}
+  \caption{Exact sound-ceiling (\texttt{DEN} $= 10^{12}$) finite-$M$ rational PSD certificates for \texttt{CLEAN/\allowbreak ERASURE-\allowbreak QROM} (\texttt{anc/\allowbreak verify\_\allowbreak wave221\_\allowbreak qrom.py} \texttt{[A3]}), covering stress-test $T \approx M$ and large-$M$ regimes; all $13/13$ pairs verify every $1 \times 1$ and $2 \times 2$ PSD condition (plus full $M \times M$ matrices on $M \le 8$) and satisfy $M\,P_{\mathrm{CStO}}^{\mathrm{clean}}(T, M)/T^3 < 17/120 = 0.14166667$.}
+  \label{tab:clean-finite-m}
+  \begin{tabular}{@{}cccccc@{}}
+    \toprule
+    $(T, M)$ & Certified $P_{\mathrm{CStO}}^{\mathrm{clean}}$ UB & $M P_{\mathrm{CStO}}^{\mathrm{clean}} / T^3$ & $(T, M)$ & Certified $P_{\mathrm{CStO}}^{\mathrm{clean}}$ UB & $M P_{\mathrm{CStO}}^{\mathrm{clean}} / T^3$ \\
+    \midrule
+    $(4, 5)$ & $0.9505408610$ & $0.07426100 < 17/120$ & $(10, 64)$ & $1.7574347110$ & $0.11247582 < 17/120$ \\
+    $(4, 64)$ & $0.1332998273$ & $0.13329983 < 17/120$ & $(12, 200)$ & $1.0901543554$ & $0.12617527 < 17/120$ \\
+    $(4, 1024)$ & $0.0086087498$ & $0.13774000 < 17/120$ & $(12, 4096)$ & $0.0587833181$ & $0.13933824 < 17/120$ \\
+    $(5, 8)$ & $1.3196441068$ & $0.08445722 < 17/120$ & $(16, 512)$ & $1.0401601242$ & $0.13002002 < 17/120$ \\
+    $(8, 32)$ & $1.6907928191$ & $0.10567455 < 17/120$ & $(20, 10^5)$ & $0.0112688371$ & $0.14086046 < 17/120$ \\
+    $(8, 256)$ & $0.2694146189$ & $0.13470731 < 17/120$ & $(24, 10^6)$ & $0.0019512551$ & $0.14115170 < 17/120$ \\
+    $(8, 4096)$ & $0.0174496261$ & $0.13959701 < 17/120$ & All-$T$ DP & Leading $1/M$ SOS & $< 17/120$ ($\forall T \ge 1$) \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Schmidt-Rank Obstructions and Matrix-Chernoff \texorpdfstring{$S$}{S}-Qubit Advice Bounds}
+\label{sec:matrix-chernoff-advice}
+
+We now turn to memory-bounded quantum collision finding with $S$ qubits of workspace ($\dim \calH_A = d = 2^S$, range size $N$, no free classical memory). First, two elementary obstructions rule out naive Schmidt-rank progress measures on the compressed-database collision projector $\Pi_{\mathrm{coll}}^{\calD}$.
+
+\begin{proposition}[Rank-$1$ Phase-Dumping and Single-Step Amplification Obstructions]
+\label{prop:schmidt-obstructions}
+In standard \texttt{XOR-QROM} over range $[N]$ ($N \ge 2$):
+\begin{enumerate}[label=\textbf{(\arabic*)},itemsep=1.5pt]
+  \item \textbf{Rank-$1$ Phase-Dumping ($S_{\mathrm{ent}} = 0$):} Querying $T \le N$ distinct deterministic inputs $x_1, \dots, x_T$ with fixed nonzero Walsh masks $u_t \in \F_2^n \setminus \{0\}$ maintains exact Schmidt rank $1$ ($\ket{\psi_T} = \ket{x_T, \hat{u}_T}_A \otimes \ket{\hat{u}_1, \dots, \hat{u}_T}_{\calD}$) at every query, yet achieves exact compressed-database collision weight $\norm{\Pi_{\mathrm{coll}}^{\calD}\ket{\psi_T}}^2 = 1 - \prod_{j = 0}^{T - 1}(1 - j/N) = \frac{T(T - 1)}{2N} - O(T^4/N^2)$ while any output pair $(x_1 \neq x_2)$ extracted from $\calH_A$ collides with probability exactly $1/N$.
+  \item \textbf{Single-step Rank-$1$ amplification:} On an $r$-entry injective database $D$ with image $S = \{0, \dots, r - 1\}$ ($r \le N/2$), fresh slot $x^* \notin \operatorname{Supp}(D)$, and annihilator mask $u = N/2$, one query on the Schmidt-rank-$1$ state $\ket{x^*, \hat{u}}_A \otimes \ket{D}_{\calD}$ increases $\norm{\Pi_{\mathrm{coll}}^{\calD}\ket{\psi}}$ by $\sqrt{r/N}$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+In~(1), $O_H^{\mathrm{xor}}\ket{x_t, \hat{u}_t}\ket{\bot}_{D_{x_t}} = \ket{x_t, \hat{u}_t}\ket{\hat{u}_t}_{D_{x_t}}$ creates zero entanglement between $\calH_A$ and $\calH_{\calD}$, while every $T$-tuple $(y_1, \dots, y_T) \in [N]^T$ carries squared amplitude $N^{-T}$, leaving injective weight $\prod_{j = 0}^{T - 1}(1 - j/N)$. In~(2), Theorem~\ref{thm:physical-csto-sqrt2}(2) gives $\lvert \bra{s_\perp} Z_u \ket{s}\rvert^2 \frac{N - r}{N} = r/N$. Exhaustively verified on $N \in \{2, 4, 8\}$ and rationally on $N \in \{16, 32\}$ in \texttt{verify\_\allowbreak wave221\_\allowbreak qrom.py} (\texttt{[B1/B2]}) and \texttt{Lean12\_\allowbreak Unrestricted\allowbreak QROM.lean} (Theorem~7).
+\end{proof}
+
+When the $S$-qubit memory bound is coupled to the uniform prior over a random Phase-1 table $S_0$, Matrix Chernoff delivers a short, self-contained, explicit-constant quantum-advice lower bound without compressed oracles, sitting cleanly alongside Chung, Guo, Liu, and Qian's AI-QROM quantum-advice framework~\cite{CGLQ20}.
+
+\begin{theorem}[Matrix-Chernoff $S$-Qubit Quantum-Advice Random-Table Collision Bound and Tight $S = 0$ Claw Bound]
+\label{thm:matrix-chernoff-advice}
+Let $S_0 \subset [N]$ be a uniformly random $r$-subset (sampled either with replacement, e.g.\ $r$ non-adaptive Phase-1 queries to $H_1$, or without replacement). Let $\rho_A(S_0)$ be an arbitrary $S$-qubit quantum advice state ($\dim \calH_A = d = 2^S$) depending arbitrarily on $S_0$, and let $B^{H'}$ be any adaptive $q$-query quantum algorithm given $\rho_A(S_0)$ and oracle access to an independent random function $H': [M'] \to [N]$, attempting to output $x$ with $H'(x) \in S_0$. Let $L := P_{\mathrm{pre}}(q, N) \le \frac{(2q + 1)^2}{N}$ be the maximum $q$-query preimage probability for a fixed target $y \in [N]$. Then:
+\begin{equation}
+  P_{\mathrm{hit}}(q, r, S, N)
+  \;\le\; \inf_{\theta > 0}\!\left[\frac{S \ln 2}{\theta} + \frac{e^{\theta L} - 1}{\theta L}\,\frac{r}{N}\right].
+  \label{eq:mc-infimum}
+\end{equation}
+In particular:
+\begin{enumerate}[label=\textbf{(\arabic*)},itemsep=1.5pt]
+  \item \textbf{Universal rational linear-in-$S$ bound ($\theta = 1/L$):} For all integers $q, r, S \ge 0$, $N \ge 1$,
+  \begin{equation}
+    P_{\mathrm{hit}}(q, r, S, N) \;\le\; (e - 1)\frac{r}{N} + (\ln 2)\,L S \;\le\; \frac{7}{4}\,\frac{r}{N} + \frac{7}{10}\,\frac{(2q + 1)^2 S}{N},
+    \label{eq:mc-linear}
+  \end{equation}
+  with strict inequality on the right whenever $r + S \ge 1$.
+  \item \textbf{Log-sharpened BHT-matching tradeoff ($T^2 S \ge \Omega(N \log(N S))$):} Whenever $\alpha := \frac{L S N \ln 2}{r} \ge e$, setting $\theta = L^{-1}\ln \alpha$ yields
+  \begin{equation}
+    P_{\mathrm{hit}}(q, r, S, N) \;\le\; \frac{2(\ln 2)\,L S}{\ln\!\left(\frac{L S N \ln 2}{r}\right)} \;\le\; \frac{2(\ln 2)\,(2q + 1)^2 S}{N \ln\!\left(\frac{(2q + 1)^2 S \ln 2}{r}\right)}.
+    \label{eq:mc-log}
+  \end{equation}
+  Consequently, for \emph{every} $S \ge 1$, achieving constant cross-stage hitting probability $P_{\mathrm{hit}} \ge p_0 = \Omega(1)$ with total queries $T = r + q$ requires
+  \begin{equation}
+    T^2 S \;\ge\; \Omega\!\left(N \log(N S)\right),
+    \label{eq:mc-t2s}
+  \end{equation}
+  matching $S$-qubit BHT ($T = \Theta(\sqrt{N \log N / S})$) up to a constant factor through $S = N^{1/3}$ and beyond. (If internal Phase-1 collisions inside $S_0$ also count as collisions, adding the birthday cap $r^2/(2N)$ yields $T \ge \Omega(\min(\sqrt{N}, \sqrt{N \log(N S)/S}))$.)
+  \item \textbf{Tight $S = 0$ adaptive two-stage claw bound:} If Stage~1 makes $T_1$ adaptive quantum queries to $H_1$ outputting $x_1$ and Stage~2 makes $T_2$ adaptive quantum queries to independent $H_2$ outputting $x_2$ with $S = 0$ qubits communicated, then
+  \begin{equation}
+    P_{\mathrm{claw}}(T_1, T_2, S = 0, N) \;\le\; \frac{\min\!\bigl((2T_1 + 1)^2,\, (2T_2 + 1)^2\bigr)}{N} \;\le\; \frac{4\min\!\bigl((T_1 + 1)^2,\, (T_2 + 1)^2\bigr)}{N},
+    \label{eq:claw-s0}
+  \end{equation}
+  which is tight up to a constant factor for all $(T_1, T_2)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For each fixed $H'$, $B^{H'}$ induces a POVM $\{M_x(H')\}$ on $\calH_A = \C^d$; grouping by $y = H'(x)$ gives $E_y(H') := \sum_{x: H'(x) = y} M_x(H') \succeq 0$ with $\sum_y E_y(H') = I_d$. Because $H'$ is independent of $S_0$, averaging over $H'$ yields fixed PSD operators $A_y := \E_{H'}[E_y(H')]$ satisfying $\sum_{y \in [N]} A_y = I_d$ and $P_{\mathrm{hit}} = \E_{S_0}\bigl[\operatorname{Tr}(\rho_A(S_0)\sum_{y \in S_0} A_y)\bigr] \le \E_{S_0}[\lambda_{\max}(X)]$ where $X := \sum_{y \in S_0} A_y$. For any fixed unit vector $\ket{\phi} \in \C^d$, conditioned on $k = \lvert H'^{-1}(y) \rvert$, values of $H'$ outside $H'^{-1}(y)$ are i.i.d.\ uniform on $[N] \setminus \{y\}$ and simulatable internally, so Zalka's average-case optimality bound~\cite{Zal99} gives $\Pr[H'(B^{H'}(\ket{\phi})) = y \mid k] \le \sin^2((2q + 1)\arcsin\sqrt{k/M'}) \le (2q + 1)^2 (k/M')$; taking expectation over $k \sim \mathrm{Bin}(M', 1/N)$ yields $0 \preceq A_y \preceq L I_d$ with $L \le (2q + 1)^2 / N$.
+
+By Jensen's inequality on $t \mapsto e^{\theta t}$, Gross-Nesme's without-replacement dominance for $\operatorname{Tr}\exp$~\cite{GN10} (or directly $\sum_{y \in S_0} A_y \preceq \sum_{i = 1}^r A_{Z_i}$ in the with-replacement case since $A_y \succeq 0$), and Tropp's Lieb-concavity Matrix Chernoff bound~\cite{Tro12} using $e^{\theta A_y} \preceq I_d + \frac{e^{\theta L} - 1}{L} A_y$ averaged against $\frac{1}{N}\sum_y A_y = \frac{1}{N} I_d$,
+\[
+  \theta\,\E[\lambda_{\max}(X)] \;\le\; \ln \E[\operatorname{Tr} e^{\theta X}] \;\le\; \ln d + \frac{e^{\theta L} - 1}{L}\cdot\frac{r}{N},
+\]
+yielding~\eqref{eq:mc-infimum}. Setting $\theta = 1/L$ with exact rational Taylor certificates $e - 1 < 7423/4320 < 7/4$ and $(163/60)^7 > 1024 \implies \ln 2 < 7/10$ (kernel-checked in \texttt{Lean12\_\allowbreak Unrestricted\allowbreak QROM.lean}, Theorem~7) proves~\eqref{eq:mc-linear}. For~(2), if $r \ge \sqrt{N \ln(N S) / S}$ then $T^2 S \ge r^2 S \ge N \ln(N S)$ immediately. Otherwise $1 \le r < \sqrt{N \ln(N S)/S}$: if $\alpha \le e$ then~\eqref{eq:mc-linear} forces $r \ge \frac{p_0}{2e - 1} N$, giving $T^2 S \ge \Omega(p_0^2 N^2 S) \ge \Omega(N \log(N S))$; if $\alpha > e$ then~\eqref{eq:mc-log} forces $L S \ge \frac{p_0}{2\ln 2}$, so $\alpha = \frac{L S N \ln 2}{r} \ge \frac{p_0 N}{2r} > \frac{p_0}{2}\sqrt{\frac{N S}{\ln(N S)}}$, whence $\ln \alpha \ge \Omega(\ln(N S))$ and $(2q + 1)^2 S = N L S \ge \Omega(N \ln(N S))$; since $r \ge 1$ implies $2q + 1 \le 3 T$, \eqref{eq:mc-t2s} follows for all $S \ge 1$. For~(3), let $q_y := \Pr_{H_2}[H_2(B^{H_2}) = y]$ ($\sum_y q_y = 1$, $q_y \le L_2 \le (2T_2 + 1)^2/N$) and $W_\theta := \{y : q_y \ge \theta\}$; the layer-cake integral gives $P_{\mathrm{claw}} = \E_{H_1}[q_{H_1(x_1)}] = \int_0^{L_2} \Pr_{H_1}[H_1(x_1) \in W_\theta]\,d\theta \le \frac{(2T_1 + 1)^2}{N}\int_0^{L_2} \lvert W_\theta \rvert\,d\theta = \frac{(2T_1 + 1)^2}{N}$, while $P_{\mathrm{claw}} \le \max_y q_y \le L_2$ proves~\eqref{eq:claw-s0}. Tightness follows (assuming WLOG $T_1 \le T_2$) by choosing a shared target set $W \subset [N]$ of size $w = \Theta(\max(1, N/(T_2 + 1)^2))$: Stage~2 hits $W$ with probability $\Theta(1)$, Stage~1 hits $W$ with probability $\Theta((T_1 + 1)^2 w/N)$, and they match with conditional probability $1/w$. Verified on exact Pythagorean and random complex non-commuting POVMs (including Gross-Nesme dominance) in \texttt{anc/\allowbreak verify\_\allowbreak wave221\_\allowbreak qrom.py} (\texttt{[B3]}).
+\end{proof}
+
+\subsection{Time-Space Lower Bound for \texorpdfstring{$K$}{K} Disjoint \texorpdfstring{$k$}{k}-Collisions under \texorpdfstring{$S$}{S}-Qubit Memory}
+\label{sec:k-collision-timespace}
+
+We now synthesize Liu and Zhandry's graded $k$-collision compressed-oracle recording framework~\cite{LZ19} with Hamoudi and Magniez's $2^S$ real-world epoch-cutting reduction~\cite{HM23} (which established $T^3 S \ge \Omega(K^3 N)$ at $k = 2$). Using our sharpened $c_\bot = 0$ physical contraction (Theorem~\ref{thm:physical-csto-sqrt2}(3)), an untouched physical-state inhomogeneous Pascal recurrence (avoiding intermediate projectors that would violate $P_{\mathrm{phys}}$ invariance), and an exact exponential-generating readout inequality, we obtain a self-contained proof for every $k \ge 2$ with explicit hypotheses and complete boundary coverage.
+
+\begin{theorem}[$S$-Qubit Quantum Time-Space Lower Bound for $K$ Disjoint $k$-Collisions]
+\label{thm:k-collision-timespace}
+For every integer $k \ge 2$, let $\mathcal{A}$ be any $S$-qubit quantum algorithm ($S \ge 1$, no free classical memory) making $T \ge 1$ queries to a standard \texttt{XOR-QROM} oracle $H: [M_{\mathrm{in}}] \to [N]$ ($N \ge 576 k^2$) and outputting or streaming $K \ge 1$ mutually input-disjoint $k$-collisions with constant probability $p_0 = \Omega(1)$. Set $S_{\mathrm{eff}} := S + \lceil k \log_2(2 T K) \rceil$ (so $S_{\mathrm{eff}} = \Theta_k(S)$ whenever $S \ge \Omega(\log(T K))$, e.g.\ automatically if $S$ includes query registers $\log M_{\mathrm{in}} + \log N$ with $T \le K N$). Then
+\begin{equation}
+  T^{2^k - 1} \, S_{\mathrm{eff}}^{2^{k - 1} - 1} \;\ge\; \Omega_k\!\left(K^{2^k - 1} \, N^{2^{k - 1} - 1}\right),
+  \qquad\text{equivalently}\qquad
+  T \;\ge\; \Omega_k\!\left(K \left(\frac{N}{S_{\mathrm{eff}}}\right)^{\frac{2^{k - 1} - 1}{2^k - 1}}\right).
+  \label{eq:k-coll-ts}
+\end{equation}
+Explicitly: $k = 2$ recovers Hamoudi-Magniez~\cite{HM23} ($T^3 S_{\mathrm{eff}} \ge \Omega(K^3 N)$); $k = 3$ gives $T^7 S_{\mathrm{eff}}^3 \ge \Omega(K^7 N^3)$; $k = 4$ gives $T^{15} S_{\mathrm{eff}}^7 \ge \Omega(K^{15} N^7)$; and as $k \to \infty$ the exponent approaches $T^2 S_{\mathrm{eff}} \ge \Omega(K^2 N)$.
+\end{theorem}
+
+\begin{proof}
+Set $m := S + \lceil k \log_2(2 T K) \rceil + 4 = \Theta_k(S_{\mathrm{eff}})$.
+\begin{enumerate}[label=\textbf{Step~\arabic*.},leftmargin=4.2em,itemsep=2pt]
+  \item \textbf{Small-$K$ fallback ($1 \le K < m$):} By Liu and Zhandry's unbounded-memory multi-collision lower bound~\cite{LZ19}, outputting $K$ disjoint $k$-collisions with constant probability requires $T \ge \Omega_k\bigl(K^{2^{k - 1}/(2^k - 1)} N^{(2^{k - 1} - 1)/(2^k - 1)}\bigr) = \Omega_k\bigl(K (N/K)^{(2^{k-1}-1)/(2^k-1)}\bigr) \ge \Omega_k\bigl(K (N/S_{\mathrm{eff}})^{(2^{k-1}-1)/(2^k-1)}\bigr)$, which strictly dominates~\eqref{eq:k-coll-ts}.
+  \item \textbf{Epoch cut and streaming deferral ($K \ge m$):} Partition the $T$ queries into $L := \lfloor K / m \rfloor \ge 1$ consecutive epochs of $q := \lceil T / L \rceil$ queries each. By averaging, some epoch $j^*$ outputs at least $m$ mutually input-disjoint $k$-collisions with probability at least $p_0 / L$. At the start of epoch $j^*$, for every fixed $H$, the carried $S$-qubit state satisfies $\rho_A^{(j^*)}(H) \preceq I_{2^S} = 2^S (I_{2^S}/2^S)$. Replacing $\rho_A^{(j^*)}(H)$ by the $H$-independent maximally mixed state $I_{2^S}/2^S$ (empty compressed database $\ket{\bot^{\otimes M_{\mathrm{in}}}}$) loses at most a multiplicative factor $2^S$, reducing the task to a $q$-query algorithm starting from the empty database whose streamed outputs during epoch $j^*$ are copied into a fresh unconstrained output register $\calH_O$ inside epoch $j^*$ (so all $m$ disjoint $k$-tuples reside jointly in $\calH_O$ at the end of epoch $j^*$). If $q > \frac{N}{128 e^2 k^2}$, then $T \ge L q = \Omega_k(K N / S_{\mathrm{eff}})$ already dominates~\eqref{eq:k-coll-ts}; thus assume $q \le \frac{N}{128 e^2 k^2}$.
+  \item \textbf{Disjoint multiplicity counter $n_j(D)$:} For every compressed database $D$ and $j \ge 1$, define
+  \begin{equation}
+    n_j(D) \;:=\; \sum_{y \in [N]} \left\lfloor \frac{\lvert D^{-1}(y) \rvert}{j} \right\rfloor.
+    \label{eq:nj-def}
+  \end{equation}
+  Unlike $\lvert \{y : \lvert D^{-1}(y) \rvert \ge j\} \rvert$ (which fails when $m$ input-disjoint $k$-tuples share a single output $y$), \eqref{eq:nj-def} satisfies all three required properties simultaneously: (i)~if $D$ records $r$ input-disjoint $k$-collisions then $n_k(D) \ge r$; (ii)~updating one slot changes $n_j(D)$ by at most $+1$ (and $n_j(D_{-x} \cup (x \mapsto y)) \ge n_j(D_{-x})$); and (iii)~every $y$ incrementing $n_j$ given $D_{-x}$ satisfies $\lvert D_{-x}^{-1}(y) \rvert \equiv j - 1 \pmod j$, hence $\lfloor \lvert D_{-x}^{-1}(y) \rvert / (j - 1) \rfloor \ge 1$, so the incrementing target set $S_{j - 1}(D_{-x})$ obeys $\lvert S_{j - 1}(D_{-x}) \rvert \le n_{j - 1}(D_{-x})$.
+  \item \textbf{Disjoint-tuple readout operator and small-$q$ case ($q < m/4$):} Let $\ket{\psi_t} \in V_{\mathrm{phys}}$ ($0 \le t \le q$) be the true, untouched physical compressed-oracle state of epoch $j^*$. Conditioned on the $m$ input-disjoint $k$-tuples written in $\calH_O$, the real-world acceptance projector factors across the $m$ disjoint $k$-tuple slot blocks as $\Pi_{\mathrm{real}, m} = \bigotimes_{i = 1}^m (\Pi_{\mathrm{coll}_k}^{(i)} + M_i)$ with $M_i := (I - \Pi_{\mathrm{coll}_k}^{(i)}) \StdDecomp^{\otimes k} \Pi_{\mathrm{real}}^{(i)}$ obeying $\norm{M_i}_{\mathrm{op}} \le 2k/\sqrt{N} \le 1/12$ (since $N \ge 576 k^2 = (24k)^2$, directly without appending verification queries; verified on $k = 2, 3$ in \texttt{verify\_\allowbreak wave221\_\allowbreak qrom.py}). Expanding the tensor product by the number $s$ of unrecorded tuples yields
+  \begin{equation}
+    \norm{\Pi_{\mathrm{real}, m}\ket{\psi_q}} \;\le\; \sum_{s = 0}^{m} \binom{m}{s} \left(\frac{1}{12}\right)^s \norm{\Pi_{n_k \ge m - s}\ket{\psi_q}}.
+    \label{eq:b4-readout-sum}
+  \end{equation}
+  If $q < m/4$, then deterministically $\lvert D \rvert \le q$, so $n_k(D) \le q/k < m/8$, forcing every nonzero term in~\eqref{eq:b4-readout-sum} to have $s > 7m/8$ and giving $\norm{\Pi_{\mathrm{real}, m}\ket{\psi_q}} \le 2^m (1/12)^{7m/8} < (1/4)^m$ (since $2^{24} < 12^7$), which squares to $< 16^{-m}$ and immediately contradicts $p_0 / L \le 2^S \cdot 16^{-m}$. Hence assume $q \ge m/4$.
+  \item \textbf{Untouched physical-state inhomogeneous Pascal recurrence:} Do \emph{not} insert intermediate database projectors $Q_t^{(j)}$ into $\ket{\psi_t}$ (which would break $P_{\mathrm{phys}}$ invariance). Instead, set $a_{t, r}^{(j)} := \norm{\Pi_{n_j \ge r}\ket{\psi_t}}$ and $E_{j - 1} := \max_{0 \le t \le q} a_{t, M_{j - 1}}^{(j - 1)}$ directly on the untouched physical state $\ket{\psi_t} \in V_{\mathrm{phys}}$, with $M_1 := \max(q, m)$ (so $E_1 = 0$ since $n_1(D) \le q \le M_1$, and $M_1 \le 4q$). Decompose $\ket{\psi_t}$ orthogonally over $(x, u, D_{-x})$: because $P_{\mathrm{phys}}^{(x)}$ commutes with $\bra{D_{-x}}$, every single-slot fiber $\ket{\phi_{x, u, D_{-x}}}$ stays strictly inside $V_{\mathrm{phys}}$. For any $r \ge 1$ and $j \ge 2$, split the fibers with $n_j(D_{-x}) = r - 1$ into good fibers ($n_{j - 1}(D_{-x}) < M_{j - 1}$, where $\lvert S_{j - 1}(D_{-x}) \rvert \le M_{j - 1}$) and bad fibers ($n_{j - 1}(D_{-x}) \ge M_{j - 1}$). On good fibers, Theorem~\ref{thm:physical-csto-sqrt2}(3) with contraction $M_u^{(0)}$ gives $\epsilon_j := \sqrt{2 M_{j - 1}/N}$, and because $n_j(D) \ge n_j(D_{-x}) = r - 1$ on the \emph{entire} fiber, summing $\norm{\ket{\phi}}^2$ over good fibers is bounded by $\norm{\Pi_{n_j \ge r - 1}\ket{\psi_t}}^2 = (a_{t, r - 1}^{(j)})^2$ (respecting Remark~\ref{rem:csto-scope-warning}'s full-fiber norm scope!). On bad fibers, $n_{j - 1}(D) \ge n_{j - 1}(D_{-x}) \ge M_{j - 1}$ bounds their total norm by $E_{j - 1}$. Triangle inequality yields
+  \begin{equation}
+    a_{t + 1, r}^{(j)} \;\le\; a_{t, r}^{(j)} + \epsilon_j\, a_{t, r - 1}^{(j)} + E_{j - 1}
+    \quad \Longrightarrow \quad
+    a_{t, r}^{(j)} \;\le\; \binom{t}{r} \epsilon_j^r + E_{j - 1}\sum_{s = 0}^{r - 1}\binom{t}{s + 1} \epsilon_j^s
+    \label{eq:b4-inhom-pascal}
+  \end{equation}
+  for all $0 \le t \le q$ and $r \ge 1$ (exact universal Pascal identity kernel-checked over $\N$ in \texttt{Lean12\_\allowbreak Unrestricted\allowbreak QROM.lean}, \texttt{frontB\_\allowbreak inhomogeneous\_\allowbreak pascal\_\allowbreak exact\_\allowbreak nat}). Notice $\sum_{s = 0}^{r - 1} \binom{t}{s + 1}\epsilon_j^s \le q\,e^{q\epsilon_j}$.
+  \item \textbf{Exponential-generating readout and exponent law:} For $j = 2, \dots, k$, define thresholds $M_j := \max\bigl(m,\, 8 e k q\sqrt{2 M_{j - 1}/N}\bigr)$ and set $c_k := (8 e k \sqrt{2})^{-(2^k - 2)} / 4$. Whenever $q^{2^k - 1} \le c_k\, m^{2^{k - 1}} N^{2^{k - 1} - 1}$, we have $M_1 \ge \dots \ge M_k = m$ and $q \epsilon_j \le M_j / (8 e k)$ for all $j \ge 2$. Inducting on $j = 2, \dots, k$ in~\eqref{eq:b4-inhom-pascal} gives $E_j \le (2q)^{j - 2}\bigl(e^{(j - 2)/(8ek)} / 8\bigr)^{M_j}$. At level $k \ge 2$, $q \epsilon_k \le m / (16 e)$. Using the universal exponential-generating inequality
+  \[
+    \binom{q}{r} \epsilon_k^r \;\le\; \frac{(q \epsilon_k)^r}{r!} \;=\; \lambda^{-r}\frac{(\lambda q \epsilon_k)^r}{r!} \;\le\; \lambda^{-r} e^{\lambda q \epsilon_k}
+    \qquad (\forall\, r \in \{0, \dots, m\},\; \lambda > 0)
+  \]
+  at $\lambda = 6$ inside~\eqref{eq:b4-readout-sum} (avoiding the false naive $(1/4)^{m - s}$ substitution, whose true Pascal sum at $q\epsilon_k = m/(4e)$ peaks at base $0.430558 > 1/3$), the homogeneous readout sum obeys
+  \[
+    \sum_{s = 0}^{m}\binom{m}{s}\left(\frac{1}{12}\right)^s \binom{q}{m - s}\epsilon_k^{m - s}
+    \;\le\; e^{6 q \epsilon_k}\left(\frac{1}{6} + \frac{1}{12}\right)^m
+    \;\le\; \left(\frac{e^{3/(8e)}}{4}\right)^m \;<\; \left(\frac{3}{10}\right)^m,
+  \]
+  since $e > 8/3 \implies 3/(8e) < 9/64 < 1/7$ and $(6/5)^7 > 11/4 > e$. Meanwhile the uniform inhomogeneous term $q e^{q\epsilon_k} E_{k - 1}$ summed against $(13/12)^m$ contributes at most $(2q)^{k - 2}\bigl(\frac{13}{12}\cdot\frac{e^{1/(8e)}}{8}\bigr)^m < (2q)^{k - 2}(1/6)^m$ (since $(8/7)^8 > 11/4 > e$ and $13/84 < 1/6$). Squaring gives $\norm{\Pi_{\mathrm{real}, m}\ket{\psi_q}}^2 \le 4(2q)^{2k - 4}(9/100)^m < 4(2q)^{2k - 4} \cdot 11^{-m}$. Thus $p_0 \le 4 L (2q)^{2k - 4} \cdot 2^S \cdot 11^{-m} < p_0 / 2$ for $m = S + \lceil k \log_2(2 T K) \rceil + 4$, a contradiction. Therefore $q^{2^k - 1} > c_k m^{2^{k - 1}} N^{2^{k - 1} - 1}$; substituting $q = \Theta(T S_{\mathrm{eff}} / K)$ and $m = \Theta_k(S_{\mathrm{eff}})$ establishes~\eqref{eq:k-coll-ts}. All universal $k$-collision exponent recurrences and repaired exponential-generating rational inequalities are kernel-checked in \texttt{Lean12\_\allowbreak Unrestricted\allowbreak QROM.lean} (Theorems~8-9, axioms \texttt{[]}) and verified in \texttt{anc/\allowbreak verify\_\allowbreak wave221\_\allowbreak qrom.py} (\texttt{[B4]}). \qedhere
+\end{enumerate}
+\end{proof}
+
+\begin{remark}[Exact open frontiers remaining past this paper]
+\label{rem:open-walls-v6}
+Three sharp open problems remain cleanly isolated: (1)~\emph{Joint collision-Walsh coupling below $0.20$ at SHA-384 parameters} (closing $[20/117, 0.222117]$ past the tight standalone $\kappa = 2$ Walsh-energy wall of Theorem~\ref{thm:coined-walsh-wave}); (2)~\emph{True asymptotic scaling of \texttt{CLEAN/ERASURE-QROM}} (determining whether non-uncomputing \texttt{CLEAN-QROM} sustains $\Theta(T^3/M)$ collision finding for large $M$ or collapses to $O(T^2/M)$ beyond diagonal pinching DROs); and (3)~\emph{Single-collision ($K = 1$) unrestricted interleaved $S = O(\log N)$ lower bound beyond $N^{1/3}$} (where Proposition~\ref{prop:schmidt-obstructions} and hardcoded $2\log M_{\mathrm{in}}$-bit collisions obstruct both naive Schmidt-rank progress measures and single-oracle advice reductions).
+\end{remark}
+
 \section{Machine Verification, Reproducibility, and Provenance}
 \label{sec:verification}
 
-Every theorem in Sections~\ref{sec:oracles} through~\ref{sec:records} is proved in full inside this manuscript. To enforce zero-trust reproducibility with completely transparent scope boundaries, the HexagonMath source archive bundles \textbf{$41$ clean files} (\texttt{main.tex} plus $40$ allowed files inside \texttt{anc/}: $11$ \texttt{.lean}, $13$ \texttt{.py}, and $16$ \texttt{.json} files, zero \texttt{.c} files), while the complete \textbf{$51$-file} core companion archive adding all $10$ standalone C99 finite-Hilbert auditors (excluded from the HexagonMath zip solely due to HexagonMath's \texttt{anc/} file-extension allowlist) plus the compiled blank-metadata PDF and hostile audit reports is archived publicly at \url{https://github.com/jonashertner/wave-bht-qrom-collision/releases/tag/v5.0.0}. Together they span three distinct, complementary verification layers:
+Every theorem in Sections~\ref{sec:oracles} through~\ref{sec:unrestricted-and-memory} is proved in full inside this manuscript. To enforce zero-trust reproducibility with completely transparent scope boundaries, the HexagonMath source archive bundles \textbf{$44$ clean files} (\texttt{main.tex} plus $43$ allowed files inside \texttt{anc/}: $12$ \texttt{.lean}, $14$ \texttt{.py}, and $17$ \texttt{.json} files, zero \texttt{.c} files), while the complete \textbf{$54$-file} core companion archive adding all $10$ standalone C99 finite-Hilbert auditors (excluded from the HexagonMath zip solely due to HexagonMath's \texttt{anc/} file-extension allowlist) plus the compiled blank-metadata PDF and hostile audit reports is archived publicly at \url{https://github.com/jonashertner/wave-bht-qrom-collision/releases/tag/v6.0.0}. Together they span three distinct, complementary verification layers:
 \begin{enumerate}[label=\textbf{(\arabic*)},itemsep=2pt]
-  \item \textbf{Eleven standalone zero-import Lean~4.37.1 leaves (\texttt{anc/lean/*.lean}, Table~\ref{tab:lean7}):} Pure Lean~4.37.1 core (\texttt{Init} only, zero Mathlib), $4{,}677$ total / $3{,}546$ active lines, $0$ \texttt{sorry}, $0$ warnings, $0$ custom axioms, $0$ \texttt{native\_decide}, verified by external \texttt{leanchecker} ($11/11$ PASS), with \textbf{$100\%$ strictly empty axiom footprint \texttt{[]}} across all $98$ exported theorems (not even \texttt{propext}, \texttt{Classical.choice}, or \texttt{Quot.sound}). \emph{Explicit scope:} these $11$ leaves kernel-check exact algebraic identities over $\Z/\N$, cleared-denominator characteristic polynomials, SOS inequalities, finite-dimensional combinatorial identities, constructive rational No-Go arithmetic, Chernoff safety inequalities, exact finite-$T$ and $U_3(K)$ involution identities, and the strict rational collision hierarchy; they do \emph{not} formalize infinite-dimensional Hilbert-space compressed-oracle reductions, full-space gate unitarity, or Floquet dynamics end-to-end (which are proved directly in Sections~\ref{sec:oracles}-\ref{sec:records}).
-  \item \textbf{Nine zero-dependency Python stdlib pure-\texttt{Fraction} verifiers (\texttt{python3 -W error}, $16$ JSON certificates covering $17$ global bounds):}
+  \item \textbf{Twelve standalone zero-import Lean~4.37.1 leaves (\texttt{anc/lean/*.lean}, Table~\ref{tab:lean7}):} Pure Lean~4.37.1 core (\texttt{Init} only, zero Mathlib), $5{,}923$ total / $4{,}593$ active lines, $0$ \texttt{sorry}, $0$ warnings, $0$ custom axioms, $0$ \texttt{native\_decide}, verified by external \texttt{leanchecker} ($12/12$ PASS), with \textbf{$100\%$ strictly empty axiom footprint \texttt{[]}} across all $107$ exported theorems (not even \texttt{propext}, \texttt{Classical.choice}, or \texttt{Quot.sound}). \emph{Explicit scope:} these $12$ leaves kernel-check exact algebraic identities over $\Z/\N$, cleared-denominator characteristic polynomials, SOS inequalities, finite-dimensional combinatorial identities, constructive rational No-Go arithmetic, Chernoff safety and rational Taylor constants, exact finite-$T$ and $U_3(K)$ involution identities, the universal inhomogeneous Pascal recurrence and $k$-collision exponent/readout inequalities, and the strict rational collision hierarchies; they do \emph{not} formalize infinite-dimensional Hilbert-space compressed-oracle reductions, Faulhaber DP summation, Matrix-Chernoff operator concavity, full-space gate unitarity, or Floquet dynamics end-to-end (which are proved directly in Sections~\ref{sec:oracles}-\ref{sec:unrestricted-and-memory}).
+  \item \textbf{Ten zero-dependency Python stdlib exact-rational verifiers (\texttt{python3 -W error}, $17$ JSON certificates covering $17$ global polynomial/LMI bounds plus Section~\ref{sec:unrestricted-and-memory} checks):}
   \begin{itemize}[itemsep=1.5pt]
     \item \texttt{anc/\allowbreak verify\_\allowbreak wave122\_\allowbreak exact.py} with \texttt{anc/\allowbreak certs\_\allowbreak wave122.json}: checks Affine-Hull $8/27$, codimension-$d$ stability, exact $M^N$ rational evolution of Theorem~\ref{thm:c1-circuit}, and global certificates $11005/32768$ ($119$ leaves) and $10253/32768$ ($90$ leaves).
     \item \texttt{anc/\allowbreak verify\_\allowbreak wave125\_\allowbreak exact.py}: checks universal $N = \infty, T = 3$ Cauchy-Schwarz duals through $M = 2^{384}$ and $\Q[\sqrt{5}]$ collapse polynomials.
@@ -2291,19 +2616,21 @@ Every theorem in Sections~\ref{sec:oracles} through~\ref{sec:records} is proved 
     \item \texttt{anc/\allowbreak verify\_\allowbreak wave147\_\allowbreak exact.py} with four \texttt{anc/} certificates (\texttt{SWAP}: \texttt{cert\_\allowbreak swap\_\allowbreak qrom\_\allowbreak qsym\_\allowbreak wave147.json}, Regime-II: \texttt{cert\_\allowbreak regime2\_\allowbreak qsym\_\allowbreak wave147.json}, SHA-384: \texttt{cert\_\allowbreak sha384\_\allowbreak nl\_\allowbreak invG\_\allowbreak qsym\_\allowbreak wave147.json}, and single-mask file \texttt{cert\_\allowbreak single\_\allowbreak mask\_\allowbreak qsym\_\allowbreak wave147.json}): certifies exact Weierstrass Beltrami $20/117 < 8/45$ and $40/117 > 1/3$, two-sided $Q_{\mathrm{sym}}$ sandwich, $4 \times 4$ Schur factorization and $s^2 = 0$ Regime-I collapse, baseline $a_0 = 1/64$ certificates $22547/131072$ ($248$ leaves), $7847/32768$ ($81{,}601$ leaves), $1875273/8388608 + 1.642 \times 10^{-11} < 0.223549962061$ ($88{,}944$ leaves), and $11208715/33554432$ ($1{,}748$ leaves).
     \item \texttt{anc/\allowbreak verify\_\allowbreak wave160\_\allowbreak exact.py} with four \texttt{anc/} certificates (\texttt{SWAP}: \texttt{cert\_\allowbreak swap\_\allowbreak qrom\_\allowbreak qsym\_\allowbreak wave160.json}, Regime-II: \texttt{cert\_\allowbreak regime2\_\allowbreak qsym\_\allowbreak wave160.json}, SHA-384: \texttt{cert\_\allowbreak sha384\_\allowbreak nl\_\allowbreak invG\_\allowbreak qsym\_\allowbreak wave160.json}, and single-mask file \texttt{cert\_\allowbreak single\_\allowbreak mask\_\allowbreak qsym\_\allowbreak wave160.json}): certifies all refined $Q_{\mathrm{sym}}$ algebraic identities over $\Q/\Z$ ($3$-segment witness $19752763^2/\allowbreak 48000000^2 > 1/6$, $20/117 - 1/6 = 1/234$, Codim-$2$ cap, $15$ Pythagorean lines, $8/\pi^2 > 81/100$, $K_{\max} = 32795$, $2$-step $4(M - r)^2 r / M^3$) and all four flagship pure-integer upper bounds across $144{,}639$ de Casteljau leaves: \texttt{SWAP-QROM} + $Q_{\mathrm{sym}}$ $89859/524288$ ($384$ leaves), Regime-II linear $7775/32768$ ($193$ triangles, $12{,}290$ LMIs, $66{,}565$ leaves), SHA-384-parameter bound $116453/524288 + 3.28 \times 10^{-11} \le 0.222116470370$ ($193$ triangles, $12{,}290$ LMIs, $74{,}781$ leaves, hardened factor-$8$ $\mathrm{DN}$ $80$-digit budget, $4.41 \times 10^{14}\times$ Chernoff margin), and strictly sub-$1/3$ Single-Mask + $Q_{\mathrm{sym}}$ (zero $D_w$) $349103/1048576 < 1/3$ ($123$ triangles, $2{,}909$ leaves).
     \item \texttt{anc/\allowbreak verify\_\allowbreak wave192\_\allowbreak exact.py}: certifies \texttt{Super-Wave-BHT} exact $20/117$ Weierstrass integrals, two-channel matched diffusion, cubic SOS optimality, exact $T = 4$ strict $\mathrm{CI}$-only ceiling $9/M$ versus $\mathrm{CO}(2)$ $5 + 2\sqrt{6}$, strict $\mathrm{CI}$-only $T = 6, 8$ and $T = 20, k = 8$ ($343/2000 > 89859/524288 > 20/117$), exponential $2^{-\Delta k}$ coset decay, all six symmetric inner products of $U_3(K)^2 = I_3$, $\GL(d, 2)$ SOS, finite-$D$ $\kappa(D) = 2(D - 2)/(D - 1)$, Legendre dual $E(\rho) = 2(1 - \rho^2)$, speedup ratios $\pi/2 > 1.57$ and $\pi^2/4 > 2.467$, and exact closure ratios ($< 1.0027\times$ \texttt{SWAP}, $< 1.30\times$ SHA-384, $< 1.39\times$ Regime~II).
+    \item \texttt{anc/\allowbreak verify\_\allowbreak wave221\_\allowbreak qrom.py} with \texttt{anc/\allowbreak cert\_\allowbreak wave221\_\allowbreak exact.json}: certifies Theorem~\ref{thm:uncomp-trichotomy} across $M \in \{2, 3, 4, 8, 16, 32\}$ (including $M = 2$ degeneracy $3/4 = 3/4$); constructs $9{,}724$ direct $(M + 1) \times (M + 1)$ $\CStO$ matrices across $M \in \{2, 3, 4, 6, 8, 12, 16\}$ (both Walsh and $\Z_M$ cyclic) verifying both $c_\bot = 0$ ($\le 2$) and $c_\bot = +1$ ($\le 9/4$, tight at $M = 6, 12$) plus Remark~\ref{rem:csto-scope-warning}'s $\sqrt{6 - 9p}$ usage-scope counterexample; certifies Theorem~\ref{thm:clean-qrom-17-120} ($T = 1..50$ 2D DP, $13$ finite-$M$ sound-ceiling PSD certs in Table~\ref{tab:clean-finite-m}, exact $1/8$ analytic floor, Sturm-Liouville $0.128074$, $T = 2, M = 2$ witness $13/16$); certifies Proposition~\ref{prop:schmidt-obstructions}, Theorem~\ref{thm:matrix-chernoff-advice} (exact Pythagorean and complex non-commuting POVMs plus Gross-Nesme dominance), and repaired Theorem~\ref{thm:k-collision-timespace} (inhomogeneous Pascal, exponential-generating $< (3/10)^m$ readout, $\norm{M_i}_{\mathrm{op}}$, $n_j(D)$, and $k = 2..8$ laws).
   \end{itemize}
-  \item \textbf{Finite-Hilbert-space Python/NumPy/CVXPY auditors (bundled in \texttt{anc/*.py}) and standalone C99 auditors (archived in GitHub release \texttt{v5.0.0}):}
+  \item \textbf{Finite-Hilbert-space Python/NumPy/CVXPY auditors (bundled in \texttt{anc/*.py}) and standalone C99 auditors (archived in GitHub release \texttt{v6.0.0}):}
   \begin{itemize}[itemsep=1.5pt]
     \item \emph{Four bundled Python/NumPy/CVXPY auditors in \texttt{anc/}:} \texttt{audit\_\allowbreak wave147\_\allowbreak hilbert.py} and \texttt{hostile\_\allowbreak audit\_\allowbreak wave147.py} ($Q_{\mathrm{sym}}$ combinatorial matrices for $r = 1..5$ with $\dim \le 1{,}800$, $64 \times 64$ and $256 \times 256$ $D_w + Q_{\mathrm{sym}}$ matrices at $a_0 = 1/64$, $3{,}000$ random $4 \times 4$ LMIs, and exact isometric $M = 256 K$ nonlinear convergence), together with \texttt{audit\_\allowbreak wave160\_\allowbreak hilbert.py} and \texttt{hostile\_\allowbreak audit\_\allowbreak wave160.py} (full $S_r \times S_{r - 1}$ commutant pinching for $r = 3, 4, 5$ with $\dim \le 240$, static single-slot $\GL(d, 2)$ SDPs, $2$-step BSS duals and primal circuits for $r \le M/4$ and $r > M/4$, $D_w + Q_{\mathrm{sym}}$ at $a_0 = 1/128$, and zero-shared-code Bezier re-certification).
-    \item \emph{Ten standalone C99 auditors archived in public companion release \texttt{v5.0.0}} (\url{https://github.com/jonashertner/wave-bht-qrom-collision/releases/tag/v5.0.0}, under \texttt{anc/*.c}; excluded from the $41$-file HexagonMath source zip solely due to HexagonMath's \texttt{anc/} extension policy), all $10/10$ compiling cleanly under \texttt{clang -O3 -Wall -Wextra -Werror -std=c99}: the seven baseline auditors (\texttt{audit\_\allowbreak affine\_\allowbreak hull\_\allowbreak attack.c}, \texttt{audit\_\allowbreak wave122\_\allowbreak full\_\allowbreak hilbert.c}, \texttt{audit\_\allowbreak arena1\_\allowbreak c99.c}, \texttt{audit\_\allowbreak wave128\_\allowbreak c99.c}, \texttt{audit\_\allowbreak wave130\_\allowbreak full\_\allowbreak hilbert.c}, \texttt{audit\_\allowbreak wave135\_\allowbreak c99.c}, \texttt{hostile\_\allowbreak referee\_\allowbreak wave139.c}) plus the three new full-space and empty-database hostile auditors \texttt{hostile\_\allowbreak super\_\allowbreak wave\_\allowbreak bht.c} (Table~\ref{tab:super-wave-bht-audits}), \texttt{hostile\_\allowbreak wallB\_\allowbreak audit.c}, and \texttt{hostile\_\allowbreak wallB\_\allowbreak e2e.c} (Table~\ref{tab:coined-walsh-wave-audits}).
+    \item \emph{Ten standalone C99 auditors archived in public companion release \texttt{v6.0.0}} (\url{https://github.com/jonashertner/wave-bht-qrom-collision/releases/tag/v6.0.0}, under \texttt{anc/*.c}; excluded from the $44$-file HexagonMath source zip solely due to HexagonMath's \texttt{anc/} extension policy), all $10/10$ compiling cleanly under \texttt{clang} \texttt{-O3} \texttt{-Wall} \texttt{-Wextra} \texttt{-Werror} \texttt{-std=c99}: the seven baseline auditors (\texttt{audit\_\allowbreak affine\_\allowbreak hull\_\allowbreak attack.c}, \texttt{audit\_\allowbreak wave122\_\allowbreak full\_\allowbreak hilbert.c}, \texttt{audit\_\allowbreak arena1\_\allowbreak c99.c}, \texttt{audit\_\allowbreak wave128\_\allowbreak c99.c}, \texttt{audit\_\allowbreak wave\allowbreak 130\_\allowbreak full\_\allowbreak hilbert.c}, \texttt{audit\_\allowbreak wave135\_\allowbreak c99.c}, \texttt{hostile\_\allowbreak referee\_\allowbreak wave139.c}) plus the three new full-space and empty-database hostile auditors \texttt{hostile\_\allowbreak super\_\allowbreak wave\_\allowbreak bht.c} (Table~\ref{tab:super-wave-bht-audits}), \texttt{hostile\_\allowbreak wallB\_\allowbreak audit.c}, and \texttt{hostile\_\allowbreak wallB\_\allowbreak e2e.c} (Table~\ref{tab:coined-walsh-wave-audits}).
   \end{itemize}
 \end{enumerate}
 
-\begin{table}[t]
+\begin{table}[ht!]
   \centering
   \scriptsize
-  \setlength{\tabcolsep}{1.25pt}
-  \caption{Complete audit of all eleven standalone zero-import Lean~4.37.1 leaves bundled in \texttt{anc/lean/} (part of the $41$-file HexagonMath source archive; the full $51$-file core archive adding all $10$ C99 auditors is archived at GitHub release \texttt{v5.0.0}). Every file uses \texttt{Init} only (zero Mathlib), $0$ \texttt{sorry}, $0$ warnings, passes external \texttt{leanchecker}, and has strictly empty axiom footprint \texttt{[]} on all $98$ exported theorems (kernel-checking the exact algebraic, combinatorial, SOS, and rational-hierarchy statements listed below, complementing the paper's infinite-dimensional proofs).}
+  \renewcommand{\arraystretch}{1.05}
+  \setlength{\tabcolsep}{1.20pt}
+  \caption{Complete audit of all twelve standalone zero-import Lean~4.37.1 leaves bundled in \texttt{anc/lean/} (part of the $44$-file HexagonMath source archive; the full $54$-file core archive adding all $10$ C99 auditors is archived at GitHub release \texttt{v6.0.0}). Every file uses \texttt{Init} only (zero Mathlib), $0$ \texttt{sorry}, $0$ warnings, passes external \texttt{leanchecker}, and has strictly empty axiom footprint \texttt{[]} on all $107$ exported theorems (kernel-checking the exact algebraic, combinatorial, SOS, Pascal-recurrence, and rational-hierarchy statements listed below, complementing the paper's infinite-dimensional proofs).}
   \label{tab:lean7}
   \begin{tabular}{@{}lcccc>{\raggedright\arraybackslash}p{4.30cm}@{}}
     \toprule
@@ -2319,15 +2646,16 @@ Every theorem in Sections~\ref{sec:oracles} through~\ref{sec:records} is proved 
     \texttt{L2SphereDefensiveBounds.lean} & $567$/$452$ & $7$ & PASS & \texttt{[]} & Thm.~\ref{thm:l2-sphere-energy} ($\ell_2$ $4{\times}4$, $K_{\max}$), Lem.~\ref{lem:paired-energy-capped-gram}, Thm.~\ref{thm:swap-3irrep-obstruction} ($3$-irrep), $167281/500000$ \\
     \texttt{QSymDefensiveBounds.lean} & $763$/$594$ & $7$ & PASS & \texttt{[]} & Thm.~\ref{thm:swap-qsym-20-117} ($\frac{20}{117}, \frac{40}{117}$), Lem.~\ref{lem:qsym-sandwich} (SOS), Prop.~\ref{prop:qsym-4x4-schur} ($4{\times}4$, $s^2{=}0$), $17$-pt ladder \\
     \texttt{Wave160QROMBounds.lean} & $797$/$596$ & $9$ & PASS & \texttt{[]} & Thm.~\ref{thm:swap-full-commutant-wall} (SOS, $3$-seg $> \frac{1}{6}$, fibers), Thm.~\ref{thm:static-kappa2-wall} (Codim-$2$, $\frac{8}{\pi^2}$), $K_{\max}{=}32795$, Thm.~\ref{thm:regime1-2step-obstruction}, $25$-pt ladder \\
-    \textbf{\texttt{Lean11\_SuperWaveBHTAndWalshWaveTightness.lean}} & $\mathbf{620}$/$\mathbf{457}$ & $\mathbf{7}$ & \textbf{PASS} & \textbf{\texttt{[]}} & \textbf{Thm.~\ref{thm:super-wave-bht-exact-20-117} ($\frac{20}{117}$ SOS), Prop.~\ref{prop:super-wave-bht-finite-T} ($T{=}4$ $\mathrm{CI}$ $\le 9$ vs.\ $\mathrm{CO}$, $T{=}6,8,20$), Thm.~\ref{thm:coined-walsh-wave} ($U_3^2{=}I$, $\kappa(D)$, Legendre), $11$-pt closures} \\
+    \texttt{Lean11\_SuperWaveBHTAndWalshWaveTightness.lean} & $620$/$457$ & $7$ & PASS & \texttt{[]} & Thm.~\ref{thm:super-wave-bht-exact-20-117} ($\frac{20}{117}$ SOS), Prop.~\ref{prop:super-wave-bht-finite-T} ($T{=}4$ $\mathrm{CI}$ $\le 9$ vs.\ $\mathrm{CO}$, $T{=}6,8,20$), Thm.~\ref{thm:coined-walsh-wave} ($U_3^2{=}I$, $\kappa(D)$, Legendre), $11$-pt closures \\
+    \textbf{\texttt{Lean12\_UnrestrictedQROM.lean}} & $\mathbf{1246}$/$\mathbf{1047}$ & $\mathbf{9}$ & \textbf{PASS} & \textbf{\texttt{[]}} & \textbf{Thms.~\ref{thm:uncomp-trichotomy}-\ref{thm:clean-qrom-17-120} (trichotomy, $c_\bot{=}0$ $\le 2$ \& $c_\bot{=}{+}1$ $\le \frac{9}{4}$ SOS, $\frac{17}{120}$ SOS, $\frac{1}{8}$ floor, $12$-pt ladder), Thms.~\ref{thm:matrix-chernoff-advice}-\ref{thm:k-collision-timespace} (Taylor, exact Pascal, $k$-exp, $<\frac{3}{10}$ readout)} \\
     \midrule
-    \textbf{Total} & $4677$/$3546$ & \textbf{$98$} & \textbf{11/11 PASS} & \textbf{\texttt{[]} ($0$)} & Zero Mathlib, zero \texttt{sorry}, zero \texttt{native\_decide} \\
+    \textbf{Total} & $5923$/$4593$ & \textbf{$107$} & \textbf{12/12 PASS} & \textbf{\texttt{[]} ($0$)} & Zero Mathlib, zero \texttt{sorry}, zero \texttt{native\_decide} \\
     \bottomrule
   \end{tabular}
 \end{table}
 
 \paragraph{Provenance and verification scope statement.}
-The mathematical proofs in Sections~\ref{sec:oracles} through~\ref{sec:records} are self-contained and checkable by hand, with all SHA-384 and Merkle-tree security statements proved strictly in the idealized quantum random oracle model (\texttt{XOR-QROM} / \texttt{SWAP-QROM}) at SHA-384 digest parameters ($M = 2^{384}, T = 2^{128}$). We state each verification layer's exact boundary honestly: (a)~the paper proofs establish the infinite-dimensional Hilbert-space compressed-oracle reductions, operator sandwiches, volumetric $\varepsilon_{\mathrm{net}}$-net Chernoff lifts, Woodbury finite-$M$ decoupling, full-space unitary constructions, and Floquet wave-packet analyses; (b)~the eleven zero-import Lean~4.37.1 leaves (\texttt{anc/lean/*.lean}, Table~\ref{tab:lean7}, $98$ theorems, \texttt{[]} axioms, external \texttt{leanchecker} PASS) kernel-check the exact algebraic identities over $\Z/\N$, cleared-denominator characteristic polynomials, SOS operator/Weierstrass/variational identities, finite-$T$ bounds ($T = 4$ $\mathrm{CI}$-only ceiling $9/M$ versus $\mathrm{CO}(2)$, $T = 6, 8, 20$), $U_3(K)^2 = I_3$ and Legendre-dual identities, finite-dimensional combinatorial counts, constructive rational No-Go theorems, Chernoff exponent safety, and the strict rational collision hierarchies (explicitly not an end-to-end Lean formalization of infinite-dimensional quantum mechanics or Floquet band theory); (c)~the nine zero-dependency Python stdlib verifiers (\texttt{anc/\allowbreak verify\_\allowbreak wave122\_\allowbreak exact.py} through \texttt{anc/\allowbreak verify\_\allowbreak wave192\_\allowbreak exact.py}) globally certify all $17$ finite-mesh polynomial/LMI certificates in exact pure-integer de Casteljau arithmetic (including all $144{,}639$ leaves of our flagship $Q_{\mathrm{sym}}$ certificates), exact $C^2$ Hessian enclosures, $80$-digit non-asymptotic remainder budgets, exact $d = 1..12$ Remez optimality, and exact $20/117$ and $\kappa = 2.0$ rational identities; and (d)~the four Python/NumPy/CVXPY finite-Hilbert and zero-shared-code hostile auditors bundled in \texttt{anc/*.py}, together with all ten standalone C99 auditors archived in the public GitHub companion release \texttt{v5.0.0} (\url{https://github.com/jonashertner/wave-bht-qrom-collision/releases/tag/v5.0.0}; excluded from the $41$-file HexagonMath source zip solely due to HexagonMath's \texttt{anc/} extension policy), provide independent full-Hilbert-space unitary, exhaustive $45{,}664$-function, empty-database end-to-end, and finite-dimensional matrix cross-checks. AI research tools were used during exploration, symbolic algebra verification, Lean~4 formalization, and manuscript editing; the author takes full responsibility for all mathematical proofs, numerical claims, and presentation.
+The mathematical proofs in Sections~\ref{sec:oracles} through~\ref{sec:unrestricted-and-memory} are self-contained and checkable by hand, with all SHA-384 and Merkle-tree security statements proved strictly in the idealized quantum random oracle model (\texttt{XOR-QROM} / \texttt{SWAP-QROM}) at SHA-384 digest parameters ($M = 2^{384}, T = 2^{128}$). We state each verification layer's exact boundary honestly: (a)~the paper proofs establish the infinite-dimensional Hilbert-space compressed-oracle reductions, operator sandwiches, volumetric $\varepsilon_{\mathrm{net}}$-net Chernoff lifts, Woodbury finite-$M$ decoupling, full-space unitary constructions, Floquet wave-packet analyses, Gross-Nesme/Tropp Matrix-Chernoff bounds, and multi-epoch time-space reductions; (b)~the twelve zero-import Lean~4.37.1 leaves (\texttt{anc/lean/*.lean}, Table~\ref{tab:lean7}, $107$ theorems, \texttt{[]} axioms, external \texttt{leanchecker} PASS) kernel-check the exact algebraic identities over $\Z/\N$, cleared-denominator characteristic polynomials, SOS operator/Weierstrass/variational/$\CStO$ identities, finite-$T$ bounds ($T = 4$ $\mathrm{CI}$-only ceiling $9/M$ versus $\mathrm{CO}(2)$, $T = 6, 8, 20$), $U_3(K)^2 = I_3$ and Legendre-dual identities, the universal inhomogeneous Pascal recurrence and repaired $k$-collision exponent/readout inequalities, finite-dimensional combinatorial counts, constructive rational No-Go theorems, Chernoff and Taylor safety bounds, and the strict rational collision hierarchies (explicitly not an end-to-end Lean formalization of infinite-dimensional quantum mechanics, Matrix-Chernoff operator concavity, or Floquet band theory); (c)~the ten zero-dependency Python stdlib verifiers (\texttt{anc/\allowbreak verify\_\allowbreak wave122\_\allowbreak exact.py} through \texttt{anc/\allowbreak verify\_\allowbreak wave221\_\allowbreak qrom.py}) globally certify all $17$ finite-mesh polynomial/LMI certificates in exact pure-integer de Casteljau arithmetic (including all $144{,}639$ leaves of our flagship $Q_{\mathrm{sym}}$ certificates), exact $C^2$ Hessian enclosures, $80$-digit non-asymptotic remainder budgets, exact $d = 1..12$ Remez optimality, exact $20/117$ and $\kappa = 2.0$ rational identities, $9{,}724$ direct $(M + 1) \times (M + 1)$ $\CStO$ matrices, $13$ finite-$M$ \texttt{CLEAN-QROM} PSD certificates, and all Section~\ref{sec:unrestricted-and-memory} checks; and (d)~the four Python/NumPy/CVXPY finite-Hilbert and zero-shared-code hostile auditors bundled in \texttt{anc/*.py}, together with all ten standalone C99 auditors archived in the public GitHub companion release \texttt{v6.0.0} (\url{https://github.com/jonashertner/wave-bht-qrom-collision/releases/tag/v6.0.0}; excluded from the $44$-file HexagonMath source zip solely due to HexagonMath's \texttt{anc/} extension policy), provide independent full-Hilbert-space unitary, exhaustive $45{,}664$-function, empty-database end-to-end, and finite-dimensional matrix cross-checks. AI research tools were used during exploration, symbolic algebra verification, Lean~4 formalization, and manuscript editing; the author takes full responsibility for all mathematical proofs, numerical claims, and presentation.
 
 {\small\raggedright
 \begin{thebibliography}{99}
@@ -2365,6 +2693,11 @@ A.~Chiesa, Z.~Di, Z.~Hu, and Y.~Zheng.
 \newblock In \emph{Advances in Cryptology (EUROCRYPT 2026)}, 2026.
 \newblock IACR ePrint 2025/2166.
 
+\bibitem{CGLQ20}
+K.-M.~Chung, S.~Guo, Q.~Liu, and L.~Qian.
+\newblock Tight quantum time-space tradeoffs for function inversion.
+\newblock In \emph{61st Annual IEEE Symposium on Foundations of Computer Science (FOCS 2020)}, pp.~673-684. IEEE, 2020.
+
 \bibitem{CFHL21}
 K.-M.~Chung, S.~Fehr, Y.-H.~Huang, and T.-N.~Liao.
 \newblock On the compressed-oracle technique, and post-quantum security of proofs of sequential work.
@@ -2382,10 +2715,20 @@ J.~Don, S.~Fehr, C.~Majenz, and C.~Schaffner.
 \newblock In \emph{Advances in Cryptology (EUROCRYPT 2022)}, LNCS~13277, pp.~677-706. Springer, 2022.
 \newblock IACR ePrint 2021/280.
 
+\bibitem{GN10}
+D.~Gross and V.~Nesme.
+\newblock Note on sampling without replacing from a finite collection of matrices.
+\newblock arXiv:1001.2738, 2010.
+
 \bibitem{Gro96}
 L.~K.~Grover.
 \newblock A fast quantum mechanical algorithm for database search.
 \newblock In \emph{28th Annual ACM Symposium on Theory of Computing (STOC 1996)}, pp.~212-219. ACM, 1996.
+
+\bibitem{HM23}
+Y.~Hamoudi and F.~Magniez.
+\newblock Quantum time-space tradeoff for finding multiple collision pairs.
+\newblock \emph{ACM Transactions on Computation Theory}, 15(1-2):1-22, 2023 (preliminary version in TQC~2021; arXiv:2002.08944).
 
 \bibitem{Hertner26a}
 J.~Hertner.
@@ -2431,6 +2774,16 @@ B.~W.~Reichardt.
 M.~Szegedy.
 \newblock Quantum speed-up of Markov chain based algorithms.
 \newblock In \emph{45th Annual IEEE Symposium on Foundations of Computer Science (FOCS 2004)}, pp.~32-41. IEEE, 2004.
+
+\bibitem{Tro12}
+J.~A.~Tropp.
+\newblock User-friendly tail bounds for sums of random matrices.
+\newblock \emph{Foundations of Computational Mathematics}, 12(4):389-434, 2012.
+
+\bibitem{Zal99}
+C.~Zalka.
+\newblock Grover's quantum searching algorithm is optimal.
+\newblock \emph{Physical Review A}, 60(4):2746-2751, 1999.
 
 \bibitem{Zha15}
 M.~Zhandry.

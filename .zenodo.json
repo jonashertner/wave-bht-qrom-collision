@@ -2,7 +2,7 @@
   "upload_type": "publication",
   "publication_type": "preprint",
   "access_right": "open",
-  "title": "Closing SWAP-QROM Quantum Collision Finding at 20/117 via Super-Wave-BHT, Walsh-Bias Energy Tightness, and Sharp QROM Collision Bounds at SHA-384 Parameters (v5.0.0)",
+  "title": "Closing SWAP-QROM Quantum Collision Finding at 20/117, Unrestricted QROM Separations Below BHT (17/120), Sharp QROM Bounds at SHA-384 Parameters, and Memory-Bounded Collision Lower Bounds (v6.0.0)",
   "creators": [
     {
       "name": "Hertner, Jonas",
@@ -10,18 +10,18 @@
       "orcid": "0009-0009-4575-8521"
     }
   ],
-  "description": "Hostile-audited 55-page v5.0.0 monograph and complete 51-file core verification archive: paper/main.tex, linearized blank-metadata paper/main.pdf, HOSTILE_AUDIT_V5.md, HOSTILE_AUDIT_WAVE160.md, 11 standalone zero-import Lean 4.37.1 leaves (4,677 total / 3,546 active lines, 98 exported theorems, zero sorry, zero native_decide, 100% strictly empty axiom footprint [], 11/11 external leanchecker PASS), 9 zero-dependency pure-Fraction Python verifiers covering 16 JSON certificates and 17 global bounds (144,639 flagship leaves), 4 Python finite-Hilbert/hostile auditors, and all 10 standalone C99 auditors (archived here alongside the 41-file HexagonMath source zip, which excludes .c files solely due to HexagonMath's anc/ extension policy). Closes SWAP-QROM quantum collision finding to exact zero asymptotic gap at C_coll^SWAP = 20/117 via Super-Wave-BHT (paired with Q_sym pure-integer bound 89859/524288 = 0.171392, 1.00265x ratio, 0.26% gap); proves physical tightness of kappa = 2.0 for standalone l2 Walsh-bias energy via the 3-state coined Walsh-wave (verified end-to-end from empty database counting all queries, alongside the 2-state BIN-QROM coined Grover wave at 2/sqrt(D)); certifies Regime-II XOR-QROM <= 7775/32768 = 0.237274 (1.388x above 20/117), idealized XOR-QROM at 48-byte SHA-384 parameters and level-tagged d-ary Merkle binding <= 0.222116470370 (1.299x above 20/117, 33.37% below 1/3), and sub-1/3 zero-D_w Single-Mask + Q_sym <= 349103/1048576 = 0.332931 < 1/3. Code license: Apache-2.0; manuscript license: CC BY 4.0.",
+  "description": "Pure-black-ink hostile-audited 65-page v6.0.0 monograph and complete 54-file core verification archive: paper/main.tex, linearized blank-metadata paper/main.pdf, HOSTILE_AUDIT_V6.md, HOSTILE_AUDIT_V5.md, HOSTILE_AUDIT_WAVE160.md, 12 standalone zero-import Lean 4.37.1 leaves (5,923 total / 4,593 active lines, 107 exported theorems, zero sorry, zero native_decide, 100% strictly empty axiom footprint [], 12/12 external leanchecker PASS), 10 zero-dependency exact-rational Python verifiers covering 17 JSON certificates (144,639 flagship de Casteljau leaves, 9,724 direct (M+1)x(M+1) CStO matrices, 13 finite-M CLEAN-QROM PSD certs), 4 Python finite-Hilbert/hostile auditors, and all 10 standalone C99 auditors (archived here alongside the 44-file HexagonMath source zip). Closes SWAP-QROM at 20/117 via Super-Wave-BHT and Q_sym (89859/524288, 0.26% gap); proves kappa = 2.0 tight via the 3-state coined Walsh-wave; certifies Regime-II XOR-QROM <= 7775/32768 and idealized 48-byte SHA-384 / d-ary Merkle binding <= 0.222117; proves the uncomputation-norm trichotomy, sqrt(2) sqrt(r/M) physical CStO contraction ceiling, sub-BHT 17/120 CLEAN/ERASURE-QROM separation with 1/8 analytic DRO floor, Matrix-Chernoff S-qubit quantum-advice bound T^2 S >= Omega(N log(NS)), and repaired S-qubit K disjoint k-collision lower bound via untouched physical-state inhomogeneous Pascal recurrence and exponential-generating readout. Code license: Apache-2.0; manuscript license: CC BY 4.0.",
   "license": "cc-by-4.0",
   "keywords": [
     "quantum random oracle model",
     "compressed oracle",
     "quantum collision finding",
     "Super-Wave-BHT",
-    "Wave-BHT",
     "SWAP-QROM",
+    "CLEAN-QROM",
     "Walsh-bias energy",
     "SHA-384 parameters",
-    "Merkle tree binding",
+    "quantum time-space tradeoffs",
     "Lean 4"
   ],
   "related_identifiers": [
