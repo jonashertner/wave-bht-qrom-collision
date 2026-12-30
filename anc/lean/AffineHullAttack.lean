@@ -1,7 +1,7 @@
 /-!
 # Affine-Hull W_fixed Collision Attack and the Regime-I 8/27 No-Go Theorem
 
-Zero-import, zero-axiom Lean 4 formalization of Wave 122 Part 1:
+Zero-import, zero-axiom Lean 4 formalization of Cusp-Record Part 1:
 1. Exact leading numerator `pLead k m = binom2 k + k * (m^2 + (m - 1)^2)` of the
    Affine-Hull `W_fixed` attack and the exact `2^(k-1)` cancellation identity.
 2. Exact `T = 3*k` closed form `C(3k, k) = 8/27 - 7/(54*k) + 1/(54*k^2)` for all `k >= 1`,

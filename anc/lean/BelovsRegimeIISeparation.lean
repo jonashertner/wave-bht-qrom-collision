@@ -2,7 +2,7 @@
 # Strict Regime-II XOR-QROM Separation Below 8/27, Shifted K-Mask 4x4 Spectrum,
 # Support-Diagonal Belovs-CStO S(d) Identity, and Golden-Ratio T = 4 Circuit
 
-Zero-import, zero-axiom Lean 4 formalization of Wave 128:
+Zero-import, zero-axiom Lean 4 formalization of Belovs-CStO:
 1. Strict Regime-II vs Regime-I separation in `XOR-QROM`:
      `19101/65536 < 8/27` (`19101 * 27 = 515727 < 524288 = 8 * 65536`, `-1.63%` vs `8/27`,
      `-13.22%` vs `11005/32768`), completing the full 8-point constant hierarchy:
@@ -17,7 +17,7 @@ Zero-import, zero-axiom Lean 4 formalization of Wave 128:
    `c_1^2 + c_1 = 1`, exact `M^T M` spectrum `{7 + 3*sqrt(5), (-11 + 5*sqrt(5))/2}`,
    exact Rayleigh quotient `Rayleigh(a_0, b_0) = 7 + 3*sqrt(5) > 13` (`45 > 36`),
    and exact `N = 2` Belovs separation `Adv_XOR^2 / Adv_Std^2 = 2*(1 - 1/M)`.
-5. Exact Wave 128 ramp cutoff `k = 101` (`(sqrt(2/101) + 1/4096)^2 <= 1/50`) and
+5. Exact Belovs-CStO ramp cutoff `k = 101` (`(sqrt(2/101) + 1/4096)^2 <= 1/50`) and
    non-asymptotic SHA-384 Chernoff exponent margin (`2^89 >> 38640`).
 -/
 
@@ -297,7 +297,7 @@ theorem golden_ratio_T4_circuit_qsqrt5 :
   decide
 
 /-- Vector 2 exact `N = 2` Belovs separation (`Adv_XOR^2 = 8*(1 - 1/M) > 4 = Adv_Std^2` for all `M >= 4`)
-    and Wave 128 ramp cutoff `k = 101` (`(sqrt(2/101) + 1/4096)^2 <= 1/50`) + SHA-384 Chernoff exponent safety. -/
+    and Belovs-CStO ramp cutoff `k = 101` (`(sqrt(2/101) + 1/4096)^2 <= 1/50`) + SHA-384 Chernoff exponent safety. -/
 theorem wave128_ramp_cutoff_and_sha384_safety :
     (∀ M : Nat, 4 ≤ M → 4 * M < 8 * (M - 1)) ∧
     -- Cutoff k = 101: y0 = 1/50, eps_q = 1/4096, a = 2/101; cleared denominator L = 50 * 101 * 4096^2

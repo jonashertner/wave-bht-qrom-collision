@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Standalone Zero-Dependency Pure-Rational Exact Verification Suite (Python Stdlib Only!)
-for Wave 128: Breaking the 8/27 Affine-Hull Wall in Regime-II XOR-QROM via Support-Diagonal
+for Belovs-CStO: Breaking the 8/27 Affine-Hull Wall in Regime-II XOR-QROM via Support-Diagonal
 Belovs-CStO (D_w-DRO) + Exact T = 4 Golden-Ratio Theorem + Vector 2 Belovs Adversary.
 
 Uses ONLY Python standard library modules (`fractions`, `json`, `math`, `decimal`, `time`).
@@ -17,7 +17,7 @@ Independently certifies with 100% pure-integer / pure-Fraction / exact number-fi
           (1C) Vector 3 Exact T = 4 Golden-Ratio 2-Register Circuit in Q[sqrt(5)]:
                lambda_max(M^T M) == 7 + 3*sqrt(5) > 13 (exact minimal polynomial x^2 - 14x + 4 = 0).
           (1D) Vector 2 Exact N = 2 Belovs Dual Adversary Theorem: Adv_XOR^2 / Adv_Std^2 == 2*(1 - 1/M).
-          (1E) Exact Rational Verification of all 5 Wave 122 Pythagorean lines & all finite (c, R)
+          (1E) Exact Rational Verification of all 5 Cusp-Record Pythagorean lines & all finite (c, R)
                Shifted K-Mask table entries (R^2 >= c^2 + 2/k for all k = 2..K_max).
   PART 2: Independent Re-Derivation of All 3D Chord-Envelope Vertices & Exact Dominance Check
           over ALL fine tau-subintervals (ZERO trust in precomputed JSON vertices!).
@@ -506,7 +506,7 @@ def verify_part1_core_lemmas(cert):
             assert adv_xor_sq > adv_std_sq
     print("  [PASS 1D] Vector 2 Exact N = 2 Belovs Theorem: Adv_XOR^2 / Adv_Std^2 == 2*(1 - 1/M) for M = 2..1024!")
 
-    # --- 1E: Exact Wave 122 Pythagorean lines & Shifted K-Mask finite (c, R) table ---
+    # --- 1E: Exact Cusp-Record Pythagorean lines & Shifted K-Mask finite (c, R) table ---
     ks = [Fraction(num, den) for (num, den) in cert["ks"]]
     for k in ks:
         assert 3 * k * k <= 1
@@ -536,7 +536,7 @@ def verify_part1_core_lemmas(cert):
     a_next = Fraction(2, K_max + 1)
     lhs_k = y0 - a_next - eps_q * eps_q
     assert lhs_k >= 0 and lhs_k * lhs_k >= 4 * eps_q * eps_q * a_next
-    print(f"  [PASS 1E] All {len(ks)} Wave 122 Pythagorean lines & all {n_pairs} Shifted K-Mask (c, R) entries")
+    print(f"  [PASS 1E] All {len(ks)} Cusp-Record Pythagorean lines & all {n_pairs} Shifted K-Mask (c, R) entries")
     print(f"            (k = 2..{K_max}, cutoff k = {K_max + 1} <= y0 = {y0}) certified in pure Fraction!")
 
 
@@ -585,7 +585,7 @@ def verify_part2_wedge_dominance(cert):
     cD, cQ, cR = [Fraction(*x) for x in cert["corner_DQR"]]
     assert cD >= Fraction(1) and cQ >= Fraction(1) and cR >= Fraction(2) * R_sum_c
 
-    # Valid Wave 122 lines
+    # Valid Cusp-Record lines
     valid_lines = [(Fraction(1), Fraction(0), Fraction(0))]
     for k in ks:
         valid_lines.append((k, Fraction(1) / k - k, eps_q))

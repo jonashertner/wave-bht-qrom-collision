@@ -2,7 +2,7 @@
   "upload_type": "publication",
   "publication_type": "preprint",
   "access_right": "open",
-  "title": "Disproving BHT 4/27 Quantum Collision Optimality via Wave-BHT, Breaking 8/45 via Output-Symmetric Potentials, and Sharp QROM Bounds at SHA-384 Parameters (v4.0.0)",
+  "title": "Closing SWAP-QROM Quantum Collision Finding at 20/117 via Super-Wave-BHT, Walsh-Bias Energy Tightness, and Sharp QROM Collision Bounds at SHA-384 Parameters (v5.0.0)",
   "creators": [
     {
       "name": "Hertner, Jonas",
@@ -10,21 +10,18 @@
       "orcid": "0009-0009-4575-8521"
     }
   ],
-  "description": "Hostile-audited 50-page v4.0.0 monograph and complete 46-file verification archive: main.tex, linearized blank-metadata main.pdf, HOSTILE_AUDIT_WAVE160.md, 10 standalone zero-import Lean 4.37.1 leaves (91 exported theorems, zero sorry, zero native_decide, 100% strictly empty axiom footprint [], 10/10 external leanchecker PASS), 8 zero-dependency pure-Fraction Python verifiers covering 16 JSON certificates and 17 global bounds (144,639 Wave 160 leaves), 4 Python finite-Hilbert/hostile auditors, and all 7 standalone C99 auditors (archived here alongside the 39-file HexagonMath source zip, which excludes .c files solely due to HexagonMath's anc/ extension policy). Disproves BHT 4/27 optimality across every QROM via Wave-BHT (>= 0.154238 in Q[sqrt(2)], finite-T 0.157316, continuum ~0.1585) and Regime-I 8/27 via Wave-AH (>= 0.308476, finite-T 0.314162, discrete ~0.3162); proves the Full S_N x S_M-Commutant Wall >= 20/117 > 1/6 and certifies SWAP-QROM <= 89859/524288 = 0.171392; certifies Regime-II XOR-QROM <= 7775/32768 = 0.237274 (1.497x above Wave-BHT) with exact GL(d,2) static single-slot kappa -> 2.0 wall; certifies idealized XOR-QROM at 48-byte SHA-384 parameters and level-tagged d-ary Merkle binding <= 0.222116470370 (objective 116453/524288 + hardened factor-8 DN remainder <= 3.28e-11); and certifies the first strictly sub-1/3 Single-Mask + Q_sym bound with zero D_w: 349103/1048576 = 0.332931 < 1/3. Code license: Apache-2.0; manuscript license: CC BY 4.0.",
+  "description": "Hostile-audited 55-page v5.0.0 monograph and complete 51-file core verification archive: paper/main.tex, linearized blank-metadata paper/main.pdf, HOSTILE_AUDIT_V5.md, HOSTILE_AUDIT_WAVE160.md, 11 standalone zero-import Lean 4.37.1 leaves (4,677 total / 3,546 active lines, 98 exported theorems, zero sorry, zero native_decide, 100% strictly empty axiom footprint [], 11/11 external leanchecker PASS), 9 zero-dependency pure-Fraction Python verifiers covering 16 JSON certificates and 17 global bounds (144,639 flagship leaves), 4 Python finite-Hilbert/hostile auditors, and all 10 standalone C99 auditors (archived here alongside the 41-file HexagonMath source zip, which excludes .c files solely due to HexagonMath's anc/ extension policy). Closes SWAP-QROM quantum collision finding to exact zero asymptotic gap at C_coll^SWAP = 20/117 via Super-Wave-BHT (paired with Q_sym pure-integer bound 89859/524288 = 0.171392, 1.00265x ratio, 0.26% gap); proves physical tightness of kappa = 2.0 for standalone l2 Walsh-bias energy via the 3-state coined Walsh-wave (verified end-to-end from empty database counting all queries, alongside the 2-state BIN-QROM coined Grover wave at 2/sqrt(D)); certifies Regime-II XOR-QROM <= 7775/32768 = 0.237274 (1.388x above 20/117), idealized XOR-QROM at 48-byte SHA-384 parameters and level-tagged d-ary Merkle binding <= 0.222116470370 (1.299x above 20/117, 33.37% below 1/3), and sub-1/3 zero-D_w Single-Mask + Q_sym <= 349103/1048576 = 0.332931 < 1/3. Code license: Apache-2.0; manuscript license: CC BY 4.0.",
   "license": "cc-by-4.0",
   "keywords": [
     "quantum random oracle model",
     "compressed oracle",
     "quantum collision finding",
-    "BHT algorithm",
+    "Super-Wave-BHT",
     "Wave-BHT",
-    "Wave-AH",
-    "Q_sym potential",
     "SWAP-QROM",
-    "S_N x S_M commutant wall",
-    "Belovs adversary bound",
-    "SHA-384",
-    "Merkle trees",
+    "Walsh-bias energy",
+    "SHA-384 parameters",
+    "Merkle tree binding",
     "Lean 4"
   ],
   "related_identifiers": [

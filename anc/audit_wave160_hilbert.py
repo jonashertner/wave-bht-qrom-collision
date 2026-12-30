@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Wave 160 Standalone Literal Finite-Hilbert-Space Auditor (`audit_wave160_hilbert.py`):
+Refined-Qsym Standalone Literal Finite-Hilbert-Space Auditor (`audit_wave160_hilbert.py`):
 Zero-compromise finite-Hilbert-space verification of EVERY new theorem across Summits 1, 2, and 3:
   1. AUDIT 1 (Summit 1: Exact `20/117` Support-Local S_N x S_M-Commutant Universality Wall):
      Constructs EVERY basis operator of the FULL commutant End_{S_r x S_{r-1}}(Coll^(1)(S))

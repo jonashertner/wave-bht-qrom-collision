@@ -1,9 +1,9 @@
 /-!
-# Wave 160 Constructive Defensive QROM Security Proofs:
+# Refined-Qsym Constructive Defensive QROM Security Proofs:
 # Full Support-Local S_N x S_M Commutant Universality Wall (20/117 > 1/6) in SWAP-QROM,
 # Pure-Rational 2-Segment & 3-Segment Obstruction Witnesses, Codimension-2 Coset Cap,
 # XOR-Belovs 8/pi^2 Subspace Floor & Static Single-Slot Limit, Regime-I 2-Step Parity
-# Cancellation, K_max = 32795 Cutoff & SHA-384 Chernoff Margin, and Wave 160 Hierarchy
+# Cancellation, K_max = 32795 Cutoff & SHA-384 Chernoff Margin, and Refined-Qsym Hierarchy
 
 Zero-import, zero-axiom Lean 4.37.1 formalization (Init only, no Mathlib, 0 sorry,
 0 native_decide, strictly empty [] axiom footprint, verified by external leanchecker):
@@ -23,7 +23,7 @@ Zero-import, zero-axiom Lean 4.37.1 formalization (Init only, no Mathlib, 0 sorr
    - Exact Codimension-2 Coset Cap identities `(Z_m + Z_{m^u}) = 2*(n00 - n01)`,
      `(Z_m - Z_{m^u}) = 2*(n10 - n11)`, and parallelogram identity over `Int`.
    - Exact cleared-denominator Pythagorean single-mask identity `(4*R - 3*c)^2 = c^2 + 8`
-     for all `(n, d) : Int` and exact `3*k^2 <= 1` verification for all 15 Wave 160 slopes.
+     for all `(n, d) : Int` and exact `3*k^2 <= 1` verification for all 15 Refined-Qsym slopes.
    - Exact `XOR-Belovs` `S(d) -> 2` subspace energy floor `8/pi^2 > 81/100` (via `pi < 355/113`),
      `2q-Grover` floor `4/pi^2 > 405/1000`, and static single-slot MGF asymptotic limit
      `2*((D-1)/D)^3 -> 2` (`D = 16, 64, 256`).
@@ -570,7 +570,7 @@ theorem swap_support_local_weierstrass_beltrami_sos_int
          `=> C_SWAP^(local) >= I_3^2 = 390171646134169/2304000000000000 = 0.16934533 > 1/6`
          (strictly > 1.60% above `1/6` and within 0.94% of exact `20/117`!), AND
          `C_univ^(XOR-DRO) >= 2 * I_3^2 = 390171646134169/1152000000000000 = 0.33869066 > 1/3`
-         (strictly sharpening Wave 141B's `167281/500000 = 0.334562`!).
+         (strictly sharpening L2-Sphere's `167281/500000 = 0.334562`!).
     3. Exact continuum wall margin: `20/117 - 1/6 = 1/234` (`20 * 6 - 117 = 3`, `117 * 6 = 3 * 234`). -/
 theorem swap_support_local_exceeds_one_sixth_rational_nat :
     -- 1. Compact 2-segment witness: I_2 = 409/1000 => I_2^2 = 167281/1000000 > 1/6
@@ -648,12 +648,12 @@ theorem codim2_coset_cap_identities_int (n00 n01 n10 n11 : Int) :
 /-- Universal cleared-denominator single-mask Pythagorean line identity over `Int`:
     For `k = n / d`, `c = (d^2 - 2*n^2) / (n*d)`, `R = (d^2 - n^2) / (n*d)`:
     `(4 * (d^2 - n^2) - 3 * (d^2 - 2*n^2))^2 = (d^2 - 2*n^2)^2 + 8 * (n * d)^2`
-    identically for ALL `n, d : Int`, plus exact `3 * k^2 <= 1` for all 15 Wave 160 slopes. -/
+    identically for ALL `n, d : Int`, plus exact `3 * k^2 <= 1` for all 15 Refined-Qsym slopes. -/
 theorem wave160_15_pythagorean_lines_int (n d : Int) :
     let cnum := d * d - 2 * (n * n)
     let Rnum := d * d - n * n
     ((4 * Rnum - 3 * cnum) * (4 * Rnum - 3 * cnum) = cnum * cnum + 8 * ((n * d) * (n * d))) ∧
-    -- Exact `3 * n^2 <= d^2` for all 15 Wave 160 slopes (including sharp 15/26 -> 675 <= 676):
+    -- Exact `3 * n^2 <= d^2` for all 15 Refined-Qsym slopes (including sharp 15/26 -> 675 <= 676):
     (3 * 15 ^ 2 ≤ 26 ^ 2 ∧ 3 * 11 ^ 2 ≤ 20 ^ 2 ∧ 3 * 13 ^ 2 ≤ 25 ^ 2 ∧ 3 * 1 ^ 2 ≤ 2 ^ 2 ∧
      3 * 19 ^ 2 ≤ 40 ^ 2 ∧ 3 * 9 ^ 2 ≤ 20 ^ 2 ∧ 3 * 5 ^ 2 ≤ 12 ^ 2 ∧ 3 * 3 ^ 2 ≤ 8 ^ 2 ∧
      3 * 1 ^ 2 ≤ 3 ^ 2 ∧ 3 * 7 ^ 2 ≤ 24 ^ 2 ∧ 3 * 1 ^ 2 ≤ 4 ^ 2 ∧ 3 * 1 ^ 2 ≤ 5 ^ 2 ∧
@@ -683,7 +683,7 @@ theorem xor_belovs_subspace_floor_and_static_limit_nat :
     (2 * 63 ^ 3 * 100 > 190 * 64 ^ 3) ∧
     (2 * 255 ^ 3 * 100 > 197 * 256 ^ 3) := by decide
 
-/-- Exact Wave 160 `a0 = 1/128` active-mask cutoff `K_max = 32795` (`R0 = 46341/32768`,
+/-- Exact Refined-Qsym `a0 = 1/128` active-mask cutoff `K_max = 32795` (`R0 = 46341/32768`,
     `eps_q = eps_net = 1/4096`) and non-asymptotic 48-byte `SHA-384` volumetric net
     Chernoff exponent safety (`> 3.0 * 10^14 x` pure-int ratio, `> 4.40 * 10^14 x`
     with `ln 2 < 0.7`, at `K_union = 65591`, `L <= 321`, `net_bits = 14`,
@@ -748,11 +748,11 @@ theorem xor_regime1_2step_parity_cancellation_and_amplitude_int
     and obstructions across Waves 135, 141B, 147, and 160 (24 strict inequalities + percentage
     improvement guarantees):
       4/27 < 1/6 < 167281/1000000 < 390171646134169/2304000000000000 < 20/117
-        < 89859/524288 (Wave 160 Cert #1) < 22547/131072 < 8/45 < 187047/1048576
-        < 116453/524288 (Wave 160 Cert #3 SHA-384) < 1875273/8388608 < 3711/16384
-        < 7775/32768 (Wave 160 Cert #2 Reg-II) < 7847/32768 < 15805/65536
+        < 89859/524288 (Refined-Qsym Cert #1) < 22547/131072 < 8/45 < 187047/1048576
+        < 116453/524288 (Refined-Qsym Cert #3 SHA-384) < 1875273/8388608 < 3711/16384
+        < 7775/32768 (Refined-Qsym Cert #2 Reg-II) < 7847/32768 < 15805/65536
         < 8455/32768 < 18181/65536 < 8/27
-        < 349103/1048576 (Wave 160 Cert #4 Single-Mask + Q_sym, ZERO D_w!) < 1/3
+        < 349103/1048576 (Refined-Qsym Cert #4 Single-Mask + Q_sym, ZERO D_w!) < 1/3
         < 11208715/33554432 < 167281/500000 < 11005/32768
         < 390171646134169/1152000000000000 < 40/117. -/
 theorem wave160_certified_25_point_hierarchy_nat :
@@ -781,7 +781,7 @@ theorem wave160_certified_25_point_hierarchy_nat :
     (15805 * 32768 < 8455 * 65536) ∧
     (8455 * 65536 < 18181 * 32768) ∧
     (18181 * 27 < 8 * 65536) ∧
-    -- Cert #2 (7775/32768) is > 19.91% below 8/27 and beats Wave 147 by exact 9/4096!
+    -- Cert #2 (7775/32768) is > 19.91% below 8/27 and beats Baseline-Qsym by exact 9/4096!
     (7847 - 7775 = 72 ∧ 72 * 4096 = 9 * 32768 ∧ (8 * 32768 - 7775 * 27) * 10000 > 1991 * (8 * 32768)) ∧
     -- 4. Single-Mask + Q_sym (ZERO D_w) SHATTERS Zhandry's 1/3!
     --    8/27 < Cert #4 (349103/1048576) < 1/3 < W147 SM < W141B 2-seg < W135 SM < W160 3-seg < 40/117

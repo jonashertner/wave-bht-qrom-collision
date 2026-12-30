@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Standalone Zero-Dependency Pure-Rational Exact Verification Suite (Python Stdlib Only!)
-for Wave 122: Exact Quantum Collision Constant Strike (1/3 -> 4/27 in the XOR-QROM).
+for Cusp-Record: Exact Quantum Collision Constant Strike (1/3 -> 4/27 in the XOR-QROM).
 
 Uses ONLY Python standard library modules (`fractions`, `json`, `math`, `decimal`).
 ZERO numpy, ZERO scipy, ZERO sympy, ZERO floating-point trust!
@@ -706,7 +706,7 @@ def verify_cert_VG_linear_5pot(cert):
     V00_dec = Decimal(V00.numerator) / Decimal(V00.denominator)
     w118 = Fraction(11031, 32768)
     print(f"  ==> RESULT [{cert['name']}]: V(0,0) = {V00} = {V00_dec:.8f}")
-    print(f"      Beats Wave 118 (11031/32768 = 0.33663940)? {'YES!!' if V00 < w118 else 'NO'} "
+    print(f"      Beats Paper #2 (11031/32768 = 0.33663940)? {'YES!!' if V00 < w118 else 'NO'} "
           f"(total leaves={tot_leaves})")
     return all_ok, V00
 
@@ -789,7 +789,7 @@ def verify_cert_SHA384_NL_parity(cert):
     print(f"  ==> RESULT [{cert['name']}]: V(0,0) = {V00} = {V00_dec:.8f}")
     print(f"      Global C^2 bound M2 <= {float(M2_tot):.2f} | finite-T rem <= {rem_T:.3e} | Chernoff <= 2^-100000")
     print(f"      EXACT NON-ASYMPTOTIC SHA-384 BOUND P(2^128, 2^384) <= {P_nonasym:.8f}")
-    print(f"      Beats Wave 118 SHA-384 (665/2048 = 0.32470703)? {'YES!!' if V00 < w118_sha else 'NO'} "
+    print(f"      Beats Paper #2 SHA-384 (665/2048 = 0.32470703)? {'YES!!' if V00 < w118_sha else 'NO'} "
           f"(total leaves={tot_leaves})")
     return all_ok, V00
 

@@ -1,21 +1,21 @@
 #!/usr/bin/env python3
 """
 verify_wave125_exact.py
-Zero-float pure `fractions.Fraction` exact algebraic certifier for Wave 125 (all 3 arenas).
+Zero-float pure `fractions.Fraction` exact algebraic certifier for T3-T4-Collapse (all 3 arenas).
 Run under: python3 -W error verify_wave125_exact.py
 
 Certifies in exact rational arithmetic (0 floating-point approximations):
-  1. Arena 1 — Exact N = infinity, T = 3 Cauchy-Schwarz Rational Dual Certificate:
+  1. Arena 1 : Exact N = infinity, T = 3 Cauchy-Schwarz Rational Dual Certificate:
      Proves via exact Fraction Sherman-Morrison & Sylvester's criterion on EVERY r = 1 -> 2
      block (IA sub-blocks {e0, e3} & {e1, e2}, IB/IC, and II+/II-) AND Q_3 & t=1->2 boundaries
      that for M in {8, 16, 32, 64, 1024, 2**384} (including exact SHA-384 M = 2^384!):
        P_coll(N = inf, M, T = 3) <= V_1(M) = (5 - (2M - 5)/(M/2 - 1)^2) / M!
      Also certifies exact closed-form M -> infinity T = 4 linear DRO value (7 + 3*sqrt(5))
      via exact minimal polynomial x^2 - 14 x + 4 = 0 in Q[sqrt(5)]!
-  2. Arena 2 — Exact d-Folded Subgroup Beyond-Johnson Family Count & Gram Bound:
+  2. Arena 2 : Exact d-Folded Subgroup Beyond-Johnson Family Count & Gram Bound:
      Certifies binom(n/d, k/d + 1), Johnson threshold violation (k + d)^2 < k*n,
      and exact Cauchy-Schwarz Gram bound lam_1(G)/|S| >= A^2/n vs correlated A!
-  3. Arena 3 — Exact PGL_2 Mahler Blindness Cutoff S_min(P) and Subspace Pade 1/8 Law:
+  3. Arena 3 : Exact PGL_2 Mahler Blindness Cutoff S_min(P) and Subspace Pade 1/8 Law:
      Certifies S_min(P) = 17 * 16 * (P / 2) for P = 64, 128, 256 (all strictly inside
      Sector #12 [noJ] interval (13437, 54687)) vs P = 512 (S = 69,632 > 54,687),
      and exact LP threshold fractions 17/20 (l=3) and 3/4 (l=2)!

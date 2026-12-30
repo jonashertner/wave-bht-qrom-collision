@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Wave 160 Unified Zero-Dependency Pure-Fraction / Pure-Int Global Verifier (`verify_wave160_exact.py`)!
+Refined-Qsym Unified Zero-Dependency Pure-Fraction / Pure-Int Global Verifier (`verify_wave160_exact.py`)!
 Run strictly with: `/opt/homebrew/bin/python3 -W error verify_wave160_exact.py`
   - ZERO floats, ZERO numpy/scipy/cvxpy imports (Python stdlib ONLY: json, os, sys, time, fractions, math, decimal)!
   - ZERO warnings (`-W error`).
@@ -12,12 +12,12 @@ Verifies:
           Summit 3 Regime-I 2-step parity cancellation & exact single-slot amplitude `4*(M-r)^2*r/M^3`;
           plus O(d^3) Bernstein de Casteljau self-audit!).
   PART 2: Global pure-int de Casteljau certification of Certificate #1 (`SWAP-QROM + Q_sym`, strictly beating
-          Wave 147 `22547/131072 = 0.172020`, approaching exact universal support-local wall `20/117 = 0.170940`).
+          Baseline-Qsym `22547/131072 = 0.172020`, approaching exact universal support-local wall `20/117 = 0.170940`).
   PART 3: Independent pure-Fraction re-derivation of all 58 `l2`-Sphere entries + `K_max = 32795` +
           96 crisp wedges (`15,360` fine `tau`-bins) + global pure-int certification of Certificate #2
-          (`Regime-II XOR-QROM` Linear + `l2`-Sphere `D_w` + `Q_sym`, strictly beating Wave 147 `7847/32768 = 0.239471`).
+          (`Regime-II XOR-QROM` Linear + `l2`-Sphere `D_w` + `Q_sym`, strictly beating Baseline-Qsym `7847/32768 = 0.239471`).
   PART 4: Global pure-int certification of Certificate #3 (48-Byte `SHA-384` `F = 1/G` + `l2`-Sphere `D_w` + `Q_sym`,
-          strictly beating Wave 147 `1875273/8388608 + 1.642e-11 < 0.223549962061`) + complete 80-digit
+          strictly beating Baseline-Qsym `1875273/8388608 + 1.642e-11 < 0.223549962061`) + complete 80-digit
           non-asymptotic combined `D_w + Q_sym` remainder budget at `T = 2^128, M = 2^384`.
   PART 5: Global pure-int certification of Certificate #4 (`Single-Mask XOR-QROM + Q_sym`, ZERO `D_w`,
           STRICTLY SHATTERING ZHANDRY'S `1/3 = 0.33333333`!).
@@ -589,7 +589,7 @@ def verify_part1_algebraic_theorems():
 
 
 # ==============================================================================
-# PART 2: CERTIFICATE #1 (`SWAP-QROM + Q_sym`, strictly beating Wave 147 `22547/131072`)
+# PART 2: CERTIFICATE #1 (`SWAP-QROM + Q_sym`, strictly beating Baseline-Qsym `22547/131072`)
 # ==============================================================================
 def verify_part2_cert1_swap_qsym(path: str):
     print("\n" + "=" * 98)
@@ -664,7 +664,7 @@ def verify_part2_cert1_swap_qsym(path: str):
     dec_gap = decimal.Decimal(gap_pct.numerator) / decimal.Decimal(gap_pct.denominator)
     print(f"  [PASS 2] ALL 10 global polynomials certified strictly non-negative on Delta_2 ({tot_leaves} leaves, max_depth={max_d}, {time.time()-t0:.2f}s)!")
     print(f"           CERTIFIED WAVE 160 SWAP-QROM BOUND: C_coll^SWAP <= {V00} = {dec_v:.10f}")
-    print(f"           Only +{dec_gap:.3f}% above exact universal wall 20/117 (beats Wave 147 22547/131072 = 0.172020); Q_max <= {Q_max}!")
+    print(f"           Only +{dec_gap:.3f}% above exact universal wall 20/117 (beats Baseline-Qsym 22547/131072 = 0.172020); Q_max <= {Q_max}!")
     return V00
 
 
@@ -977,7 +977,7 @@ def verify_qsym_triangle_bins(tri_V, V_W0, V_Wp, V_Wm, G_t, B_poly, H_sq_poly, b
 
 
 # ==============================================================================
-# PART 3: CERTIFICATE #2 (`REGIME-II LINEAR + Q_sym`, strictly beating Wave 147 `7847/32768`)
+# PART 3: CERTIFICATE #2 (`REGIME-II LINEAR + Q_sym`, strictly beating Baseline-Qsym `7847/32768`)
 # ==============================================================================
 def verify_part3_cert2_regime2_linear(path: str):
     print("\n" + "=" * 98)
@@ -1048,7 +1048,7 @@ def verify_part3_cert2_regime2_linear(path: str):
     dec_v = decimal.Decimal(V00.numerator) / decimal.Decimal(V00.denominator)
     print(f"  [PASS 3B] ALL {1 + 2*len(cert['wedges'])} triangles (exact area == 1, {tot_eps} endpoint LMIs) certified ({tot_leaves} leaves, max_depth={max_d}, {time.time()-t0:.2f}s)!")
     print(f"            CERTIFIED WAVE 160 REGIME-II LINEAR BOUND: C_coll^(RegII) <= {V00} = {dec_v:.10f}")
-    print(f"            Strictly beats Wave 147 (7847/32768 = 0.2394714355)!")
+    print(f"            Strictly beats Baseline-Qsym (7847/32768 = 0.2394714355)!")
     return V00
 
 
@@ -1236,7 +1236,7 @@ def verify_part4_cert3_sha384(path: str):
     print(f"            [D_w]   Coll_old   = {rem_dw_coll_old:.4e}, Term={rem_dw_term:.3e}, Taylor={rem_taylor:.3e},")
     print(f"                    Woodbury   = {rem_woodbury:.3e}, 2slot={rem_2slot:.3e}, Chern={rem_chern:.1e} ({chern_exp/union_ln:.2e}x), Read={rem_readout:.3e}")
     print(f"            TOTAL REMAINDER    = {dec_rem:.6e}")
-    print(f"            TOTAL SHA-384 BOUND: Pr[coll] <= {dec_tot:.12f}  (strictly beats Wave 157 0.223549962061!)")
+    print(f"            TOTAL SHA-384 BOUND: Pr[coll] <= {dec_tot:.12f}  (strictly beats Baseline-Qsym 0.223549962061!)")
     return V00, dec_tot, dec_rem
 
 

@@ -1,7 +1,7 @@
 /-!
 # Exact N = infinity, T = 3 Cauchy-Schwarz Dual Certificate and T = 4 Q[sqrt(5)] Collapse
 
-Zero-import, zero-axiom Lean 4 formalization of Wave 125 (Arena 1):
+Zero-import, zero-axiom Lean 4 formalization of T3-T4-Collapse (Arena 1):
 1. Universal `N = infinity, T = 3` Cauchy-Schwarz Rational Dual Certificate for
    ALL even `M = 2*h + 2 >= 8` (`h >= 3`, including `M = 8 -> 17/36`, `M = 16 -> 109/392`,
    and SHA-384 `M = 2^384`!):

@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
 """
 Standalone Zero-Dependency Pure-Rational Exact Verification Suite (Python Stdlib Only!)
-for Wave 135: Shattering Both 4/27 (Wave-BHT) and 8/27 (Regime-I Wave-AH, Regime-II
+for Karamata-DRO: Shattering Both 4/27 (Wave-BHT) and 8/27 (Regime-I Wave-AH, Regime-II
 Karamata-Frobenius D_w-DRO, Nonlinear (F-V) SHA-384, and Tight 8/45 SWAP-QROM)!
 
 Uses ONLY Python standard library modules (`fractions`, `json`, `math`, `decimal`, `time`, `os`).
 ZERO numpy, ZERO scipy, ZERO sympy, ZERO floating-point trust!
 Run with:  python3 -W error verify_wave135_exact.py
 
-Certifies ALL FOUR mathematical pillars of Wave 135 in 100% pure int / pure Fraction / Q[sqrt(D)]:
+Certifies ALL FOUR mathematical pillars of Karamata-DRO in 100% pure int / pure Fraction / Q[sqrt(D)]:
   PART 1: Exact Algebraic & Number-Field Theorems:
           (1A) Exact 8/45 Analytical SWAP-QROM Single-Slot DRO Continuum Theorem in Q[sqrt(10)]
           (1B) Historic Disproof of BHT's 4/27 Optimality Conjecture (Wave-BHT in SWAP-QROM &
@@ -19,11 +19,11 @@ Certifies ALL FOUR mathematical pillars of Wave 135 in 100% pure int / pure Frac
           (1C) Exact T = 4 Wave-BHT identity (10 > 9 at c = 1/2), Odd-K Shifted K-Mask quartic
                bound, and Local Quadratic Difference identity over Q!
   PART 2: Global Pure-Integer De Casteljau Certification of WAVE135-SWAP-QROM-8-45-CERT
-          (V(0, 0) = 187047/1048576 = 0.17838192, shattering Wave 130's 5885/32768 = 0.17959595,
+          (V(0, 0) = 187047/1048576 = 0.17838192, shattering Oracle-Hierarchy's 5885/32768 = 0.17959595,
           within +0.34% of exact 8/45 = 0.17777778!) + exact C^2 Hessian bounds!
   PART 3: Independent Re-Derivation of All Karamata + Odd-K + Local-Diff + Gram-Frobenius Wedges
           & Global Pure-Integer De Casteljau Certification of WAVE135-REGIME2-KARAMATA-FROB-COLL
-          (V(0, 0, 1) = 18181/65536 = 0.27742004 < 8/27, shattering Wave 128's 19101/65536 = 0.29145813
+          (V(0, 0, 1) = 18181/65536 = 0.27742004 < 8/27, shattering Belovs-CStO's 19101/65536 = 0.29145813
           by -4.82% / -6.37% below 8/27!) + exact non-asymptotic SHA-384 remainder budget!
   PART 4: Independent Re-Derivation & Global Pure-Integer De Casteljau Certification of
           WAVE135-SHA384-NL-INVG-DW-COLL (48-byte SHA-384 Nonlinear F=1/G + D_w-DRO at T=2^128, M=2^384,
@@ -508,7 +508,7 @@ def verify_part2_swap_qrom_cert():
 
     V00 = P_V.eval_pt(Fraction(1), Fraction(0), Fraction(0))
     assert V00 == Fraction(187047, 1048576)
-    assert V00 < Fraction(5885, 32768)  # strictly beats Wave 130!
+    assert V00 < Fraction(5885, 32768)  # strictly beats Oracle-Hierarchy!
 
     E0 = (Fraction(1), Fraction(0), Fraction(0))
     E1 = (Fraction(0), Fraction(1), Fraction(0))
@@ -540,7 +540,7 @@ def verify_part2_swap_qrom_cert():
     M2V = hess_bound_bivar(tV)
     M2H = hess_bound_bivar(tH)
     print(f"  [CERTIFIED] WAVE135-SWAP-QROM-8-45-CERT: V(0, 0) = {V00} = {Decimal(V00.numerator)/Decimal(V00.denominator):.8f}")
-    print(f"              (vs Wave 130 = 5885/32768 = 0.17959595, exact 8/45 = 0.17777778, gap = +0.34%!)")
+    print(f"              (vs Oracle-Hierarchy = 5885/32768 = 0.17959595, exact 8/45 = 0.17777778, gap = +0.34%!)")
     print(f"              Total pure-int leaves = {tot_lv}, max depth = {max_d}, M2V <= {float(M2V):.2f}, M2H <= {float(M2H):.2f}, time = {time.time()-t0:.2f}s")
 
 
@@ -928,7 +928,7 @@ def verify_part3_regime2_linear():
     dec_V00 = Decimal(V00.numerator) / Decimal(V00.denominator)
     pct_below = (Decimal(1) - dec_V00 / (Decimal(8) / Decimal(27))) * Decimal(100)
     print(f"  [CERTIFIED] WAVE135-REGIME2-KARAMATA-FROB-COLL:")
-    print(f"              V(0, 0, 1) = {V00} = {dec_V00:.8f}  (vs Wave 128 = 19101/65536 = 0.29145813, 8/27 = 0.29629630!)")
+    print(f"              V(0, 0, 1) = {V00} = {dec_V00:.8f}  (vs Belovs-CStO = 19101/65536 = 0.29145813, 8/27 = 0.29629630!)")
     print(f"              -{pct_below:.2f}% below 8/27 | {n_tris} triangles (area==1), {n_certs} poly certs, {tot_leaves} leaves, depth={max_d}, {time.time()-t0:.2f}s")
     return V00
 

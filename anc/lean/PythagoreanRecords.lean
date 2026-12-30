@@ -1,14 +1,14 @@
 /-!
-# Cusp Pythagorean Triple (451, 780, 901) and Wave 122 Global Pure-Fraction Records
+# Cusp Pythagorean Triple (451, 780, 901) and Cusp-Record Global Pure-Fraction Records
 
-Zero-import, zero-axiom Lean 4 formalization of Wave 122 Part 4:
+Zero-import, zero-axiom Lean 4 formalization of Cusp-Record Part 4:
 1. Universal parametric Pythagorean identity for rational Parity-Chernoff slopes
    `k = p/q` (`1 <= p <= q`): `1 + (R*/2)^2 = r^2` (`(2*p*q)^2 + (q^2 - p^2)^2 = (q^2 + p^2)^2`)
    and Theorem 3.3 rate equation `(4*R* - 3*c)^2 = c^2 + 8`.
 2. Exact verification of the cusp Pythagorean triple `451^2 + 780^2 = 901^2` at
    `k = 15/26` (`3*k^2 = 675/676 < 1`, right at `1/sqrt(3)`), all 5 rational cusp
    potentials `k in {15/26, 1/2, 1/3, 1/5, 1/9}`, and exact simplex wedge breakpoint orderings.
-3. Exact rational inequalities certifying the two new Wave 122 global pure-Fraction records:
+3. Exact rational inequalities certifying the two new Cusp-Record global pure-Fraction records:
    - Linear QROM collision constant: `11005/32768 < 11031/32768 < 338879/1000000 < 40/117`
      (`0.335846`, within `1.1335x` of the Regime-I `8/27` physical limit).
    - 48-byte SHA-384 plain soundness: `10253/32768 < 3152/10000 < 665/2048 < 1/2`

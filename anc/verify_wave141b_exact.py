@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Standalone Zero-Dependency Pure-Rational Exact Verification Suite (Python Stdlib Only!)
-for Wave 141B: L2-Sphere Walsh-Bias Energy Theorem, Linear Belovs-Scaled D_w-DRO,
+for L2-Sphere: L2-Sphere Walsh-Bias Energy Theorem, Linear Belovs-Scaled D_w-DRO,
 Paired-Energy Weighted-Average Lemma, Capped-Gram LP Spectral Bound, Non-Asymptotic
 48-Byte SHA-384 Soundness, SWAP-QROM 3-Irrep Obstruction, and Universal XOR-DRO > 1/3 Obstruction!
 
@@ -439,7 +439,7 @@ def rederive_and_verify_l2sphere_wedges(cert):
     n_lam = cert["n_lam"]
     K_max = cert["K_max"]
 
-    # Verify all Wave 122 Pythagorean lines
+    # Verify all Cusp-Record Pythagorean lines
     ks = [Fraction(a, b) for (a, b) in cert["ks"]]
     for k in ks:
         assert 3 * k * k <= 1
@@ -747,7 +747,7 @@ def verify_part3_regime2_linear(path):
     pct_vs_827  = (Decimal(1) - dec_V00 / frac_to_dec(Fraction(8, 27))) * Decimal(100)
     print(f"  [CERTIFIED] {cert['name']}:")
     print(f"              V(0, 0, 1) = {V00} = {dec_V00:.8f}")
-    print(f"              -{pct_vs_w135:.2f}% vs Wave 135 (18181/65536 = 0.277420), -{pct_vs_827:.2f}% below 8/27!")
+    print(f"              -{pct_vs_w135:.2f}% vs Karamata-DRO (18181/65536 = 0.277420), -{pct_vs_827:.2f}% below 8/27!")
     print(f"              {n_tris} triangles (exact area == 1), {n_certs} poly certs, {tot_leaves} leaves, depth={max_d}, {time.time()-t0:.2f}s")
     return V00
 
@@ -955,7 +955,7 @@ def verify_part4_sha384_nonlinear(path):
     tot_rem = rem_taylor + rem_coll_old + rem_term + rem_2slot + rem_woodbury + rem_chern + rem_readout
 
     P_sha384 = frac_to_dec(V00) + tot_rem
-    assert P_sha384 < frac_to_dec(Fraction(8455, 32768))  # strictly smashes Wave 135!
+    assert P_sha384 < frac_to_dec(Fraction(8455, 32768))  # strictly smashes Karamata-DRO!
     pct_vs_w135 = (Decimal(1) - P_sha384 / frac_to_dec(Fraction(8455, 32768))) * Decimal(100)
     pct_vs_wf   = (Decimal(1) - P_sha384 / Decimal("0.268164")) * Decimal(100)
 
@@ -967,7 +967,7 @@ def verify_part4_sha384_nonlinear(path):
     print(f"                          2-slot<={rem_2slot:.2e}, Woodbury<={rem_woodbury:.2e}, Chern<={rem_chern:.1e}, Read<={rem_readout:.2e}")
     print(f"              Total remainder <= {tot_rem:.3e}")
     print(f"              P_coll^XOR(2^128, 2^384) <= {P_sha384:.12f}")
-    print(f"              (-{pct_vs_w135:.2f}% vs Wave 135 8455/32768=0.258026, -{pct_vs_wf:.2f}% vs W_fixed(8/27)=0.268164!)")
+    print(f"              (-{pct_vs_w135:.2f}% vs Karamata-DRO 8455/32768=0.258026, -{pct_vs_wf:.2f}% vs W_fixed(8/27)=0.268164!)")
     print(f"              {n_tris} triangles (exact area == 1), {n_certs} poly certs, {tot_leaves} leaves, depth={max_d}, {time.time()-t0:.2f}s")
     return V00, P_sha384
 

@@ -1,9 +1,9 @@
 cff-version: 1.2.0
 message: "If you use this manuscript, Lean 4 formalization, or verification code, please cite it as below."
 type: software
-title: "Disproving BHT 4/27 Quantum Collision Optimality via Wave-BHT, Breaking 8/45 via Output-Symmetric Potentials, and Sharp QROM Bounds at SHA-384 Parameters"
-version: "4.0.0"
-date-released: "2026-12-29"
+title: "Closing SWAP-QROM Quantum Collision Finding at 20/117 via Super-Wave-BHT, Walsh-Bias Energy Tightness, and Sharp QROM Collision Bounds at SHA-384 Parameters"
+version: "5.0.0"
+date-released: "2026-12-30"
 license: Apache-2.0
 repository-code: "https://github.com/jonashertner/wave-bht-qrom-collision"
 authors:
@@ -16,9 +16,10 @@ keywords:
   - "quantum random oracle model"
   - "compressed oracle"
   - "quantum collision finding"
+  - "Super-Wave-BHT"
   - "Wave-BHT"
-  - "Wave-AH"
-  - "Q_sym potential"
   - "SWAP-QROM"
-  - "SHA-384"
+  - "Walsh-bias energy"
+  - "SHA-384 parameters"
+  - "Merkle tree binding"
   - "Lean 4"

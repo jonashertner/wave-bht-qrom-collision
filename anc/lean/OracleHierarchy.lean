@@ -2,7 +2,7 @@
 # The Quantum Collision Constant Oracle Hierarchy: BIN-QROM 16/27 Barrier,
 # SWAP-QROM 3x3 Spectrum and 5885/32768 Breakthrough, and Zhandry 16/9 Ratios
 
-Zero-import, zero-axiom Lean 4 formalization of Wave 130 (Oracle-Hierarchy):
+Zero-import, zero-axiom Lean 4 formalization of Oracle-Hierarchy (Oracle-Hierarchy):
 1. Exact `BIN-QROM` `16/27` Polynomial-Method Barrier rational formula:
      `(binom(k, 2) + k * (4*k + 1)^2) / (3*k)^3 = 16/27 + 17/(54*k) + 1/(54*k^2) > 16/27`
    for all `k >= 1`, constructive `16/27` No-Go Theorem, and Regime-II witness `k = 20`.

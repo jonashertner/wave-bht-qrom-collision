@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Phase 1 Zero-Shared-Code Hostile Referee Auditor for Wave 147 (`hostile_audit_wave147.py`).
+Phase 1 Zero-Shared-Code Hostile Referee Auditor for Baseline-Qsym (`hostile_audit_wave147.py`).
 Independently re-derives and stress-tests EVERY operator identity, Cauchy-Schwarz sandwich,
 finite-M compression bound, Weierstrass Beltrami derivation, 4x4 Schur factorization,
 nonlinear F=1/G + D_w + Q_sym scaling, certificate geometry, strict P > 0 positivity,
@@ -530,10 +530,10 @@ def audit_pillar4_certificates_and_sha384_budget():
     qsym_mult = mult_gt * mult_pold * mult_drest * mult_df_h2
     rem_qsym_add = to_dec(V00) * (qsym_mult - decimal.Decimal(1))
 
-    # --- B. FULL Wave 141B/146 D_w + F=1/G + Woodbury + Chernoff + Readout remainders ---
+    # --- B. FULL L2-Sphere/146 D_w + F=1/G + Woodbury + Chernoff + Readout remainders ---
     # 1. C^2 Taylor (with true M2F = 2 M1G^2 / delta_G^3 + M2G / delta_G^2 and 1/eps_g!)
     rem_taylor = (to_dec(M2V) + to_dec(M2F) * F_max_d) * decimal.Decimal(4) / (T_d * eps_g_d)
-    # 2. D_w Coll_old Lipschitz error (scaled by 1 + 2*beta_max/F_min <= 1 + 1e-32; conservative Wave 141B formula!)
+    # 2. D_w Coll_old Lipschitz error (scaled by 1 + 2*beta_max/F_min <= 1 + 1e-32; conservative L2-Sphere formula!)
     rem_dw_coll_old = (decimal.Decimal(1) + decimal.Decimal(2) * (F_max_d ** 2) * to_dec(Q_max) / T_d) * (
         decimal.Decimal(24) * F_max_d * K_d.sqrt() * beta_dw_d / (c0_d * (eps_g_d * T_d).sqrt())
     )
@@ -567,14 +567,14 @@ def audit_pillar4_certificates_and_sha384_budget():
     print(f"    [Q_sym] mult_pold - 1    = {mult_pold - 1:.4e}  (incl. 4*F^3*M1G*Q/T = {4*(F_max_d**3)*to_dec(M1G)*to_dec(Q_max)/T_d:.3e})")
     print(f"    [Q_sym] mult_drest - 1   = {mult_drest - 1:.4e}")
     print(f"    [Q_sym] mult_df_h2 - 1   = {mult_df_h2 - 1:.4e}")
-    print(f"    [Q_sym] subtotal add     = {rem_qsym_add:.6e}  (Wave 147 reported 3.483e-14!)")
-    print(f"    [D_w]   rem_taylor       = {rem_taylor:.4e}  (Wave 147 reported 2.53e-34 ; missed 1/delta_G^3 & 1/eps_g!)")
-    print(f"    [D_w]   rem_dw_coll_old  = {rem_dw_coll_old:.6e}  (MISSING in Wave 147 verifier!)")
-    print(f"    [D_w]   rem_dw_term      = {rem_dw_term:.4e}  (MISSING in Wave 147 verifier!)")
-    print(f"    [D_w]   rem_2slot        = {rem_2slot:.4e}  (MISSING in Wave 147 verifier!)")
-    print(f"    [D_w]   rem_woodbury     = {rem_woodbury:.4e}  (MISSING in Wave 147 verifier!)")
+    print(f"    [Q_sym] subtotal add     = {rem_qsym_add:.6e}  (Baseline-Qsym reported 3.483e-14!)")
+    print(f"    [D_w]   rem_taylor       = {rem_taylor:.4e}  (Baseline-Qsym reported 2.53e-34 ; missed 1/delta_G^3 & 1/eps_g!)")
+    print(f"    [D_w]   rem_dw_coll_old  = {rem_dw_coll_old:.6e}  (MISSING in Baseline-Qsym verifier!)")
+    print(f"    [D_w]   rem_dw_term      = {rem_dw_term:.4e}  (MISSING in Baseline-Qsym verifier!)")
+    print(f"    [D_w]   rem_2slot        = {rem_2slot:.4e}  (MISSING in Baseline-Qsym verifier!)")
+    print(f"    [D_w]   rem_woodbury     = {rem_woodbury:.4e}  (MISSING in Baseline-Qsym verifier!)")
     print(f"    [D_w]   rem_chern        = {rem_chern:.1e}  (margin = {chern_exp/union_ln:.2e}x > 10^15x)")
-    print(f"    [D_w]   rem_readout      = {rem_readout:.4e}  (MISSING in Wave 147 verifier!)")
+    print(f"    [D_w]   rem_readout      = {rem_readout:.4e}  (MISSING in Baseline-Qsym verifier!)")
     print(f"    ==> TRUE AIRTIGHT COMBINED REMAINDER = {tot_rem_full:.6e}")
     print(f"    ==> TRUE UNCONDITIONAL SHA-384 BOUND <= {P_sha384_full:.15f}  (< 0.223549962061!)")
     assert P_sha384_full < decimal.Decimal("0.223549962061")

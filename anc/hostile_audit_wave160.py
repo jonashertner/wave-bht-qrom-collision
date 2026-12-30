@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
-Phase 1 Zero-Shared-Code Hostile Referee Auditor for Wave 160 (`hostile_audit_wave160.py`).
-Independently audits from scratch (ZERO code shared with Wave 160):
+Phase 1 Zero-Shared-Code Hostile Referee Auditor for Refined-Qsym (`hostile_audit_wave160.py`).
+Independently audits from scratch (ZERO code shared with Refined-Qsym):
   PILLAR 1: Cert #1 (`SWAP-QROM + Q_sym`, 89859/524288) full pure-Fraction de Casteljau
             certification on all global inequalities + strict P > 0 + boundary conditions.
   PILLAR 2: Cert #2 (`Regime-II Linear`, 7775/32768) & Cert #3 (`48-byte SHA-384`, 116453/524288)
@@ -963,7 +963,7 @@ def audit_sha384_80digit_budget_hostile(cert: dict, V: HPoly, G: HPoly, Q: HPoly
     Delta_gt_qsym = (4 * Q_max) / Fraction(sqrt_T_int)
     mult_gt = 1 + Delta_gt_qsym / (eps_g - Delta_gt_qsym)
 
-    # Check BOTH Wave 160's formula AND stricter hostile constants (8x for DN step l1-norm 4/T * 2 for Q_sym <= 2I)!
+    # Check BOTH Refined-Qsym's formula AND stricter hostile constants (8x for DN step l1-norm 4/T * 2 for Q_sym <= 2I)!
     sum_eta_w160 = (F_max ** 2) * (
         (4 * Q_max) / Fraction(sqrt_T_int)
         + (4 * Q_max + 4 * M1_Q + 4 * F_max * M1_G * Q_max) / Fraction(T_int)
@@ -981,7 +981,7 @@ def audit_sha384_80digit_budget_hostile(cert: dict, V: HPoly, G: HPoly, Q: HPoly
     rem_qsym_w160 = D(V00 * (mult_gt * mult_pold_w160 * mult_drest * mult_df_h2 - 1))
     rem_qsym_hostile = D(V00 * (mult_gt * mult_pold_hostile * mult_drest * mult_df_h2 - 1))
 
-    # Check Taylor with BOTH Wave 160 factor 4 AND hostile DN factor 8 ((1+2+1)^2 / 2! = 8)!
+    # Check Taylor with BOTH Refined-Qsym factor 4 AND hostile DN factor 8 ((1+2+1)^2 / 2! = 8)!
     rem_taylor_w160 = (D(M2_V) + D(M2_F) * D(F_max)) * decimal.Decimal(4) / (T_d * D(eps_g))
     rem_taylor_hostile = (D(M2_V) + D(M2_F) * D(F_max)) * decimal.Decimal(8) / (T_d * D(eps_g))
 
@@ -1014,7 +1014,7 @@ def audit_sha384_80digit_budget_hostile(cert: dict, V: HPoly, G: HPoly, Q: HPoly
     net_bits = (net_card.numerator + net_card.denominator - 1) // net_card.denominator
     net_bits = net_bits.bit_length()
     assert (1 << net_bits) >= net_card
-    # Exact log_e(2) < 0.6931471806; Wave 160 uses conservative 0.7
+    # Exact log_e(2) < 0.6931471806; Refined-Qsym uses conservative 0.7
     union_ln_07 = (Ku_d * decimal.Decimal(384 + net_bits) + decimal.Decimal(160)) * decimal.Decimal("0.7")
     safety_ratio = chern_exp / union_ln_07
     assert safety_ratio > decimal.Decimal("4.4e14")

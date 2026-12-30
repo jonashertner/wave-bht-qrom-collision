@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """
-Standalone Pure-Fraction Global Certifier for Wave 130 (ZERO floats, ZERO third-party libs!).
+Standalone Pure-Fraction Global Certifier for Oracle-Hierarchy (ZERO floats, ZERO third-party libs!).
 Run with:  python3 -W error verify_wave130_exact.py
 
-Certifies ALL FOUR mathematical pillars of Wave 130 in 100% exact rational/integer arithmetic:
+Certifies ALL FOUR mathematical pillars of Oracle-Hierarchy in 100% exact rational/integer arithmetic:
   Part 1 (Strike 1B):
     - Exact 16/27 Polynomial-Method Barrier Theorem (One-Hot Binary Oracle BHT identity over Q(k))!
     - Exact pure-Fraction Dual Remez Certificates U(r_1, ..., r_d) for Zhandry's D_r^inj

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Wave 147 Unified Zero-Dependency Pure-Fraction / Pure-Int Global Verifier (`verify_wave147_exact.py`)!
+Baseline-Qsym Unified Zero-Dependency Pure-Fraction / Pure-Int Global Verifier (`verify_wave147_exact.py`)!
 Run strictly with: `/opt/homebrew/bin/python3 -W error verify_wave147_exact.py`
   - ZERO floats, ZERO numpy/scipy/cvxpy imports (Python stdlib ONLY: json, os, sys, time, fractions, math, decimal)!
   - ZERO warnings (`-W error`).
@@ -1085,7 +1085,7 @@ def verify_part3_cert2_regime2_linear(path: str):
     assert area_sum == Fraction(1), f"Triangulation area mismatch: {area_sum}"
     print(f"  [PASS 3B] ALL {1 + 2*len(cert['wedges'])} triangles (exact area == 1, {tot_eps} endpoint LMIs) certified ({tot_leaves} leaves, max_depth={max_d}, {time.time()-t0:.2f}s)!")
     print(f"            CERTIFIED REGIME-II LINEAR BOUND: C_coll^(RegII) <= {V00} = {decimal.Decimal(V00.numerator)/decimal.Decimal(V00.denominator):.10f}")
-    print(f"            Strictly beats Wave 141B (15805/65536 = 0.2411651611)!")
+    print(f"            Strictly beats L2-Sphere (15805/65536 = 0.2411651611)!")
     return V00
 
 
@@ -1281,7 +1281,7 @@ def verify_part4_cert3_sha384(path: str):
     print(f"                    Woodbury   = {rem_woodbury:.3e}, 2slot={rem_2slot:.3e}, Chern={rem_chern:.1e} ({chern_exp/union_ln:.2e}x), Read={rem_readout:.3e}")
     print(f"            TOTAL REMAINDER    = {dec_rem:.6e}")
     print(f"            TOTAL SHA-384 BOUND: Pr[coll] <= {dec_tot:.12f}  (< 0.223549962061!)")
-    print(f"            Strictly beats Wave 141B (3711/16384 = 0.2265014648)!")
+    print(f"            Strictly beats L2-Sphere (3711/16384 = 0.2265014648)!")
     return V00, dec_tot, dec_rem
 
 
@@ -1455,7 +1455,7 @@ def verify_part5_cert4_single_mask(path: str):
     assert area_sum == Fraction(1)
     dec_v0 = decimal.Decimal(V00.numerator) / decimal.Decimal(V00.denominator)
     print(f"  [PASS 5] ALL {1 + 2*len(cert['wedges'])} triangles (exact area == 1) certified ({tot_leaves} leaves, max_depth={max_d}, {time.time()-t0:.2f}s)!")
-    cmp_tag = "< 1/3!" if V00 < Fraction(1, 3) else "beats Wave 141B univ-DRO obstruction 167281/500000 (0.334562) & Wave 135 Single-Mask 11005/32768 (0.335846)!"
+    cmp_tag = "< 1/3!" if V00 < Fraction(1, 3) else "beats L2-Sphere univ-DRO obstruction 167281/500000 (0.334562) & Karamata-DRO Single-Mask 11005/32768 (0.335846)!"
     print(f"           CERTIFIED SINGLE-MASK + Q_sym (ZERO D_w!) BOUND: C_coll <= {V00} = {dec_v0:.10f} ({cmp_tag})")
     return V00
 

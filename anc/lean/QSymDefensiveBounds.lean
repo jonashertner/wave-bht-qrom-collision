@@ -1,5 +1,5 @@
 /-!
-# Wave 147 Constructive Defensive QROM Security Proofs:
+# Baseline-Qsym Constructive Defensive QROM Security Proofs:
 # Query-Register-Entangled `Q_sym` Operator, Exact Weierstrass Closed Form `20/117 < 8/45`
 # (and Kadlec `40/117`), Two-Sided Cauchy-Schwarz Operator Sandwich, Zero-Singularity
 # `4x4` Schur Factorization, Regime-I Obstruction, and Certified Security Hierarchy
@@ -26,7 +26,7 @@ Zero-import, zero-axiom Lean 4.37.1 formalization (Init only, no Mathlib, 0 sorr
 4. Exact Regime-I `s2 = 0` Structural Collapse over Int:
    - Proves `det(0) = H * (Wp * Wm * H - c * (Wp + Wm))` is identically independent of `B`,
      proving no support-local `S_r`-invariant `Q_sym` potential beats `40/117 > 1/3` in Regime I.
-5. Wave 147 Complete Certified Rational Security Hierarchy & Non-Asymptotic SHA-384 Margins.
+5. Baseline-Qsym Complete Certified Rational Security Hierarchy & Non-Asymptotic SHA-384 Margins.
 -/
 
 namespace Wave147.QSymDefensiveBounds
@@ -734,20 +734,20 @@ theorem wave147_certified_hierarchy_and_sha384_margins :
     (8 * 1048576 < 187047 * 45) ∧
     -- 2. Cert #1 beats 8/45 by strictly more than 3.23% (exact gap 33961 / 5898240):
     (8 * 131072 - 22547 * 45 = 33961 ∧ 33961 * 10000 > 323 * (8 * 131072)) ∧
-    -- 3. 187047/1048576 < Cert #3 SHA-384 (1875273/8388608) < Wave 141B SHA-384 (3711/16384)
+    -- 3. 187047/1048576 < Cert #3 SHA-384 (1875273/8388608) < L2-Sphere SHA-384 (3711/16384)
     (187047 * 8388608 < 1875273 * 1048576) ∧
     (1875273 * 16384 < 3711 * 8388608) ∧
-    -- 4. Cert #3 beats Wave 141B SHA-384 by strictly more than 1.30%:
+    -- 4. Cert #3 beats L2-Sphere SHA-384 by strictly more than 1.30%:
     ((3711 * 512 - 1875273) * 10000 > 130 * (3711 * 512)) ∧
-    -- 5. Wave 141B SHA-384 (3711/16384) < Cert #2 Regime-II Linear (7847/32768) < Wave 141B Linear (15805/65536)
+    -- 5. L2-Sphere SHA-384 (3711/16384) < Cert #2 Regime-II Linear (7847/32768) < L2-Sphere Linear (15805/65536)
     (3711 * 32768 < 7847 * 16384) ∧
     (7847 * 65536 < 15805 * 32768) ∧
-    -- 6. Wave 141B Linear < Wave 135 SHA-384 (8455/32768) < Wave 135 Linear (18181/65536) < 8/27 < 1/3
+    -- 6. L2-Sphere Linear < Karamata-DRO SHA-384 (8455/32768) < Karamata-DRO Linear (18181/65536) < 8/27 < 1/3
     (15805 * 32768 < 8455 * 65536) ∧
     (8455 * 65536 < 18181 * 32768) ∧
     (18181 * 27 < 8 * 65536) ∧
     (8 * 3 < 1 * 27) ∧
-    -- 7. 1/3 < Cert #4 Single-Mask + Q_sym (11208715/33554432) < Wave 141B univ-DRO (167281/500000) < Wave 135 SM (11005/32768) < 40/117
+    -- 7. 1/3 < Cert #4 Single-Mask + Q_sym (11208715/33554432) < L2-Sphere univ-DRO (167281/500000) < Karamata-DRO SM (11005/32768) < 40/117
     (1 * 33554432 < 11208715 * 3) ∧
     (11208715 * 500000 < 167281 * 33554432) ∧
     (167281 * 32768 < 11005 * 500000) ∧

@@ -1,5 +1,5 @@
 /-!
-# Wave 141B Defensive QROM Security Bounds:
+# L2-Sphere Defensive QROM Security Bounds:
 # L2-Sphere Walsh-Bias Energy Theorem, Paired-Energy Weighted-Average Lemma,
 # SWAP-QROM 3-Irrep Johnson-Scheme Collapse to 8/45, Universal XOR-DRO > 1/3 Obstruction,
 # and Certified Regime-II / 48-Byte SHA-384 Soundness Hierarchy
@@ -533,17 +533,17 @@ theorem universal_xor_dro_exceeds_one_third_rational :
 -- PART 5: WAVE 141B CERTIFIED RATIONAL HIERARCHY, K_max CUTOFF & SHA-384 MARGIN
 -- =============================================================================
 
-/-- Wave 141B certified rational world records, complete strict 16-point collision constant ladder,
+/-- L2-Sphere certified rational world records, complete strict 16-point collision constant ladder,
     exact finite active-mask cutoff K_max = 8199 (a0 = 1/64, eps_q = eps_net = 1/4096), and
     non-asymptotic 48-byte SHA-384 L2-Sphere volumetric net Chernoff margin (> 10^15x):
       4/27 < 8/45 < 187047/1048576 < 5885/32768 < 3711/16384 < 15805/65536
            < 8455/32768 < 18181/65536 < 19101/65536 < 8/27 < 10253/32768
            < 1/3 < 167281/500000 < 11005/32768 < 16/27 < 16/9. -/
 theorem wave141b_certified_hierarchy_and_sha384_margins :
-    -- 1. Linear Regime-II 15805/65536: > 13.06% below Wave 135 (18181/65536) and > 18.60% below 8/27
+    -- 1. Linear Regime-II 15805/65536: > 13.06% below Karamata-DRO (18181/65536) and > 18.60% below 8/27
     ((18181 - 15805) * 10000 > 1306 * 18181 ∧
      (8 * 65536 - 15805 * 27) * 10000 > 1860 * (8 * 65536)) ∧
-    -- 2. 48-byte SHA-384 3711/16384: > 12.21% below Wave 135 (8455/32768) and > 32.04% below 1/3
+    -- 2. 48-byte SHA-384 3711/16384: > 12.21% below Karamata-DRO (8455/32768) and > 32.04% below 1/3
     ((8455 - 3711 * 2) * 10000 > 1221 * 8455 ∧
      (16384 - 3711 * 3) * 10000 > 3204 * 16384) ∧
     -- 3. Complete strict 16-point collision constant ladder (exact Nat cross-multiplication)

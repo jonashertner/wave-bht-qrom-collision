@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """
-Wave 147 Standalone Literal Finite-Hilbert-Space Auditor (`audit_wave147_hilbert.py`)!
-Falsify-first numerical verification of EVERY operator inequality underlying Wave 147:
+Baseline-Qsym Standalone Literal Finite-Hilbert-Space Auditor (`audit_wave147_hilbert.py`)!
+Falsify-first numerical verification of EVERY operator inequality underlying Baseline-Qsym:
   1. AUDIT 1: Exact combinatorial `Q_sym(S)` spectrum (`0 <= Q_sym <= 2 I`), `R_{-x}` block identities,
               and two-sided Cauchy-Schwarz operator sandwich on `r = 2, M = 4` (`dim = 36`) and `r = 3, M = 5` (`dim = 360`).
   2. AUDIT 2: Literal full `(M+1)*M = 600 x 600` `SWAP-QROM` `O_x` supermartingale audit (`M = 24, r = 4`),
-              demonstrating strict `Wp_crit` reduction (`0.936x`) breaking Wave 141B's 3-irrep Johnson obstruction.
+              demonstrating strict `Wp_crit` reduction (`0.936x`) breaking L2-Sphere's 3-irrep Johnson obstruction.
   3. AUDIT 3: Literal full `64 x 64` (160 trials) AND `256 x 256` (60 trials) `XOR-QROM` Walsh-Hadamard
-              `D_w + Q_sym` combined operator audit (`0` violations vs `100%` Wave 141B failure at identical Wp).
+              `D_w + Q_sym` combined operator audit (`0` violations vs `100%` L2-Sphere failure at identical Wp).
   4. AUDIT 4: Literal full coupled `Good + Coll_old + Coll_new` `SWAP-QROM` `O_x` telescoping audit (`r = 2, M = 6`),
               verifying that `Q_sym` `R_{-x}` cross-terms induce ZERO additive `P_good` error and are absorbed
               100% into `Delta g_t = O(T^{-1/2})` + multiplicative `(1 + O(T^{-3/2}))` on `P_coll`!

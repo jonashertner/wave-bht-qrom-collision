@@ -2,7 +2,7 @@
 # Wave-BHT Disproof of BHT 4/27 Optimality, Wave-AH Disproof of Regime-I 8/27,
 # Exact 8/45 SWAP-QROM Continuum Limit, Odd-K & Local-Diff Laws, and the 14-Point Ladder
 
-Zero-import, strictly empty-axiom (`[]`) Lean 4.37.1 formalization of Wave 135 / Wave 139:
+Zero-import, strictly empty-axiom (`[]`) Lean 4.37.1 formalization of Karamata-DRO / Wave-BHT:
 1. Exact `8/45` `SWAP-QROM` single-slot DRO PDE factorization over `Int` and nonnegativity on `[0, 1]`.
 2. Exact `T = 4` `Wave-BHT` identity (`9 + 4c - 4c^2 = 10 - (2c - 1)^2`, hitting `10/M > 9/M` at `c = 1/2`).
 3. Elementary rational polynomial lower bound on `psi(x) = sqrt(1 + sqrt(1 - x^2)) >= 7/5 - x^2/5 - x^4/5`.
@@ -10,7 +10,7 @@ Zero-import, strictly empty-axiom (`[]`) Lean 4.37.1 formalization of Wave 135 /
    unconditionally `C_WaveBHT >= 2512/160875*sqrt(2) + 2033036168/15383671875 > 4/27` (`+4.11%`)
    and `C_WaveAH = 2 * C_WaveBHT > 8/27` (`+4.11%`), with exact decimal brackets.
 5. Exact Local Quadratic Difference identity (`h_lin` iff `dz <= 2*a0`) and Odd-`K = 3` Shifted `K`-Mask quartic.
-6. Wave 135 ramp cutoff (`K_max = 128`, `a_0 = 1/8`, `eps_q = 1/4096`), `SHA-384` `8455/32768 < 0.268164`,
+6. Karamata-DRO ramp cutoff (`K_max = 128`, `a_0 = 1/8`, `eps_q = 1/4096`), `SHA-384` `8455/32768 < 0.268164`,
    and the complete strict 14-point quantum collision constant ladder from `4/27` to `16/9`.
 -/
 
@@ -238,7 +238,7 @@ theorem odd_k_kmask_k3_quartic_identity (x : Int) :
   ⟨poly_eq (.add (.sub (.mul (.k 81) (.mul .x .x)) (.mul (.k 54) .x)) (.k 5))
            (.mul (.sub (.mul (.k 9) .x) (.k 5)) (.sub (.mul (.k 9) .x) (.k 1))) rfl x 0 0, by decide⟩
 
-/-- Wave 135 `K_max = 128` cutoff, `SHA-384` `8455/32768 < 0.268164`, and the complete strict 14-point ladder:
+/-- Karamata-DRO `K_max = 128` cutoff, `SHA-384` `8455/32768 < 0.268164`, and the complete strict 14-point ladder:
     `4/27 < C_WaveBHT < 8/45 < 187047/1048576 < 5885/32768 < 8455/32768 < 18181/65536 < 19101/65536
       < 8/27 < C_WaveAH < 1/3 < 11005/32768 < 16/27 < 16/9`. -/
 theorem wave139_fourteen_point_collision_ladder :

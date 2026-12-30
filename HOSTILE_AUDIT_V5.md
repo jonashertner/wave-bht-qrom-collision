@@ -1,0 +1,28 @@
+# Independent Hostile Referee Verification Report (`v5.0.0`)
+
+**Date:** 2026-12-30  
+**Scope:** Independent zero-shared-code C99, pure-`fractions.Fraction` Python, and zero-import Lean 4.37.1 + external `leanchecker` audit of `Super-Wave-BHT` (`C_coll^SWAP = 20/117` exact zero-gap closure) and the 3-state coined Walsh-wave (`kappa = 2.0` physical tightness) plus 2-state `BIN-QROM` coined Grover wave (`2.0/sqrt(D)`).
+
+## 1. Summary of All Four Hostile-Audit Fixes Incorporated in `v5.0.0`
+
+1. **Exact `T = 4` `CO(2)` vs. Strict `CI`-Only Separation and `Super-BHT-k` Finite-`T` Formula:**
+   - Proved algebraically over exact rationals (`anc/verify_wave192_exact.py` Part 2) and over `Int` in Lean (`anc/lean/Lean11_SuperWaveBHTAndWalshWaveTightness.lean`, `super_wave_bht_T4_ci_only_ceiling_int`): across all legal `T = 4` schedules ending strictly in `CI` (`b, d in [0, 1]`), `M * P_CI(4) = 6 - b^2 + 4*b*d` satisfies `9 - (6 - b^2 + 4*b*d) = (1 - b)*(3 - b) + 4*b*(1 - d) >= 0`, proving the strict `CI`-only maximum at `T = 4` is `9.0000/M` (attained by `BHT-k2`), whereas `(sqrt(3) + sqrt(2))^2 = 5 + 2*sqrt(6) = 9.898979/M` is `CO(2)` (requiring a 5th query for verified readout).
+   - Strict `CI`-only `OLD-grow` breakthroughs start cleanly at `T = 6` (`18 + 12*sqrt(2) = 34.9706/M`) and `T = 8` (`54 + 24*sqrt(2) = 87.9411/M`, `C = 0.171760`), matching the exact closed-form 2-phase `Super-BHT-k` formula `M * P = (k - 1)*(T - k + sqrt(k/2))^2` (which also attains exact rational `343/2000 = 0.171500 > 89859/524288 > 20/117` at `T = 20, k = 8`, proving that the `+ Omega(T^{-1/2}) * T^3/M` finite-`T` shift in our `Q_sym` upper bound is mathematically unavoidable while violating no proved finite-`T` bound).
+2. **Full-Hilbert-Space Unitary Extensions, Exhaustive `45,664`-Function Audit, `T = 8000` `C_2`-Tracked Circuit, and `2^{-Delta k}` Coset Obstruction:**
+   - Verified explicit full-space `H`-independent unitary extensions (`U_prep`, `U_sort`, `U_merge`, `U_pull`, `D_X`) across all `1,944` basis states of `(N = 4, M = 3)` (`max |norm^2 - 1| <= 2.22e-16`, `max |<Gi|Gj>| <= 1.11e-16`) in `anc/hostile_super_wave_bht.c`.
+   - Exhaustively averaged over all `45,664` concrete functions `H: [N] -> [M]` across `(N, M) in {(5,4), (6,4), (5,6), (5,8)}` in both `SWAP-QROM` and `XOR-QROM` (allowing `H(x) = 0` literally): `max |norm^2 - 1| <= 2.2e-15`, `0` false positives (`fp = 0`).
+   - Sparse random-`H` Monte Carlo (`N = 20, M = 1000`, `1,000` functions, `24` literal `H(x) = 0` occurrences): `SWAP` `49.538/M` vs. `XOR` `49.475/M` (`0.13%` relative `H(x) = 0` difference, vanishing as `O(T/M)` relative).
+   - Deterministic `SO(2)` 2-channel matched-diffusion circuit with explicit `C_2` (`>= 2`-collision) norm tracking up to `T = 8000` (`M = 1e18`) hits `0.17089853 = 20/117 - 0.3332/T` (`max |norm^2 - 1| <= 2.23e-13`).
+   - Strengthened resolution of the Zhandry `1/3` paradox: ordered nested coset filtration blocks `U_sort`, and any coset-lifting hybrid incurs an exact `1/sqrt(2)` inner-product factor (`2^{-Delta k}` probability survival) per `OLD-grow` step, keeping `Wave-AH` strictly below `1/3`.
+3. **End-to-End Empty-Database Physical Verification of `kappa = 2.0` and Honest Scope:**
+   - Verified `U_3(K)^2 = I_3` on unreduced 1-slot `(N = 3, D = 4, dim = 576)` and literal multi-slot `(N = 4, 5, a = b = 1, dimD = 256, 1024)` Hilbert spaces (`||U - U_3|| <= 1.3e-15`, `f_U = 1 - 1/(N - a - b)`) and Floquet velocities `kappa(D) = 2(D - 2)/(D - 1) -> 2.0` in `anc/hostile_wallB_audit.c`.
+   - Verified end-to-end physical quadrant simulations starting strictly from empty database `|(0, 0, 0)>` counting all `T_tot = T_init + T_run` queries (Phase-1 single-slot amplitude amplification + Phase-2 quadrant walk) in `anc/hostile_wallB_e2e.c`: `kappa_E2E_ALL = 1.51377` at `D = 64, T_tot = 4520` (`1.87x` above repeated `XOR-Belovs` `8/pi^2`), scaling as `2(D - 2)/(D - 1) - O(sqrt(D/T)) - O(T/sqrt(N)) -> 2.0` for `N >> T^2, T >> D, D -> inf, M >> D T^2`, alongside `BIN-QROM` coined Grover wave hitting `1.82045/sqrt(D) -> 2.0/sqrt(D)` (`1.672/sqrt(D)` even from raw `|k = 0>` without Phase 1).
+   - Stated the exact impossibility scope honestly: rules out universal standalone `l_2` Walsh-energy bounds with `kappa < 2.0` (including thresholded `a_0 = 1/128`), proving that beating `0.20` at SHA-384 parameters requires joint coupling of Walsh concentration with collision creation; does not rule out higher `l_p`/`l_inf` bounds, finite `T = O(D)` or `N = O(T^2)` regimes, or jointly coupled potentials.
+4. **Standalone Zero-Import Lean 4.37.1 Formalization (`anc/lean/Lean11_SuperWaveBHTAndWalshWaveTightness.lean`):**
+   - `620` total / `457` active lines, `7` exported theorems (including `super_wave_bht_T4_ci_only_ceiling_int` and accurately renamed `super_wave_bht_finite_T4_co2_and_T6_T8_ci_only_nat`), explicit algebraic-only formalization boundary in module header, `0` imports, `0` warnings, `0` `sorry`, `0` `native_decide`, strictly empty `[]` axiom footprint across all `7` theorems (bringing total across all `11` Lean leaves to `4,677` total / `3,546` active lines, `98` exported theorems, `11/11` external `leanchecker` PASS, `[]` axioms).
+
+## 2. Compilation and Verification Receipts
+
+- **Lean 4.37.1 + external `leanchecker`:** `11/11` modules PASS, `98/98` theorems print `does not depend on any axioms`.
+- **Pure-`Fraction` Python verifiers (`python3 -W error`):** `9/9` verifiers PASS (`verify_wave122_exact.py` through `verify_wave192_exact.py`, covering all `16` JSON certificates and `17` global bounds).
+- **Standalone C99 auditors (`clang -O3 -Wall -Wextra -Werror -std=c99`):** `10/10` files compile with `0` warnings and `0` errors.

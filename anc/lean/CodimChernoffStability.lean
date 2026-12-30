@@ -1,7 +1,7 @@
 /-!
 # All-Codimension Regime-II Stability and Exact 0-Ancilla c_1 = 2 Circuit Moments
 
-Zero-import, zero-axiom Lean 4 formalization of Wave 122 Parts 2 and 3:
+Zero-import, zero-axiom Lean 4 formalization of Cusp-Record Parts 2 and 3:
 1. Generalized Codimension-`d` Subspace Chernoff Rate `R_d^*`:
    - `d = 1` (`D = 2`): `R_1^* = 3/4` exact 2x2 PSD minors over Nat.
    - `d = 2` (`D = 4`): `R_2^* = (3*sqrt(2) - 2)/4` exact `A_1` and `B_1` tight PSD in `Z[sqrt(2)]`.
